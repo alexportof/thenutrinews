@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Master Conference | Material de apoio</title>
+<meta property="og:title" content="Master Conference | Material de apoio">
+<meta property="og:description" content="O material extra das aulas do Master Conference, P2 Nutrition Academy.">
+<meta property="og:image" content="https://material-apoio-master.vercel.app/material-apoio/thumb.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://material-apoio-master.vercel.app/material-apoio/media/pedro.webp">
+<style>
+:root{
+  --ink:#141313; --char:#2a2827; --paper:#f2f1ef;
+  --gold:#c9a583; --gold-dp:#b38562; --gold-lt:#f3e6c8;
+  --tx:#edebe7; --tx2:#b9b4ac; --line:rgba(201,165,131,.22);
+  --tbd:#e0703a;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --f:"Poppins",ui-sans-serif,system-ui,sans-serif;
+  --gut:max(20px,env(safe-area-inset-left,0px));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--ink);color-scheme:dark}
+body{font-family:var(--f);color:var(--tx);background:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ---------- barra do topo ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  height:64px;padding:env(safe-area-inset-top,0px) var(--gut) 0;transition:background .4s,backdrop-filter .4s}
+.topbar.solid{background:rgba(20,19,19,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.topbar::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:var(--prog,0%);background:linear-gradient(90deg,var(--gold-dp),var(--gold-lt))}
+.brand{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.22em;font-weight:500;color:var(--tx)}
+.brand b{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--gold);color:var(--gold);font-weight:700;letter-spacing:0;font-size:13px}
+.topbar nav{display:flex;align-items:center;gap:22px}
+.topbar .chap{font-size:10.5px;letter-spacing:.24em;color:var(--tx2);font-weight:500}
+.pill{font-size:10.5px;letter-spacing:.24em;font-weight:600;padding:9px 16px;border:1px solid rgba(237,235,231,.35);border-radius:999px;transition:background .25s,color .25s,border-color .25s}
+.pill:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+/* ---------- dobra 1: abertura ---------- */
+/* layout em fluxo: cada peça empurra a próxima, então funciona em qualquer largura */
+.hero{position:relative;min-height:max(100svh,640px);overflow:hidden;isolation:isolate;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(76px + env(safe-area-inset-top,0px)) var(--gut) 34px;
+  background:
+   radial-gradient(120% 70% at 50% 108%, rgba(201,165,131,.10), transparent 60%),
+   repeating-linear-gradient(135deg, rgba(255,255,255,.022) 0 1px, transparent 1px 16px),
+   var(--ink);
+  /* tamanho das fotos: o menor entre altura da tela, teto fixo e o que cabe na largura */
+  --k:.10;                       /* quanto cada foto encosta na vizinha (fração da largura) */
+  --h:min(56svh,560px,40vw);}
+.dust{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.glow{position:absolute;left:50%;top:46%;width:min(1100px,130vw);aspect-ratio:1;translate:-50% -50%;z-index:0;
+  background:radial-gradient(circle, rgba(201,165,131,.30) 0%, rgba(179,133,98,.12) 32%, transparent 62%);
+  opacity:0;transition:opacity 2s var(--ease)}
+.on .glow{opacity:1;animation:breathe 7s ease-in-out 2s infinite alternate}
+@keyframes breathe{from{scale:1}to{scale:1.08}}
+
+.kicker{position:relative;z-index:4;text-align:center;margin-bottom:14px;
+  font-size:11px;letter-spacing:.32em;font-weight:500;color:var(--gold);opacity:0;translate:0 10px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
+.kicker i{font-style:normal;color:var(--gold-dp);margin:0 .6em}
+.on .kicker{opacity:1;translate:0 0}
+
+/* palavra gigante atrás das fotos */
+.mega{position:relative;z-index:1;text-align:center;pointer-events:none;will-change:transform;width:100%}
+.mega span{display:inline-block;font-weight:800;line-height:.8;font-size:min(20vw,330px);letter-spacing:-.045em;padding-right:.045em;
+  background:linear-gradient(100deg,#7e5f45 0%,var(--gold) 28%,var(--gold-lt) 46%,var(--gold) 62%,#7e5f45 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0}
+.on .mega span{animation:megaIn 1.8s var(--ease) .25s forwards, shimmer 9s linear 2.2s infinite}
+@keyframes megaIn{0%{opacity:0;letter-spacing:.12em;filter:blur(14px)}100%{opacity:.92;letter-spacing:-.045em;filter:none}}
+@keyframes shimmer{0%{background-position:0% 0}100%{background-position:-220% 0}}
+
+/* elenco: três fotos do mesmo tamanho */
+.cast{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-end;height:var(--h);
+  margin-top:calc(var(--h) * -.34);will-change:transform}
+.fig{position:relative;flex:none;height:100%;width:calc(var(--h) * .874);margin:0 calc(var(--h) * -.874 * var(--k));
+  opacity:0;translate:0 70px;filter:blur(8px);transition:opacity 1.4s var(--ease),translate 1.6s var(--ease),filter 1.4s var(--ease)}
+.fig img{width:100%;height:100%;object-fit:contain;object-position:bottom;user-select:none;-webkit-user-drag:none}
+.on .fig{opacity:1;translate:0 0;filter:none}
+.fig.s1{transition-delay:.7s}.fig.lead{transition-delay:.85s}.fig.s2{transition-delay:1s}
+.fig::before{content:"";position:absolute;left:18%;right:18%;top:6%;height:55%;z-index:-1;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(201,165,131,.28),transparent);filter:blur(10px)}
+.fig .who{position:absolute;left:0;right:0;bottom:17%;z-index:3;text-align:center;opacity:0;translate:0 8px;transition:opacity .9s var(--ease) 2s,translate .9s var(--ease) 2s}
+.on .fig .who{opacity:1;translate:0 0}
+.who strong{display:block;font-size:13px;font-weight:600;letter-spacing:.2em;color:var(--tx)}
+.who em{display:block;font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--gold);margin-top:6px}
+.who::before{content:"";display:block;height:1px;width:42px;background:var(--gold);margin:0 auto 12px;transform:scaleX(0);transition:transform .9s var(--ease) 2.1s}
+.on .who::before{transform:scaleX(1)}
+.names{display:none}
+
+/* base: CONFERENCE + chamada */
+.base{position:relative;z-index:5;text-align:center;margin-top:calc(var(--h) * -.07);width:100%}
+.conf{display:inline-flex;align-items:center;gap:.35em;font-weight:300;color:var(--gold-lt);
+  font-size:clamp(20px,3.4vw,50px);letter-spacing:.42em;margin-right:-.42em;line-height:1}
+.conf .br{color:var(--gold);font-weight:300;display:inline-block;opacity:0}
+.conf .word{opacity:0;filter:blur(6px);transition:opacity 1.2s var(--ease) 1.6s,filter 1.2s var(--ease) 1.6s}
+.on .conf .word{opacity:1;filter:none}
+.on .conf .br.l{animation:brL 1.1s var(--ease) 1.5s both}
+.on .conf .br.r{animation:brR 1.1s var(--ease) 1.5s both}
+@keyframes brL{0%{opacity:0;transform:translateX(1.6em)}100%{opacity:1;transform:none}}
+@keyframes brR{0%{opacity:0;transform:translateX(-1.6em)}100%{opacity:1;transform:none}}
+.sub{margin:18px auto 0;max-width:700px;font-size:15px;line-height:1.6;color:var(--tx2);font-weight:300}
+.row{position:relative;z-index:5;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.date{font-size:11px;letter-spacing:.22em;font-weight:600;color:var(--gold-lt);border:1px solid var(--line);border-radius:999px;padding:12px 18px;background:rgba(201,165,131,.06)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.22em;font-weight:600;color:var(--ink);
+  background:linear-gradient(100deg,var(--gold-dp),var(--gold) 45%,var(--gold-lt));padding:13px 22px;border-radius:999px;transition:transform .2s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(201,165,131,.55)}
+.btn svg{width:14px;height:14px}
+.sub,.row{opacity:0;translate:0 10px;transition:opacity .9s var(--ease) 2.2s,translate .9s var(--ease) 2.2s}
+.on .sub,.on .row{opacity:1;translate:0 0}
+
+/* indicador de rolagem */
+.cue{position:absolute;right:var(--gut);bottom:34px;z-index:5;width:1px;height:64px;background:rgba(237,235,231,.15);overflow:hidden}
+.cue::after{content:"";position:absolute;left:0;width:1px;height:26px;background:var(--gold);animation:beam 2.2s var(--ease) infinite}
+@keyframes beam{0%{top:-30px}100%{top:100%}}
+
+/* próxima dobra (marcador provisório) */
+.next{min-height:60vh;display:grid;place-items:center;border-top:1px solid var(--line);color:var(--tx2);font-size:12px;letter-spacing:.3em;text-align:center;padding:80px 20px}
+.next b{display:block;color:var(--gold);font-size:28px;letter-spacing:.1em;font-weight:600;margin-bottom:10px}
+
+/* ---------- telas estreitas (celular e janelas pequenas) ---------- */
+@media (max-width:760px), (orientation:portrait) and (max-width:1100px){
+  .topbar .chap{display:none}
+  .hero{--k:.26;--h:min(44svh,60vw,460px);padding-top:calc(80px + env(safe-area-inset-top,0px));padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+  .kicker{margin-top:12px}
+  .kicker{margin-bottom:18px}
+  .row{margin-top:0}
+  .kicker{font-size:9.5px;letter-spacing:.26em}
+  .mega span{font-size:21vw}
+  .cast{margin-top:calc(var(--h) * -.04);width:100vw}
+  .fig .who{display:none}
+  .names{display:grid;grid-template-columns:repeat(3,1fr);position:relative;z-index:5;width:min(100%,560px);margin-top:calc(var(--h) * -.12);
+    text-align:center;opacity:0;transition:opacity .9s var(--ease) 2s}
+  .on .names{opacity:1}
+  .names div{display:flex;flex-direction:column;align-items:center}
+  .names div::before{content:"";width:22px;height:1px;background:var(--gold);margin-bottom:8px}
+  .names strong{font-size:9.5px;font-weight:600;letter-spacing:.1em;color:var(--tx)}
+  .names em{font-style:normal;font-size:8.5px;letter-spacing:.08em;color:var(--gold);margin-top:4px}
+  .base{margin:auto 0;padding:24px 0}
+  .conf{font-size:min(6.6vw,34px);letter-spacing:.3em;margin-right:-.3em}
+  .sub{font-size:13.5px;margin-top:14px;max-width:330px}
+  .row{gap:8px}
+  .date{font-size:9.5px;letter-spacing:.14em;padding:11px 13px}
+  .btn{font-size:9.5px;letter-spacing:.16em;padding:11px 15px;gap:7px}
+  .cue{display:none}
+}
+@media (max-width:400px){
+  .row{flex-wrap:nowrap;gap:6px}
+  .date{font-size:8.5px;letter-spacing:.1em;padding:10px 10px}
+  .btn{font-size:8.5px;letter-spacing:.12em;padding:10px 12px;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .mega span,.fig,.kicker,.sub,.row,.conf .word,.conf .br,.who,.names{opacity:1!important;translate:none!important;filter:none!important}
+  .mega span{opacity:.92!important}.who::before{transform:none!important}.glow{opacity:1}
+}
+
+/* =====================================================================
+   BASE DAS SEÇÕES DE CONTEÚDO
+   ===================================================================== */
+.topbar.light{color:var(--ink)}
+.topbar.light.solid{background:rgba(242,241,239,.86)}
+.topbar.light .brand{color:var(--ink)}
+.topbar.light .brand b{border-color:var(--gold-dp);color:var(--gold-dp)}
+.topbar.light .chap{color:#6b625a}
+.topbar.light .pill{border-color:rgba(20,19,19,.3);color:var(--ink)}
+.topbar.light .pill:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+.wrap{width:min(1180px,100% - 2*var(--gut));margin:0 auto}
+.paper{background:var(--paper);color:var(--ink)}
+.kick{display:inline-flex;gap:.6em;font-size:11px;letter-spacing:.3em;font-weight:600;color:var(--gold-dp)}
+.kick i{font-style:normal;color:var(--gold)}
+.dark .kick{color:var(--gold)}
+.h2{font-size:clamp(30px,4.4vw,54px);line-height:1.05;letter-spacing:-.025em;font-weight:700;margin-top:14px}
+.lede{font-size:clamp(16px,1.5vw,19px);line-height:1.6;color:#4a4540;font-weight:400;max-width:720px}
+
+/* revelação ao rolar */
+.rv{opacity:0;translate:0 28px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
+.rv.in{opacity:1;translate:0 0}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+
+/* =====================================================================
+   DOBRA 2 · ÍNDICE (vazio por enquanto)
+   ===================================================================== */
+.idx{padding:110px 0 120px;border-top:1px solid var(--line);background:var(--ink)}
+.idx .h2{color:var(--tx)}
+.idx-slot{margin-top:36px;border:1px dashed rgba(224,112,58,.6);border-radius:18px;min-height:220px;display:grid;place-items:center;
+  color:var(--tbd);font-size:11px;letter-spacing:.24em;font-weight:600;text-align:center;padding:30px}
+
+/* =====================================================================
+   CAPA DE SESSÃO · INTELIGÊNCIA ARTIFICIAL
+   ===================================================================== */
+.scover{position:relative;min-height:max(100svh,620px);overflow:hidden;display:grid;place-items:center;isolation:isolate;
+  background:radial-gradient(90% 70% at 50% 50%, #1d1a18 0%, var(--ink) 70%)}
+.scover canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.scover .inner{position:relative;z-index:2;text-align:center;width:100%;padding:0 var(--gut)}
+.snum{display:inline-flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.34em;font-weight:600;color:var(--gold)}
+.snum::before,.snum::after{content:"";width:46px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform 1.2s var(--ease) .2s}
+.scover.in .snum::before,.scover.in .snum::after{transform:scaleX(1)}
+.stitle{margin-top:22px;font-weight:800;line-height:.86;letter-spacing:-.04em;font-size:clamp(46px,11.2vw,184px)}
+.stitle .ln{display:block;white-space:nowrap;will-change:transform}
+.stitle .ln span{display:inline-block;opacity:0;translate:0 .5em;filter:blur(10px);transition:opacity .9s var(--ease),translate 1s var(--ease),filter .9s var(--ease)}
+.scover.in .stitle .ln span{opacity:1;translate:0 0;filter:none}
+.stitle .l1{color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+.stitle .l2{background:linear-gradient(100deg,#7e5f45,var(--gold) 30%,var(--gold-lt) 50%,var(--gold) 70%,#7e5f45);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.scover.in .stitle .l2{animation:shimmer 9s linear 1.6s infinite}
+.stitle .l2{display:inline-block;padding:0 .04em .06em;clip-path:inset(0 100% 0 0);filter:blur(8px);transition:clip-path 1.5s var(--ease) .95s,filter 1.2s var(--ease) .95s}
+.scover.in .stitle .l2{clip-path:inset(0 0 0 0);filter:none}
+.ssub{margin-top:30px;font-size:12px;letter-spacing:.3em;color:var(--tx2);font-weight:500;opacity:0;transition:opacity 1s var(--ease) 1.4s}
+.scover.in .ssub{opacity:1}
+
+/* =====================================================================
+   BLOCO 0 · CLAUDE x CHATGPT
+   ===================================================================== */
+.b0{padding:120px 0 130px}
+.note{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;margin-top:40px;max-width:820px;
+  background:#fff;border:1px solid rgba(20,19,19,.08);border-radius:22px;padding:28px 30px;box-shadow:0 30px 60px -40px rgba(20,19,19,.35)}
+.note img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:var(--char)}
+.note .who2{font-size:11px;letter-spacing:.22em;font-weight:600;color:var(--gold-dp);margin-bottom:10px}
+.note p{font-size:16px;line-height:1.65;color:#2f2b28}
+.note p+p{margin-top:10px}
+
+.vs{margin-top:56px}
+.vs-head{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:end;gap:14px;padding:0 14px 16px}
+.vs-head .side{display:flex;align-items:center;gap:10px;font-weight:700;font-size:clamp(18px,2vw,24px)}
+.vs-head .side.r{justify-content:flex-end}
+.vs-head .dot{width:12px;height:12px;border-radius:50%}
+.vs-head .side.l .dot{background:var(--gold-dp)}
+.vs-head .side.r .dot{background:#3d3935}
+.vs-head .mid{text-align:center;font-size:11px;letter-spacing:.26em;font-weight:600;color:#7a716a}
+.vs-row{position:relative;display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;gap:14px;
+  background:#fff;border:1px solid rgba(20,19,19,.07);border-radius:16px;padding:18px 22px;margin-top:10px;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+.vs-row:hover{transform:translateY(-2px);box-shadow:0 18px 40px -26px rgba(20,19,19,.45);border-color:rgba(179,133,98,.45)}
+.vs-row .c{font-weight:600;font-size:16px;color:#7a5539}
+.vs-row .g{font-weight:600;font-size:16px;color:#2a2827;text-align:right}
+.vs-row .w{text-align:center;font-size:14.5px;line-height:1.45;color:#4a4540}
+.vs-row .tag{display:inline-block;margin-top:6px;font-size:9.5px;letter-spacing:.18em;font-weight:700;padding:4px 9px;border-radius:999px}
+.vs-row .tag.eq{background:rgba(179,133,98,.12);color:#8a6446}
+.vs-row .tag.ne{background:rgba(20,19,19,.06);color:#6b625a}
+.tbdtag{display:inline-block;font-size:9.5px;letter-spacing:.14em;font-weight:700;color:var(--tbd);border:1px dashed var(--tbd);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.closing{margin-top:46px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.closing div{border-top:2px solid var(--gold);padding-top:16px;font-size:16px;line-height:1.55;color:#2f2b28}
+.closing b{display:block;font-size:11px;letter-spacing:.22em;color:var(--gold-dp);margin-bottom:8px}
+
+/* =====================================================================
+   ABECEDÁRIO DA IA
+   ===================================================================== */
+.abc{padding:40px 0 120px}
+.abc-top{padding-top:90px;border-top:1px solid rgba(20,19,19,.1)}
+.letters{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.letters a{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(20,19,19,.14);border-radius:999px;padding:8px 14px 8px 8px;
+  font-size:13px;font-weight:500;color:var(--ink);background:#fff;transition:background .2s,color .2s,border-color .2s}
+.letters a b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--gold-lt);font-size:13px}
+.letters a:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.letters a:hover b{background:var(--gold);color:var(--ink)}
+.letters .sep{width:1px;background:rgba(20,19,19,.15);margin:4px 4px}
+
+/* mapa: empresa > cérebro > aplicativo */
+.map{margin-top:56px;background:var(--ink);color:var(--tx);border-radius:26px;padding:40px clamp(20px,4vw,48px);position:relative;overflow:hidden}
+.map h3{font-size:clamp(22px,2.6vw,32px);font-weight:700;letter-spacing:-.02em}
+.map .lede{color:var(--tx2);margin-top:10px}
+.map-grid{display:grid;grid-template-columns:auto 1fr 1fr;gap:12px 18px;margin-top:34px;align-items:stretch}
+.map-grid .lab{display:flex;flex-direction:column;justify-content:center;font-size:11px;letter-spacing:.2em;font-weight:600;color:var(--gold);padding-right:6px}
+.map-grid .lab small{display:block;font-size:12px;letter-spacing:0;font-weight:400;color:var(--tx2);margin-top:4px;text-transform:none}
+.mcell{border:1px solid rgba(201,165,131,.25);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.02);
+  opacity:0;translate:0 14px;transition:opacity .7s var(--ease),translate .7s var(--ease),background .3s}
+.map.in .mcell{opacity:1;translate:0 0}
+.mcell strong{display:block;font-size:17px;font-weight:600}
+.mcell span{display:block;font-size:13px;color:var(--tx2);margin-top:4px}
+.mcell.hl{background:rgba(201,165,131,.12);border-color:var(--gold)}
+.map-foot{margin-top:24px;display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.55;color:var(--tx)}
+.map-foot svg{flex:none;width:22px;height:22px;color:var(--gold);margin-top:2px}
+
+.grp{margin-top:90px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.grp h3{font-size:clamp(24px,3vw,36px);font-weight:700;letter-spacing:-.02em}
+.grp span{font-size:11px;letter-spacing:.24em;font-weight:600;color:var(--gold-dp)}
+
+/* cartão de termo */
+.term{margin-top:34px;background:#fff;border:1px solid rgba(20,19,19,.08);border-radius:26px;overflow:hidden;
+  box-shadow:0 40px 80px -60px rgba(20,19,19,.45);scroll-margin-top:84px}
+.term-hd{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:34px clamp(20px,3.6vw,44px) 26px}
+.letter{width:86px;height:86px;border-radius:22px;display:grid;place-items:center;font-size:46px;font-weight:800;color:var(--gold-lt);
+  background:linear-gradient(140deg,#2a2827,#141313);position:relative;overflow:hidden}
+.letter::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(243,230,200,.25) 50%,transparent 70%);translate:-120% 0}
+.term.in .letter::after{transition:translate 1.4s var(--ease) .3s;translate:120% 0}
+.term-hd h4{font-size:clamp(28px,3.4vw,42px);font-weight:700;letter-spacing:-.025em;line-height:1}
+.term-hd h4 em{font-style:normal;font-size:.42em;font-weight:500;letter-spacing:.02em;color:#8a7f76;margin-left:10px}
+.one{margin-top:12px;font-size:clamp(16px,1.6vw,19px);line-height:1.5;color:#2f2b28;max-width:760px}
+.one mark{background:linear-gradient(transparent 60%,rgba(201,165,131,.45) 60%);color:inherit;padding:0 2px}
+.term-bd{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(20,19,19,.07)}
+.txt{padding:30px clamp(20px,3.6vw,44px) 34px}
+.txt h5{font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--gold-dp);margin:22px 0 10px}
+.txt h5:first-child{margin-top:0}
+.txt p{font-size:15.5px;line-height:1.65;color:#2f2b28}
+.txt p+p{margin-top:10px}
+.steps{list-style:none;counter-reset:s;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:15px;line-height:1.55;color:#2f2b28}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--gold-lt);font-size:12px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;font-weight:500;border:1px solid rgba(20,19,19,.12);border-radius:999px;padding:6px 12px;background:var(--paper)}
+.eqv{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;color:#4a4540;background:var(--paper);border-radius:999px;padding:7px 14px 7px 8px}
+.eqv b{font-size:10px;letter-spacing:.16em;background:#2a2827;color:#fff;border-radius:999px;padding:4px 8px}
+
+/* painel escuro com o desenho */
+.viz{background:var(--ink);color:var(--tx);padding:30px clamp(18px,3vw,36px) 32px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;min-height:360px}
+.viz::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,rgba(201,165,131,.13),transparent 70%);pointer-events:none}
+.viz > *{position:relative}
+.vlab{font-size:10.5px;letter-spacing:.24em;font-weight:600;color:var(--gold);margin-bottom:16px}
+.vnote{font-size:11px;color:#8f877f;margin-top:14px;letter-spacing:.04em}
+
+/* caixas de comparação e cuidado */
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(20,19,19,.07)}
+.box{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:24px clamp(20px,3.6vw,44px)}
+.box+.box{border-left:1px solid rgba(20,19,19,.07)}
+.box .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.box .ic svg{width:20px;height:20px}
+.box b{display:block;font-size:11px;letter-spacing:.22em;margin-bottom:6px}
+.box p{font-size:15px;line-height:1.55;color:#2f2b28}
+.box.cmp .ic{background:rgba(201,165,131,.18);color:#8a6446}.box.cmp b{color:#8a6446}
+.box.warn .ic{background:rgba(224,112,58,.12);color:#c2410c}.box.warn b{color:#c2410c}
+.box.ok .ic{background:rgba(46,125,80,.12);color:#2e7d50}.box.ok b{color:#2e7d50}
+.boxes.one-col{grid-template-columns:1fr}
+
+/* ---------- Agente: chat x agente ---------- */
+.ag{display:grid;grid-template-columns:1fr 1.35fr;gap:14px}
+.ag-col{border:1px solid rgba(201,165,131,.22);border-radius:16px;padding:16px}
+.ag-col h6{font-size:11px;letter-spacing:.2em;font-weight:600;color:var(--tx2);margin-bottom:12px}
+.ag-col.on h6{color:var(--gold)}
+.bub{font-size:12.5px;line-height:1.45;padding:9px 12px;border-radius:12px;max-width:95%;margin-bottom:8px}
+.bub.me{background:#2e2a27;margin-left:auto;border-bottom-right-radius:4px}
+.bub.ai{background:rgba(201,165,131,.16);border-bottom-left-radius:4px}
+.ag-tag{display:inline-block;margin-top:6px;font-size:10px;letter-spacing:.18em;color:#8f877f}
+.ag-steps{list-style:none;display:grid;gap:7px;margin-top:4px}
+.ag-steps li{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--tx2);opacity:.25;transition:opacity .4s,color .4s}
+.ag-steps li i{flex:none;width:18px;height:18px;border-radius:50%;border:1px solid rgba(201,165,131,.5);display:grid;place-items:center}
+.ag-steps li i svg{width:10px;height:10px;opacity:0;transition:opacity .3s}
+.ag-steps li.done{opacity:1;color:var(--tx)}
+.ag-steps li.done i{background:var(--gold);border-color:var(--gold)}
+.ag-steps li.done i svg{opacity:1;color:var(--ink)}
+.ag-steps li.fin{color:var(--gold-lt);font-weight:600}
+
+/* ---------- API: garçom ---------- */
+.api svg{width:100%;height:auto;display:block}
+.api .node rect{fill:#1f1c1a;stroke:rgba(201,165,131,.45)}
+.api .node.mid rect{fill:rgba(201,165,131,.16);stroke:var(--gold)}
+.api text{font-family:var(--f);fill:var(--tx)}
+.api .t1{font-size:15px;font-weight:600}
+.api .t2{font-size:11px;fill:#a69d94}
+.api .path{fill:none;stroke:rgba(201,165,131,.35);stroke-width:1.5;stroke-dasharray:5 6}
+.api .lbl{font-size:10.5px;fill:var(--gold);letter-spacing:.08em}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.legend div{font-size:12.5px;color:var(--tx2);border-left:2px solid var(--gold);padding:4px 0 4px 10px}
+.legend b{color:var(--tx);font-weight:600}
+
+/* ---------- LLM ---------- */
+.acr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.acr div{border:1px solid rgba(201,165,131,.3);border-radius:14px;padding:14px 10px;text-align:center}
+.acr b{display:block;font-size:34px;font-weight:800;color:var(--gold-lt);line-height:1}
+.acr span{display:block;font-size:12px;color:var(--tx2);margin-top:8px}
+.acr em{display:block;font-style:normal;font-size:14px;font-weight:600;color:var(--tx);margin-top:2px}
+.acr-pt{text-align:center;font-size:13px;color:var(--tx2);margin-top:10px}
+.acr-pt b{color:var(--gold-lt);font-weight:600}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.app{border:1px solid rgba(237,235,231,.18);border-radius:18px;padding:14px;background:#1b1917}
+.app .bar{display:flex;gap:5px;margin-bottom:10px}
+.app .bar i{width:7px;height:7px;border-radius:50%;background:#3a3532}
+.app .nm{font-size:11px;letter-spacing:.18em;color:var(--tx2)}
+.app .nm b{display:block;font-size:17px;letter-spacing:0;color:var(--tx);margin-top:2px}
+.brain{margin-top:12px;border:1px dashed var(--gold);border-radius:12px;padding:10px;text-align:center;background:rgba(201,165,131,.08)}
+.brain small{display:block;font-size:9.5px;letter-spacing:.2em;color:var(--gold)}
+.brain strong{display:block;font-size:13.5px;margin-top:3px}
+.pred{margin-top:22px;border-top:1px solid rgba(237,235,231,.1);padding-top:18px}
+.pred p{font-size:14px;color:var(--tx)}
+.pred p u{text-decoration:none;border-bottom:2px solid var(--gold);padding:0 4px;color:var(--gold-lt);min-width:60px;display:inline-block}
+.bars{display:grid;gap:6px;margin-top:12px}
+.bars div{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;font-size:12px;color:var(--tx2)}
+.bars i{height:7px;border-radius:9px;background:rgba(237,235,231,.08);overflow:hidden;display:block}
+.bars i::after{content:"";display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-dp),var(--gold-lt));border-radius:9px;transition:width 1.2s var(--ease)}
+.viz.in .bars div:nth-child(1) i::after{width:64%;transition-delay:.4s}
+.viz.in .bars div:nth-child(2) i::after{width:22%;transition-delay:.55s}
+.viz.in .bars div:nth-child(3) i::after{width:9%;transition-delay:.7s}
+.cons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cons div{background:var(--paper);border-radius:16px;padding:18px}
+.cons b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin-bottom:6px}
+.cons b i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--gold-lt);font-size:11px}
+.cons p{font-size:14.5px;line-height:1.55;color:#2f2b28}
+
+/* ---------- Token ---------- */
+.tok{display:flex;flex-wrap:wrap;gap:4px;font-size:clamp(15px,1.6vw,19px);font-weight:500}
+.tok span{padding:6px 7px;border-radius:7px;opacity:0;translate:0 8px;transition:opacity .4s var(--ease),translate .4s var(--ease)}
+.viz.in .tok span{opacity:1;translate:0 0}
+.tok span:nth-child(4n+1){background:rgba(201,165,131,.28)}
+.tok span:nth-child(4n+2){background:rgba(120,160,190,.25)}
+.tok span:nth-child(4n+3){background:rgba(150,190,140,.22)}
+.tok span:nth-child(4n+4){background:rgba(210,140,140,.22)}
+.tok-count{margin-top:10px;font-size:12px;color:var(--tx2)}
+.tok-count b{color:var(--gold-lt)}
+.win{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;align-items:start}
+.chatwin{border:1px solid rgba(237,235,231,.16);border-radius:16px;padding:12px;height:210px;overflow:hidden;position:relative;background:#1b1917}
+.chatwin .msgs{display:flex;flex-direction:column;gap:6px;transition:transform 1s var(--ease)}
+.chatwin .m{height:22px;border-radius:8px;background:#2e2a27;flex:none;transition:opacity .6s}
+.chatwin .m.a{background:rgba(201,165,131,.22);width:80%}
+.chatwin .m.u{width:60%;margin-left:auto}
+.chatwin .m.old{opacity:.18}
+.chatwin::after{content:"";position:absolute;left:0;right:0;top:0;height:40px;background:linear-gradient(#1b1917,transparent);pointer-events:none}
+.meters{display:grid;gap:14px}
+.meter small{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;color:var(--tx2);margin-bottom:6px}
+.meter i{display:block;height:10px;border-radius:9px;background:rgba(237,235,231,.08);overflow:hidden}
+.meter i::after{content:"";display:block;height:100%;width:var(--v,0%);background:linear-gradient(90deg,var(--gold-dp),var(--gold-lt));border-radius:9px;transition:width .6s var(--ease)}
+.meter.hot i::after{background:linear-gradient(90deg,#c2410c,#f0a070)}
+.fronts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.fronts div{border:1px solid rgba(20,19,19,.12);border-radius:12px;padding:12px 8px;text-align:center;font-size:13px;font-weight:600;background:var(--paper)}
+.fronts div svg{display:block;width:20px;height:20px;margin:0 auto 6px;color:var(--gold-dp)}
+
+/* ---------- Artefato ---------- */
+.art{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;align-items:stretch}
+.art .chat{border:1px solid rgba(237,235,231,.16);border-radius:16px;padding:12px;background:#1b1917;display:flex;flex-direction:column;justify-content:flex-end}
+.art .card{border:1px solid var(--gold);border-radius:16px;background:linear-gradient(160deg,#2a2622,#1a1816);padding:14px;
+  transform:translateX(30px) scale(.94);opacity:0;transition:transform 1s var(--ease) .5s,opacity 1s var(--ease) .5s}
+.viz.in .art .card{transform:none;opacity:1}
+.art .card .ttl{font-size:13px;font-weight:600}
+.art .card .url{font-size:10.5px;color:var(--gold);margin-top:3px;letter-spacing:.04em}
+.art .doc{margin-top:12px;display:grid;gap:6px}
+.art .doc i{display:block;height:7px;border-radius:5px;background:rgba(237,235,231,.12)}
+.art .doc i:nth-child(1){width:70%;height:10px;background:rgba(243,230,200,.35)}
+.art .doc i:nth-child(3){width:85%}.art .doc i:nth-child(4){width:60%}
+.art .acts{display:flex;gap:6px;margin-top:14px}
+.art .acts span{font-size:10.5px;letter-spacing:.1em;border:1px solid rgba(237,235,231,.2);border-radius:999px;padding:4px 9px;color:var(--tx2)}
+.types{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
+.types div{border:1px solid rgba(201,165,131,.25);border-radius:12px;padding:10px 4px;text-align:center;font-size:11px;color:var(--tx2)}
+.types svg{display:block;width:20px;height:20px;margin:0 auto 6px;color:var(--gold)}
+
+/* ---------- Conector ---------- */
+.hub svg{width:100%;height:auto;display:block}
+.hub text{font-family:var(--f);fill:var(--tx);font-size:13px;font-weight:600}
+.hub .spoke{stroke:rgba(201,165,131,.25);stroke-width:1.5}
+.hub .spoke.lit{stroke:var(--gold);stroke-width:2}
+.hub .sat rect{fill:#1f1c1a;stroke:rgba(201,165,131,.35);transition:stroke .4s,fill .4s}
+.hub .sat.lit rect{stroke:var(--gold);fill:rgba(201,165,131,.16)}
+.hub .core circle{fill:url(#coreg);stroke:var(--gold)}
+.hub .core text{fill:var(--ink);font-size:15px;font-weight:700}
+.flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.flow3 div{border:1px solid rgba(201,165,131,.25);border-radius:12px;padding:10px;font-size:12px;line-height:1.4;color:var(--tx2)}
+.flow3 b{display:block;color:var(--gold);font-size:11px;letter-spacing:.16em;margin-bottom:4px}
+.ex3{display:grid;gap:10px}
+.ex3 > div{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;font-size:15px;line-height:1.5;color:#2f2b28}
+.ex3 .tl{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.ex3 .tl span{font-size:10.5px;letter-spacing:.08em;font-weight:600;background:var(--ink);color:var(--gold-lt);border-radius:999px;padding:3px 9px}
+
+/* ---------- Skill ---------- */
+.sk{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.recipe{border:1px solid var(--gold);border-radius:16px;padding:14px;background:rgba(201,165,131,.08)}
+.recipe h6{font-size:10.5px;letter-spacing:.2em;color:var(--gold);margin-bottom:10px}
+.recipe li{list-style:none;display:flex;gap:8px;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px solid rgba(237,235,231,.08)}
+.recipe li:last-child{border:0}
+.recipe li svg{width:14px;height:14px;color:var(--gold);flex:none}
+.arrow svg{width:28px;height:28px;color:var(--gold)}
+.outs{display:grid;gap:8px}
+.out{border:1px solid rgba(237,235,231,.16);border-radius:12px;padding:10px;background:#1b1917;opacity:0;translate:16px 0;transition:opacity .6s var(--ease),translate .6s var(--ease)}
+.viz.in .out{opacity:1;translate:0 0}
+.viz.in .out:nth-child(2){transition-delay:.25s}.viz.in .out:nth-child(3){transition-delay:.5s}
+.out i{display:block;height:6px;border-radius:4px;background:rgba(243,230,200,.3);width:70%}
+.out i+i{margin-top:5px;background:rgba(237,235,231,.12);width:90%}
+.out small{display:block;font-size:10px;letter-spacing:.14em;color:var(--gold);margin-top:7px}
+.pvs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pvs div{border-radius:16px;padding:18px;background:var(--paper)}
+.pvs b{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:6px}
+.pvs b svg{width:20px;height:20px;color:var(--gold-dp)}
+.pvs p{font-size:14.5px;line-height:1.5;color:#2f2b28}
+
+/* ---------- Vibe coding ---------- */
+.vc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:stretch}
+.vc .st{border:1px solid rgba(201,165,131,.25);border-radius:16px;padding:12px;background:#1b1917;display:flex;flex-direction:column}
+.vc .st h6{font-size:10px;letter-spacing:.18em;color:var(--gold);margin-bottom:10px;display:flex;gap:6px;align-items:center}
+.vc .st h6 i{font-style:normal;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:10px;font-weight:700}
+.vc .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.5px;line-height:1.6;color:#8f877f;white-space:pre;overflow:hidden}
+.vc .code b{color:var(--gold);font-weight:400}
+.phone{margin:0 auto;width:86px;height:150px;border:2px solid #3a3532;border-radius:16px;position:relative;overflow:hidden;background:#141313}
+.phone i{position:absolute;left:8px;right:8px;height:6px;border-radius:4px;background:rgba(237,235,231,.12)}
+.phone i:nth-child(1){top:16px;height:30px;background:rgba(201,165,131,.18)}
+.phone i:nth-child(2){top:54px}.phone i:nth-child(3){top:66px;right:24px}.phone i:nth-child(4){top:78px;right:14px}
+.phone .buy{position:absolute;left:6px;right:6px;bottom:6px;height:18px;border-radius:7px;background:linear-gradient(90deg,var(--gold-dp),var(--gold-lt));
+  translate:0 30px;transition:translate .8s var(--ease) 1.2s}
+.viz.in .phone .buy{translate:0 0}
+.loop{margin-top:12px;font-size:11.5px;color:var(--tx2);text-align:center;display:flex;align-items:center;justify-content:center;gap:8px}
+.loop svg{width:16px;height:16px;color:var(--gold)}
+.light3{display:grid;gap:10px}
+.light3 div{display:grid;grid-template-columns:14px 1fr;gap:12px;align-items:start;font-size:15px;line-height:1.5;color:#2f2b28}
+.light3 i{width:14px;height:14px;border-radius:50%;margin-top:4px}
+.light3 .g i{background:#2e9d5b}.light3 .y i{background:#e0a53a}.light3 .r i{background:#d0452a}
+
+/* ---------- telas estreitas ---------- */
+@media (max-width:900px){
+  .term-bd,.boxes{grid-template-columns:1fr}
+  .box+.box{border-left:0;border-top:1px solid rgba(20,19,19,.07)}
+  .viz{min-height:0}
+  .closing{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .b0{padding:90px 0 100px}
+  .stitle{font-size:12vw}
+  .stitle .l1{-webkit-text-stroke:1px var(--gold)}
+  .scover{min-height:max(78svh,520px)}
+  .note{grid-template-columns:1fr;padding:22px}
+  .vs-head{display:none}
+  .vs-row{grid-template-columns:1fr 1fr;grid-template-areas:"w w" "c g";gap:10px 12px;padding:16px}
+  .vs-row .w{grid-area:w;text-align:left;font-size:15px;font-weight:500;color:#2a2827}
+  .vs-row .c{grid-area:c}.vs-row .g{grid-area:g;text-align:left}
+  .vs-row .c,.vs-row .g{font-size:14.5px;background:var(--paper);border-radius:10px;padding:10px 12px}
+  .vs-row .c::before,.vs-row .g::before{display:block;font-size:9.5px;letter-spacing:.18em;font-weight:700;margin-bottom:4px}
+  .vs-row .c::before{content:"NO CLAUDE";color:var(--gold-dp)}
+  .vs-row .g::before{content:"NO CHATGPT";color:#6b625a}
+  .map-grid{grid-template-columns:1fr 1fr}
+  .map-grid .lab{grid-column:1 / -1;flex-direction:row;align-items:baseline;gap:8px;margin-top:8px}
+  .map-grid .lab small{margin-top:0}
+  .term-hd{grid-template-columns:1fr;gap:16px}
+  .letter{width:64px;height:64px;font-size:34px;border-radius:18px}
+  .ag,.win,.art,.cons,.pvs{grid-template-columns:1fr}
+  .sk{grid-template-columns:1fr}
+  .arrow{justify-self:center;rotate:90deg}
+  .vc{grid-template-columns:1fr}
+  .types{grid-template-columns:repeat(3,1fr)}
+  .fronts{grid-template-columns:repeat(2,1fr)}
+  .legend{grid-template-columns:1fr}
+  .flow3{grid-template-columns:1fr}
+  .bars div{grid-template-columns:96px 1fr 30px}
+  .letters .sep{display:none}
+  .api .lbl,.api .t2{display:none}
+  .api .t1{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv,.mcell,.tok span,.out,.art .card,.stitle .ln span,.stitle .l2{clip-path:none!important;opacity:1!important;translate:none!important;transform:none!important;filter:none!important}
+  .phone .buy{translate:0 0!important}
+}
+
+
+/* ---------- Bloco 0 v2: balão, tabela inteira, fechamento ---------- */
+.quote{position:relative;margin:44px 0 0;max-width:860px;background:#fff;border-radius:28px;padding:44px clamp(24px,4vw,52px) 34px;
+  box-shadow:0 40px 70px -50px rgba(20,19,19,.45);border:1px solid rgba(20,19,19,.06)}
+.quote::before{content:"\201C";position:absolute;top:-34px;left:clamp(18px,3.4vw,40px);font-size:120px;line-height:1;font-weight:700;color:var(--gold);font-family:Georgia,serif}
+.quote::after{content:"";position:absolute;left:64px;bottom:-18px;width:36px;height:36px;background:#fff;rotate:45deg;
+  border-right:1px solid rgba(20,19,19,.06);border-bottom:1px solid rgba(20,19,19,.06);border-bottom-right-radius:6px}
+.quote blockquote p{font-size:clamp(17px,1.7vw,20px);line-height:1.6;color:#2a2827;font-weight:400}
+.quote blockquote p+p{margin-top:12px}
+.quote figcaption{position:absolute;left:112px;bottom:-46px;font-size:11px;letter-spacing:.24em;font-weight:700;color:var(--gold-dp)}
+.quote figcaption::before{content:"";display:inline-block;width:22px;height:1px;background:var(--gold-dp);vertical-align:middle;margin-right:10px}
+
+.tbl{margin-top:96px;background:#fff;border-radius:22px;overflow:hidden;border:1px solid rgba(20,19,19,.08);box-shadow:0 40px 80px -60px rgba(20,19,19,.5)}
+.tbl table{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbl th{background:var(--ink);color:var(--tx);text-align:left;font-size:12px;letter-spacing:.2em;font-weight:600;padding:18px 22px;text-transform:uppercase}
+.tbl th.tc{color:var(--gold)}
+.tbl th:nth-child(1),.tbl th:nth-child(2){width:27%}
+.tbl td{padding:15px 22px;font-size:15.5px;line-height:1.45;color:#3d3935;border-top:1px solid rgba(20,19,19,.07);vertical-align:middle;
+  opacity:0;translate:0 8px;transition:opacity .6s var(--ease),translate .6s var(--ease);transition-delay:calc(var(--i) * 60ms + .15s)}
+.tbl.in td{opacity:1;translate:0 0}
+.tbl td.tc{font-weight:600;color:#7a5539}
+.tbl td.tg{font-weight:600;color:#2a2827}
+.tbl tbody tr:nth-child(even) td{background:#faf9f7}
+.tbl tbody tr{transition:background .2s}
+.tbl tbody tr:hover td{background:rgba(201,165,131,.10)}
+
+.closing2{margin-top:70px;max-width:820px}
+.closing2 p{font-size:clamp(20px,2.4vw,28px);line-height:1.4;font-weight:300;color:#3d3935;letter-spacing:-.01em}
+.closing2 p+p{margin-top:14px}
+.closing2 p.last{font-weight:600;color:var(--ink)}
+
+@media (max-width:760px){
+  .quote{padding:40px 22px 28px;margin-top:50px}
+  .quote::before{font-size:96px;top:-28px}
+  .quote::after{left:40px}
+  .quote figcaption{left:86px}
+  .tbl{margin-top:90px;border-radius:16px}
+  .tbl th{padding:13px 10px;font-size:9.5px;letter-spacing:.12em}
+  .tbl th:nth-child(1),.tbl th:nth-child(2){width:29%}
+  .tbl td{padding:12px 10px;font-size:12.5px}
+  .tbl .tbdtag{display:block;width:max-content;margin:4px 0 0;font-size:8px}
+}
+
+/* ---------- API das IAs (espaço reservado) ---------- */
+.idx-slot.light{margin-top:6px;min-height:150px;background:#fdf8f5}
+
+/* ---------- Conector x API ---------- */
+.layers{padding:28px clamp(20px,3.6vw,44px);border-top:1px solid rgba(20,19,19,.07)}
+.layers h5{font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--gold-dp);margin-bottom:16px}
+.lyr{display:grid;grid-template-columns:170px 120px 1fr;gap:16px;align-items:center;border-radius:16px;padding:16px 20px}
+.lyr span{font-size:10.5px;letter-spacing:.2em;font-weight:600}
+.lyr b{font-size:22px;font-weight:700}
+.lyr p{font-size:15px;line-height:1.5}
+.lyr.top{background:var(--ink);color:var(--tx)}.lyr.top span{color:var(--gold)}.lyr.top p{color:var(--tx2)}
+.lyr.bot{background:var(--paper);color:var(--ink);border:1px dashed rgba(20,19,19,.25)}.lyr.bot span{color:#7a716a}.lyr.bot p{color:#3d3935}
+.lyr-arrow{display:flex;align-items:center;gap:8px;font-size:12px;color:#7a716a;padding:8px 0 8px 20px}
+.lyr-arrow svg{width:18px;height:18px;color:var(--gold-dp)}
+.lyr-note{margin-top:14px;font-size:15px;line-height:1.55;color:#2f2b28}
+
+/* ---------- LLM: montando a frase ---------- */
+.how{display:grid;grid-template-columns:1fr 1.1fr;border-top:1px solid rgba(20,19,19,.07)}
+.how-txt{padding:30px clamp(20px,3.6vw,44px) 34px}
+.how-txt h5{font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--gold-dp);margin-bottom:12px}
+.how-key{margin-top:18px;font-size:15.5px;line-height:1.6;color:#2f2b28;background:var(--paper);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 16px}
+.how-viz{justify-content:flex-start}
+.sent{min-height:64px;font-size:clamp(18px,2vw,22px);line-height:1.45;font-weight:500;color:var(--tx)}
+.sent .w{display:inline-block;margin-right:.28em}
+.sent .w.new{color:var(--gold-lt);animation:wIn .6s var(--ease)}
+@keyframes wIn{from{opacity:0;translate:0 -18px;filter:blur(4px)}to{opacity:1;translate:0 0;filter:none}}
+.sent .cur{display:inline-block;width:2px;height:1.1em;background:var(--gold);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cands{margin-top:16px;border:1px solid rgba(201,165,131,.22);border-radius:14px;padding:14px}
+.cands-h{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.18em;color:var(--gold);margin-bottom:10px}
+.cand{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;font-size:13.5px;color:var(--tx2);padding:5px 6px;border-radius:8px;transition:background .3s,color .3s}
+.cand i{height:8px;border-radius:9px;background:rgba(237,235,231,.08);overflow:hidden;display:block}
+.cand i b{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--gold-dp),var(--gold-lt));transition:width .9s var(--ease)}
+.cand span{text-align:right;font-variant-numeric:tabular-nums}
+.cand.win{background:rgba(201,165,131,.16);color:var(--gold-lt)}
+.hall{margin-top:18px;border-top:1px solid rgba(237,235,231,.1);padding-top:16px;position:relative;opacity:.25;transition:opacity .5s}
+.hall.on{opacity:1}
+.hall .bub.ai{min-height:36px}
+.stamp{position:absolute;right:6px;bottom:-4px;font-size:11px;letter-spacing:.22em;font-weight:800;color:#e0703a;border:2px solid #e0703a;border-radius:6px;padding:4px 8px;rotate:-8deg;opacity:0;scale:1.6;transition:opacity .3s,scale .4s var(--ease)}
+.stamp.on{opacity:1;scale:1}
+
+@media (max-width:900px){ .how{grid-template-columns:1fr} }
+@media (max-width:760px){
+  .lyr{grid-template-columns:1fr;gap:4px}
+  .cand{grid-template-columns:96px 1fr 36px;font-size:12.5px}
+}
+
+/* ---------- API das LLMs e "IA própria" ---------- */
+.la{border-top:1px solid rgba(20,19,19,.07);background:#fcfbf9}
+.la-hd{padding:36px clamp(20px,3.6vw,44px) 6px}
+.la-hd h4{font-size:clamp(24px,2.8vw,34px);font-weight:700;letter-spacing:-.02em;margin-top:10px}
+.la-row{display:grid;grid-template-columns:1fr 1.1fr;margin-top:24px;border-top:1px solid rgba(20,19,19,.07)}
+.la-row.rev{grid-template-columns:1.1fr 1fr}
+.la-txt{padding:30px clamp(20px,3.6vw,44px) 34px;align-self:center}
+.la-txt h5,.la-why h5,.few h5{font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--gold-dp);margin-bottom:10px}
+.la-txt p{font-size:15.5px;line-height:1.65;color:#2f2b28}
+.la-txt p+p{margin-top:12px}
+.la-viz{min-height:380px}
+.sup{width:100%;height:auto;display:block}
+.sup .lines path{fill:none;stroke:rgba(201,165,131,.32);stroke-width:1.5;stroke-dasharray:4 6}
+.sup .brainbox rect{fill:url(#brg)}
+.sup .brainbox text{font-family:var(--f);fill:var(--ink)}
+.sup .b1{font-size:16px;font-weight:700}.sup .b2{font-size:11px}
+.sup .appbox rect{fill:#1f1c1a;stroke:rgba(201,165,131,.4)}
+.sup .appbox text{font-family:var(--f);font-size:12.5px;fill:var(--tx)}
+.sup .appbox.ghost rect{fill:none;stroke-dasharray:4 4}
+.sup .appbox.ghost text{fill:#8f877f;font-size:12px}
+.sup .apilbl{font-family:var(--f);font-size:11px;letter-spacing:.2em;fill:var(--gold);font-weight:600}
+.sup .pk{fill:#f3e6c8}
+
+.stack{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:420px;margin:0 auto;width:100%}
+.ctxwrap{position:relative;display:flex;flex-direction:column;gap:0;transition:gap 1s var(--ease)}
+.lay{border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;transition:transform 1s var(--ease)}
+.lay b{font-size:14.5px;font-weight:600}
+.lay span{font-size:11.5px;color:var(--tx2);text-align:right}
+.lay.l1,.lay.l2,.lay.l3{background:rgba(201,165,131,.13);border:1px solid rgba(201,165,131,.4);margin-right:64px}
+.lay.l4{background:linear-gradient(120deg,#f3e6c8,#c9a583);color:var(--ink)}
+.lay.l4 span{color:#4a3b2e}
+.brk{position:absolute;right:0;top:0;bottom:0;width:52px;border:1px solid var(--gold);border-left:0;border-radius:0 12px 12px 0;
+  display:grid;place-items:center;opacity:0;transition:opacity .8s var(--ease) .8s}
+.brk span{writing-mode:vertical-rl;rotate:180deg;font-size:10px;letter-spacing:.24em;color:var(--gold);font-weight:700}
+.pipe{align-self:center;width:2px;height:0;background:repeating-linear-gradient(var(--gold) 0 5px,transparent 5px 9px);position:relative;transition:height 1s var(--ease) .3s;margin-right:64px}
+.pipe span{position:absolute;left:12px;top:50%;translate:0 -50%;font-size:10.5px;letter-spacing:.2em;color:var(--gold);font-weight:600;white-space:nowrap;opacity:0;transition:opacity .6s .9s}
+.viz.in .ctxwrap{gap:8px}
+.viz.in .brk{opacity:1}
+.viz.in .pipe{height:46px}
+.viz.in .pipe span{opacity:1}
+.eq{margin-top:22px;text-align:center;font-size:15px;color:var(--tx2)}
+.eq span{color:var(--tx);font-weight:600}
+.eq span.g{color:var(--gold-lt)}
+
+.la-cost{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;padding:30px clamp(20px,3.6vw,44px);border-top:1px solid rgba(20,19,19,.07)}
+.big{background:var(--ink);color:var(--tx);border-radius:20px;padding:26px 26px 22px}
+.big small{display:block;font-size:10.5px;letter-spacing:.22em;color:var(--gold);font-weight:600}
+.big strong{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1.05;letter-spacing:-.02em;margin-top:10px;
+  background:linear-gradient(100deg,var(--gold),var(--gold-lt));-webkit-background-clip:text;background-clip:text;color:transparent}
+.needs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.needs span{font-size:12px;border:1px solid rgba(237,235,231,.2);border-radius:999px;padding:6px 12px;color:var(--tx2)}
+.few{align-self:center}
+.few p{font-size:15.5px;line-height:1.6;color:#2f2b28}
+.la-why{padding:30px clamp(20px,3.6vw,44px) 36px;border-top:1px solid rgba(20,19,19,.07)}
+.why2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.why2 > div{background:#fff;border:1px solid rgba(20,19,19,.08);border-radius:18px;padding:20px}
+.why2 b{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;margin-bottom:8px}
+.why2 b i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--gold-lt);font-size:12px}
+.why2 p{font-size:15px;line-height:1.6;color:#2f2b28}
+.ask{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:#7a5539;background:rgba(201,165,131,.16);border-radius:10px;padding:8px 12px}
+
+@media (max-width:900px){
+  .la-row,.la-row.rev,.la-cost,.why2{grid-template-columns:1fr}
+  .la-row.rev .la-viz{order:2}
+  .la-viz{min-height:0}
+}
+@media (max-width:760px){
+  .lay{flex-direction:column;align-items:flex-start;gap:2px}
+  .lay span{text-align:left}
+  .lay.l1,.lay.l2,.lay.l3,.pipe{margin-right:58px}
+  .sup .b1{font-size:22px}.sup .b2{display:none}
+  .sup .appbox text{font-size:15px}.sup .appbox.ghost text{font-size:12.5px}
+  .sup .apilbl{font-size:15px}
+}
+
+
+/* ---------- Escada de autonomia (montada ao rolar) ---------- */
+.lad{margin-top:110px;height:340vh;position:relative}
+.lad-pin{position:sticky;top:64px;height:calc(100svh - 64px);min-height:540px;display:flex;flex-direction:column;justify-content:center;
+  background:var(--ink);color:var(--tx);border-radius:28px;padding:clamp(22px,4vh,40px) clamp(20px,4vw,52px);overflow:hidden}
+.lad-pin::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 55% at 90% 0%,rgba(201,165,131,.18),transparent 70%);pointer-events:none}
+.lad-pin > *{position:relative}
+.lad-hd h3{font-size:clamp(26px,3.4vw,44px);font-weight:700;letter-spacing:-.025em;margin-top:10px}
+.stair{position:relative;display:grid;grid-template-columns:repeat(4,1fr);align-items:end;height:clamp(210px,40vh,400px);margin-top:clamp(18px,3vh,34px);
+  border-bottom:1px solid rgba(201,165,131,.35)}
+.stp{position:relative;height:calc((var(--k) + 1) * 25%);padding:14px 16px;display:flex;flex-direction:column;gap:2px;
+  border-radius:10px 10px 0 0;transform:translateY(105%);opacity:0;transition:transform .9s var(--ease),opacity .5s var(--ease),filter .6s}
+.stp[data-i="0"]{--k:0;background:#2b2826}
+.stp[data-i="1"]{--k:1;background:#3b332d}
+.stp[data-i="2"]{--k:2;background:linear-gradient(180deg,#7a5f48,#5a4636)}
+.stp[data-i="3"]{--k:3;background:linear-gradient(180deg,var(--gold-lt),var(--gold));color:var(--ink)}
+.stp.on{transform:none;opacity:1}
+.stp.cur{box-shadow:0 0 0 2px var(--gold-lt) inset}
+.stp em{font-style:normal;font-size:clamp(22px,3vw,40px);font-weight:800;line-height:1;opacity:.55}
+.stp b{font-size:clamp(12px,1.5vw,19px);font-weight:700}
+.stp[data-i="3"] em{opacity:.6}
+.stp[data-i="0"]{z-index:3}
+.pin{position:absolute;left:50%;bottom:calc(100% + 12px);translate:-50% 0;z-index:4;display:flex;align-items:center;gap:7px;white-space:nowrap;
+  font-size:9.5px;letter-spacing:.18em;font-weight:700;color:var(--ink);background:var(--gold-lt);border-radius:999px;padding:5px 10px 5px 7px}
+.pin::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;background:var(--gold-lt);rotate:45deg;translate:-50% 0}
+.pin i{width:8px;height:8px;border-radius:50%;background:#e0703a;animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(224,112,58,.55)}100%{box-shadow:0 0 0 9px rgba(224,112,58,0)}}
+.evo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.evo path{fill:none;stroke:var(--gold-lt);stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-dasharray:7 7;
+}
+.evo{transition:clip-path .8s var(--ease)}
+.evo-lbl{position:absolute;right:0;top:-46px;font-size:10px;letter-spacing:.24em;font-weight:700;color:var(--gold);opacity:0;transition:opacity .6s}
+.stair.full .evo-lbl{opacity:1}
+.lad-detail{margin-top:clamp(14px,2.6vh,24px);display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.ld{padding:4px 16px 0 16px;border-left:1px solid rgba(201,165,131,.18);opacity:.18;transition:opacity .6s var(--ease)}
+.ld:first-child{border-left:0;padding-left:0}
+.ld.on{opacity:1}
+.ld-h{display:flex;align-items:center;gap:10px}
+.ld .dn{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:rgba(201,165,131,.25);color:var(--gold-lt);font-weight:800;font-size:14px;flex:none;transition:background .4s,color .4s}
+.ld.cur .dn{background:var(--gold);color:var(--ink)}
+.ld h4{font-size:clamp(16px,1.5vw,20px);font-weight:700}
+.ld .def{font-size:clamp(13.5px,1.15vw,15.5px);line-height:1.4;color:var(--gold-lt);margin-top:8px}
+.ld .ex{font-size:13px;line-height:1.5;color:var(--tx2);margin-top:6px}
+.ld .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.ld .tags a{font-size:10.5px;font-weight:600;border:1px solid rgba(201,165,131,.45);color:var(--gold-lt);border-radius:999px;padding:3px 9px}
+.ld .tags a:hover{background:var(--gold);color:var(--ink)}
+.lad-dots{position:absolute;right:clamp(20px,4vw,52px);bottom:22px;display:flex;gap:6px}
+.lad-dots i{width:22px;height:3px;border-radius:3px;background:rgba(237,235,231,.18);transition:background .3s}
+.lad-dots i.on{background:var(--gold)}
+.ladder-end{margin-top:40px;font-size:clamp(18px,2vw,24px);line-height:1.5;color:var(--ink);font-weight:500}
+@media (max-width:760px){
+  .lad{height:300vh}
+  .lad-pin{border-radius:20px;padding:22px 16px}
+  .stp{padding:10px 8px}
+  .stp b{font-size:11.5px}
+  .pin{font-size:8px;letter-spacing:.12em;left:0;translate:0 0}
+  .pin::after{left:18px}
+  .lad-detail{grid-template-columns:1fr;gap:8px}
+  .ld,.ld:first-child{border-left:0;padding:0;display:grid;grid-template-columns:26px 1fr;column-gap:10px;align-items:baseline}
+  .ld-h{display:contents}
+  .ld .dn{width:24px;height:24px;font-size:11px;border-radius:7px;grid-row:span 2}
+  .ld h4{font-size:14px}
+  .ld .def{grid-column:2;margin-top:0;font-size:13px}
+  .ld .ex,.ld .tags{display:none}
+  .lad-dots{bottom:14px}
+  .evo-lbl{display:none}
+}
+@media (max-height:560px), (prefers-reduced-motion:reduce){
+  .lad{height:auto}
+  .lad-pin{position:relative;top:0;height:auto}
+}
+
+/* =====================================================================
+   BLOCO 1 · ENTENDER O CLAUDE
+   ===================================================================== */
+.b1{padding:120px 0 60px;border-top:1px solid rgba(20,19,19,.08)}
+.b1-hd{margin-bottom:10px}
+.tnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tnav a{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid rgba(20,19,19,.12);border-radius:999px;padding:7px 14px 7px 7px;font-size:13px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
+.tnav a b{display:inline-grid;place-items:center;min-width:30px;height:26px;border-radius:999px;background:var(--ink);color:var(--gold-lt);font-size:11px;padding:0 6px}
+.tnav a:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tnav a.sk{border-style:dashed}
+.lk{color:#8a6446;font-weight:600;border-bottom:1px solid rgba(138,100,70,.35)}
+.lk:hover{border-bottom-color:#8a6446}
+
+.topic{margin-top:40px;background:#fff;border:1px solid rgba(20,19,19,.08);border-radius:26px;overflow:hidden;box-shadow:0 40px 80px -60px rgba(20,19,19,.45);scroll-margin-top:84px}
+.tp-hd{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start;padding:36px clamp(20px,3.6vw,48px) 28px;background:linear-gradient(180deg,#fbfaf8,#fff)}
+.tp-n{font-size:clamp(46px,5.4vw,76px);font-weight:800;line-height:.85;letter-spacing:-.04em;
+  background:linear-gradient(140deg,var(--gold-dp),var(--gold) 55%,var(--gold-lt));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tp-k{font-size:10.5px;letter-spacing:.24em;font-weight:700;color:var(--gold-dp)}
+.tp-hd h3{font-size:clamp(24px,2.8vw,36px);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-top:6px}
+.tp-lead{margin-top:12px;font-size:clamp(16px,1.5vw,18.5px);line-height:1.55;color:#3d3935;max-width:820px}
+.tp-bd{padding:6px clamp(20px,3.6vw,48px) 40px;border-top:1px solid rgba(20,19,19,.06)}
+.tp-bd > h5,.tp-bd h5{font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--gold-dp);margin:30px 0 12px}
+.tp-bd p{font-size:15.5px;line-height:1.65;color:#2f2b28}
+.tp-bd p+p{margin-top:10px}
+.tp-bd .ideas{margin-bottom:16px}
+.tp-bd .small{font-size:13.5px;color:#6b625a;margin-top:12px}
+.tp-bd .steps{margin-top:4px}
+.steps.neg li::before{background:#efe9e2;color:#8a6446}
+.kv{list-style:none;counter-reset:k;display:grid;gap:10px}
+.kv li{counter-increment:k;display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:15px;line-height:1.55;color:#2f2b28}
+.kv li::before{content:counter(k);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--gold-lt);font-size:12px;font-weight:700}
+.kv li b{font-weight:600;color:var(--ink)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-top:6px}
+.two > div > h5:first-child{margin-top:30px}
+
+/* tabelas do bloco 1 */
+.tbl2{margin-top:16px;border:1px solid rgba(20,19,19,.08);border-radius:16px;overflow:hidden;background:#fff}
+.tbl2 table{width:100%;border-collapse:collapse}
+.tbl2 th{background:var(--ink);color:var(--tx);text-align:left;font-size:11px;letter-spacing:.16em;font-weight:600;padding:14px 18px;text-transform:uppercase}
+.tbl2 td{padding:13px 18px;font-size:15px;line-height:1.45;color:#3d3935;border-top:1px solid rgba(20,19,19,.07);vertical-align:middle}
+.tbl2 tbody tr:nth-child(even) td{background:#faf9f7}
+.tbl2.yn3 th:nth-child(2),.tbl2.yn3 th:nth-child(3),.tbl2.yn3 td:nth-child(2),.tbl2.yn3 td:nth-child(3){text-align:center;width:18%}
+.tbl2.yn3 th:nth-child(3){color:var(--gold)}
+.yn{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13.5px;border-radius:999px;padding:4px 10px}
+.yn svg{width:13px;height:13px}
+.yn.y{background:rgba(46,125,80,.1);color:#2e7d50}
+.yn.n{background:rgba(20,19,19,.05);color:#8f877f}
+.tbl2.plans td:first-child{width:16%}
+.tbl2.plans td:last-child{width:28%;font-weight:600;color:#7a5539}
+.tbl2.plans tbody tr:last-child td{background:rgba(201,165,131,.10)}
+
+/* caixas */
+.tbs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.tbs.solo{grid-template-columns:1fr}
+.tb{display:grid;grid-template-columns:auto 1fr;gap:14px;border-radius:16px;padding:18px 20px}
+.tb .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center}
+.tb .ic svg{width:19px;height:19px}
+.tb b{display:block;font-size:10.5px;letter-spacing:.22em;margin-bottom:6px}
+.tb p{font-size:15px;line-height:1.55}
+.tb .steps{margin-top:10px}
+.tb.cmp{background:rgba(201,165,131,.12)}.tb.cmp .ic{background:rgba(201,165,131,.25);color:#8a6446}.tb.cmp b{color:#8a6446}
+.tb.warn{background:rgba(224,112,58,.07)}.tb.warn .ic{background:rgba(224,112,58,.14);color:#c2410c}.tb.warn b{color:#c2410c}
+.tb.ok{background:rgba(46,125,80,.07)}.tb.ok .ic{background:rgba(46,125,80,.14);color:#2e7d50}.tb.ok b{color:#2e7d50}
+.tb.star{background:var(--ink);color:var(--tx)}.tb.star .ic{background:rgba(201,165,131,.2);color:var(--gold-lt)}.tb.star b{color:var(--gold)}.tb.star p{color:var(--tx)}
+
+/* exemplo do Conference */
+.confx{margin-top:24px;border-radius:18px;padding:22px 22px 22px;background:var(--ink);color:var(--tx);position:relative;overflow:hidden}
+.confx::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 100% 0%,rgba(201,165,131,.16),transparent 70%);pointer-events:none}
+.confx > *{position:relative}
+.ctag{display:inline-block;font-size:9.5px;letter-spacing:.22em;font-weight:700;color:var(--ink);background:var(--gold);border-radius:999px;padding:4px 10px}
+.ctag.light{background:var(--ink);color:var(--gold-lt)}
+.confx h6{font-size:17px;font-weight:600;margin:12px 0 12px}
+.confx p{color:var(--tx2)}
+.confx .steps li,.confx .kv li{color:var(--tx2)}
+.confx .steps li::before,.confx .kv li::before{background:var(--gold);color:var(--ink)}
+.confx .kv li b{color:var(--tx)}
+
+.sub-hd{margin-top:44px;padding-top:30px;border-top:1px dashed rgba(20,19,19,.14)}
+.sub-hd span{font-size:10.5px;letter-spacing:.24em;font-weight:700;color:var(--gold-dp)}
+.sub-hd h4{font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.015em;margin:6px 0 10px}
+
+/* medidores de uso */
+.usage{min-height:0;border-radius:18px;margin-top:30px}
+.um{margin-top:12px}
+.um small{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.16em;color:var(--tx2);margin-bottom:7px}
+.um .uv{color:var(--gold-lt);font-weight:700}
+.um i{display:block;height:12px;border-radius:9px;background:rgba(237,235,231,.08);overflow:hidden;position:relative}
+.um i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v,0%);background:linear-gradient(90deg,var(--gold-dp),var(--gold-lt));border-radius:9px;transition:width .5s var(--ease)}
+.um i.full::after{background:linear-gradient(90deg,#c2410c,#f0a070)}
+.um em{display:block;font-style:normal;font-size:11px;color:#8f877f;margin-top:6px}
+
+/* projeto como pasta */
+.proj{min-height:0;border-radius:18px;margin-top:30px}
+.folder{position:relative;margin-top:4px}
+.ftab{display:inline-block;background:var(--gold);color:var(--ink);font-size:10px;letter-spacing:.2em;font-weight:700;border-radius:10px 10px 0 0;padding:6px 14px}
+.fbody{border:1px solid var(--gold);border-radius:0 14px 14px 14px;padding:14px;display:flex;flex-wrap:wrap;gap:6px;background:rgba(201,165,131,.08)}
+.fi{font-size:12px;background:#1f1c1a;border:1px solid rgba(201,165,131,.35);border-radius:8px;padding:6px 10px}
+.chats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:22px;position:relative}
+.chats::before{content:"";position:absolute;left:12%;right:12%;top:-16px;height:14px;border:1px dashed rgba(201,165,131,.5);border-bottom:0;border-radius:8px 8px 0 0}
+.chats span{font-size:11px;text-align:center;border:1px solid rgba(237,235,231,.18);border-radius:10px;padding:9px 4px;color:var(--tx2);
+  opacity:0;translate:0 10px;transition:opacity .5s var(--ease),translate .5s var(--ease)}
+.viz.in .chats span{opacity:1;translate:0 0}
+.viz.in .chats span:nth-child(2){transition-delay:.15s}.viz.in .chats span:nth-child(3){transition-delay:.3s}.viz.in .chats span:nth-child(4){transition-delay:.45s}
+
+.vs2{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
+.vs2 > div{border:1px solid rgba(20,19,19,.1);border-radius:16px;padding:18px}
+.vs2 > div.hl{border-color:var(--gold);background:rgba(201,165,131,.08)}
+.vs2 b{font-size:16px}
+
+.signs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.signs div{background:var(--paper);border-radius:14px;padding:16px;font-size:14.5px;line-height:1.45;color:#2f2b28}
+.signs i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(224,112,58,.14);color:#c2410c;font-style:normal;font-weight:700;font-size:12px;margin-bottom:10px}
+.flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:6px}
+.flow4 > div{position:relative;padding:18px 18px 18px 0}
+.flow4 > div + div{padding-left:18px;border-left:1px solid rgba(20,19,19,.08)}
+.flow4 > div > span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--gold-lt);font-weight:700;font-size:13px;margin-bottom:12px}
+.flow4 b{display:block;font-size:15.5px;line-height:1.35;margin-bottom:8px}
+.flow4 p{font-size:14px!important;color:#4a4540!important}
+
+.el4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.el4 > div{border-radius:16px;padding:18px;border:1px solid rgba(20,19,19,.08)}
+.el4 > div > span{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;font-weight:800;font-size:13px;margin-bottom:10px}
+.el4 b{display:block;font-size:17px;margin-bottom:4px}
+.el4 p{font-size:14px!important}
+.el4 > div:nth-child(1) span,.m1{background:rgba(201,165,131,.35)}
+.el4 > div:nth-child(2) span,.m2{background:rgba(120,160,190,.3)}
+.el4 > div:nth-child(3) span,.m3{background:rgba(150,190,140,.3)}
+.el4 > div:nth-child(4) span,.m4{background:rgba(210,140,140,.28)}
+.ba{display:grid;grid-template-columns:.7fr 1.3fr;gap:12px}
+.ba > div{border-radius:16px;padding:18px 20px}
+.ba .bad{background:#f3f1ee;border:1px dashed rgba(20,19,19,.2)}
+.ba .bad p{color:#8f877f!important;text-decoration:line-through;text-decoration-color:rgba(208,69,42,.5)}
+.ba .good{background:#fff;border:1px solid var(--gold)}
+.bl{display:block;font-size:10px;letter-spacing:.22em;font-weight:700;margin-bottom:10px;color:#8f877f}
+.good .bl{color:#2e7d50}
+.annot{line-height:2!important}
+.annot mark{color:inherit;border-radius:5px;padding:2px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.legend4{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.legend4 span{font-size:11px;font-weight:600;border-radius:999px;padding:3px 10px}
+.tips3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tips3 > div{border:1px solid rgba(20,19,19,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.tips3 > div > span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--gold-lt);font-weight:700;font-size:12px}
+.tips3 b{font-size:15.5px;line-height:1.35;margin-top:4px}
+.tips3 p{font-size:14px!important}
+.tips3 .prompt{margin-top:auto}
+.tips3 .prompt pre,.born .prompt pre{padding-right:0;padding-top:38px}
+.tips3 .prompt .copy,.born .prompt .copy{top:8px;right:8px}
+
+.feature{margin-top:26px;border-radius:20px;padding:24px;background:linear-gradient(140deg,#f6efe6,#fff);border:1px solid rgba(201,165,131,.4)}
+.feature h4{font-size:clamp(20px,2.2vw,26px);font-weight:700;margin:12px 0 12px}
+.mini-q{position:relative;font-size:clamp(16px,1.6vw,19px);line-height:1.55;color:#2a2827;font-weight:500;padding-left:22px;border-left:3px solid var(--gold);margin-bottom:16px}
+.types3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.types3 > div{border:1px solid rgba(20,19,19,.08);border-radius:16px;padding:18px}
+.types3 svg{width:26px;height:26px;color:var(--gold-dp);margin-bottom:10px}
+.types3 b{display:block;font-size:16px;margin-bottom:4px}
+.types3 p{font-size:14px!important}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pgrid .prompt{margin-top:0}
+
+.born{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:12px;margin-top:6px}
+.born > div{border:1px solid rgba(20,19,19,.08);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.born > div > span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--gold-lt);font-weight:700;font-size:12px}
+.born .prompt{margin-top:0}
+.ideas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ideas.col{grid-template-columns:1fr}
+.ideas div{background:var(--paper);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.45;position:relative;padding-left:38px}
+.ideas div::before{content:"";position:absolute;left:16px;top:20px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+
+.conns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.conn{border:1px solid rgba(20,19,19,.1);border-radius:18px;overflow:hidden;background:#fff}
+.conn.adv{border-style:dashed}
+.ch{display:flex;gap:12px;align-items:center;padding:16px 18px;background:var(--ink);color:var(--tx)}
+.conn.adv .ch{background:#2a2827}
+.ch > span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--gold);color:var(--ink);font-weight:800;font-size:14px;flex:none}
+.ch h6{font-size:17px;font-weight:700}
+.ch small{display:block;font-size:11.5px;color:var(--tx2);margin-top:1px}
+.cr{padding:12px 18px;border-top:1px solid rgba(20,19,19,.06)}
+.cr b{display:block;font-size:10.5px;letter-spacing:.18em;color:var(--gold-dp);margin-bottom:4px;text-transform:uppercase}
+.cr p{font-size:14px!important;line-height:1.5!important}
+
+.ceo{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-top:26px}
+.role{border-radius:20px;padding:22px}
+.role.c1{background:var(--paper);border:1px solid rgba(20,19,19,.1)}
+.role.c2{background:var(--ink);color:var(--tx)}
+.rk{font-size:10.5px;letter-spacing:.24em;font-weight:700;color:var(--gold-dp)}
+.role.c2 .rk{color:var(--gold)}
+.role h6{font-size:24px;font-weight:700;margin:6px 0 14px}
+.role dl{display:grid;gap:10px}
+.role dt{font-size:10.5px;letter-spacing:.16em;font-weight:600;color:#8f877f;text-transform:uppercase}
+.role dd{font-size:15px;line-height:1.45;margin-top:-6px}
+.role-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11px;color:#8f877f}
+.role-arrow svg{width:30px;height:30px;color:var(--gold-dp)}
+
+/* cartão de prompt com copiar */
+.prompt{position:relative;margin-top:14px;background:#1a1817;color:#ece6dc;border-radius:14px;padding:14px 16px 14px;border:1px solid rgba(201,165,131,.3)}
+.prompt .pt{display:block;font-size:9.5px;letter-spacing:.22em;font-weight:700;color:var(--gold);margin-bottom:8px}
+.prompt pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word;margin:0;padding-right:96px}
+.prompt .copy{position:absolute;right:10px;top:10px;display:inline-flex;align-items:center;gap:6px;font-family:var(--f);font-size:10px;letter-spacing:.16em;font-weight:700;
+  background:var(--gold-lt);color:var(--ink);border:0;border-radius:999px;padding:7px 11px;cursor:pointer;transition:background .2s,transform .15s}
+.prompt .copy svg{width:13px;height:13px}
+.prompt .copy:hover{background:#fff}
+.prompt .copy:active{transform:scale(.96)}
+.prompt .copy.ok{background:#2e9d5b;color:#fff}
+.prompt .pn{font-size:12px!important;color:#a69d94!important;margin-top:8px}
+
+/* =====================================================================
+   SKILLS RECOMENDADAS
+   ===================================================================== */
+.sks{padding:110px 0 140px;border-top:1px solid rgba(20,19,19,.08)}
+.skill{margin-top:40px;background:#fff;border:1px solid rgba(20,19,19,.08);border-radius:26px;padding:34px clamp(20px,3.6vw,48px);box-shadow:0 40px 80px -60px rgba(20,19,19,.45);scroll-margin-top:84px}
+.sk-n{display:inline-block;font-size:10.5px;letter-spacing:.24em;font-weight:700;color:var(--ink);background:var(--gold);border-radius:999px;padding:5px 12px}
+.sk-hd h3{font-size:clamp(26px,3vw,38px);font-weight:700;letter-spacing:-.02em;margin-top:12px}
+.sk-hd > p{font-size:16.5px;line-height:1.6;color:#3d3935;margin-top:10px;max-width:820px}
+.sk-use{margin-top:18px}
+.sk-use b{font-size:10.5px;letter-spacing:.22em;color:var(--gold-dp)}
+.sk-use p{font-size:15px;margin-top:6px}
+.prompt.big{margin-top:24px;padding:18px 20px 0}
+.prompt.big pre{padding-right:0;font-size:12.5px}
+.prompt.big.collapsed pre{max-height:320px;overflow:hidden}
+.prompt.big .fade{position:absolute;left:0;right:0;bottom:56px;height:90px;background:linear-gradient(transparent,#1a1817);pointer-events:none}
+.prompt.big:not(.collapsed) .fade{display:none}
+.prompt.big .pbar{position:relative;display:flex;justify-content:space-between;gap:10px;padding:12px 0 14px;margin-top:6px;border-top:1px solid rgba(237,235,231,.08)}
+.prompt.big .copy{position:static}
+.prompt.big .expand{font-family:var(--f);font-size:10px;letter-spacing:.16em;font-weight:700;background:none;border:1px solid rgba(237,235,231,.25);color:var(--tx);border-radius:999px;padding:7px 12px;cursor:pointer}
+.prompt.big .expand:hover{border-color:var(--gold)}
+.save{margin-top:24px}
+.save h5{font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--gold-dp);margin-bottom:12px}
+.save .small{font-size:13.5px;color:#6b625a;margin-top:12px}
+
+@media (max-width:980px){
+  .signs,.flow4,.el4,.ideas{grid-template-columns:1fr 1fr}
+  .flow4 > div,.flow4 > div + div{padding:16px;border:1px solid rgba(20,19,19,.08);border-radius:14px}
+  .flow4{gap:10px}
+  .conns,.tips3,.types3,.born{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .b1{padding:90px 0 40px}
+  .tp-hd{grid-template-columns:1fr;gap:10px;padding:26px 20px 22px}
+  .tp-bd{padding:4px 20px 30px}
+  .two,.tbs,.vs2,.ba,.pgrid,.ceo{grid-template-columns:1fr}
+  .signs,.el4,.ideas{grid-template-columns:1fr}
+  .flow4{grid-template-columns:1fr}
+  .role-arrow{flex-direction:row;rotate:0deg}
+  .role-arrow svg{rotate:90deg}
+  .tbl2 th{padding:11px 10px;font-size:9.5px;letter-spacing:.1em}
+  .tbl2 td{padding:11px 10px;font-size:13px}
+  .tbl2.yn3 td:nth-child(2),.tbl2.yn3 td:nth-child(3){width:22%}
+  .yn{padding:3px 7px;font-size:11.5px;gap:4px}
+  .tbl2.plans td:first-child{width:auto}
+  .chats{grid-template-columns:1fr 1fr}
+  .chats::before{display:none}
+  .prompt pre{padding-right:0;padding-top:38px}
+  .prompt .pt + pre{padding-top:16px}
+  .prompt.big pre{padding-top:0}
+  .tnav a{font-size:12px}
+  .skill{padding:26px 20px}
+  .prompt.big .pbar{flex-direction:column}
+}
+
+
+/* ---------- vídeo "Comece por aqui" ---------- */
+.idx-sub{margin-top:14px;font-size:clamp(16px,1.5vw,19px);line-height:1.6;color:var(--tx2);max-width:720px}
+.film2{margin-top:36px;border-radius:22px;overflow:hidden;background:#000;border:1px solid rgba(201,165,131,.25);box-shadow:0 50px 100px -60px rgba(201,165,131,.45)}
+.film2 .stage{position:relative;aspect-ratio:16/9;background:#000}
+.film2 .v{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;transition:opacity .25s}
+.film2 .v.act{opacity:1}
+.film2 .v:first-child{opacity:1}
+.film2.started .v:not(.act){opacity:0}
+.cover{position:absolute;inset:0;z-index:3;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:18px;color:var(--tx);
+  background:linear-gradient(180deg,rgba(20,19,19,.15),rgba(20,19,19,.65)),url(https://material-apoio-master.vercel.app/material-apoio/media/aula/aula-capa.jpg) center/cover;font-family:var(--f);transition:opacity .4s}
+.cover .pb{display:grid;place-items:center;width:clamp(64px,8vw,96px);height:clamp(64px,8vw,96px);border-radius:50%;color:var(--ink);
+  background:linear-gradient(135deg,var(--gold-lt),var(--gold));box-shadow:0 0 0 10px rgba(201,165,131,.18),0 20px 50px -10px rgba(0,0,0,.6);transition:transform .3s var(--ease),box-shadow .3s}
+.cover .pb svg{width:42%;height:42%;margin-left:6%}
+.cover:hover .pb{transform:scale(1.07);box-shadow:0 0 0 16px rgba(201,165,131,.16),0 20px 50px -10px rgba(0,0,0,.6)}
+.cv-txt{display:flex;flex-direction:column;text-align:left}
+.cv-txt b{font-size:clamp(14px,1.6vw,20px);letter-spacing:.3em;font-weight:700}
+.cv-txt em{font-style:normal;font-size:11px;letter-spacing:.24em;color:var(--gold-lt);margin-top:4px}
+.film2.started .cover{opacity:0;pointer-events:none}
+.spin{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid rgba(243,230,200,.25);border-top-color:var(--gold-lt);z-index:2;opacity:0;animation:rot 1s linear infinite;pointer-events:none;transition:opacity .2s}
+.film2.loading .spin{opacity:1}
+@keyframes rot{to{rotate:360deg}}
+.ctrl{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#141313;border-top:1px solid rgba(201,165,131,.15)}
+.ctrl button{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:var(--tx);cursor:pointer;font-family:var(--f)}
+.ctrl button:hover{background:rgba(201,165,131,.14)}
+.ctrl svg{width:20px;height:20px}
+.c-play .i-pause,.film2.playing .c-play .i-play{display:none}
+.film2.playing .c-play .i-pause{display:block}
+.c-mute .i-off,.film2.muted .c-mute .i-on{display:none}
+.film2.muted .c-mute .i-off{display:block}
+.c-rate{width:auto!important;padding:0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;border:1px solid rgba(237,235,231,.2)!important}
+.c-time{flex:none;font-size:12.5px;color:var(--tx2);font-variant-numeric:tabular-nums;min-width:92px}
+.c-bar{position:relative;flex:1;height:22px;cursor:pointer;touch-action:none}
+.c-bar::before,.c-bar i{content:"";position:absolute;left:0;top:50%;height:4px;margin-top:-2px;border-radius:4px}
+.c-bar::before{right:0;background:rgba(237,235,231,.12)}
+.c-bar .buf{background:rgba(237,235,231,.22);width:0}
+.c-bar .prog{background:linear-gradient(90deg,var(--gold-dp),var(--gold-lt));width:0}
+.c-bar .knob{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--gold-lt);left:0;box-shadow:0 0 0 4px rgba(201,165,131,.25);transition:transform .15s}
+.c-bar:hover .knob{transform:scale(1.2)}
+.c-bar .tip{position:absolute;bottom:24px;translate:-50% 0;font-size:11px;background:var(--gold-lt);color:var(--ink);font-weight:700;border-radius:6px;padding:3px 7px;opacity:0;pointer-events:none;transition:opacity .15s}
+.c-bar:hover .tip{opacity:1}
+.film2:fullscreen,.film2:-webkit-full-screen{border-radius:0;border:0;display:flex;flex-direction:column;background:#000}
+.film2:fullscreen .stage{flex:1;aspect-ratio:auto}
+@media (max-width:760px){
+  .film2{border-radius:14px;margin-top:26px}
+  .ctrl{gap:6px;padding:8px 8px}
+  .ctrl button{width:32px;height:32px}
+  .c-time{min-width:36px;font-size:11px}
+  .c-time #aulaTot,.c-time .sl{display:none}
+  .c-mute{display:none!important}
+  .cover{flex-direction:column;gap:10px}
+  .cv-txt{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#inicio"><b>P2</b>NUTRITION ACADEMY</a>
+  <nav><span class="chap" id="chap">MASTER CONFERENCE</span><a class="pill" href="#indice">ÍNDICE</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="inicio" data-chap="MASTER CONFERENCE">
+    <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+    <div class="glow" aria-hidden="true"></div>
+
+    <p class="kicker"><i>[</i>MATERIAL DE APOIO<i>]</i></p>
+    <h1 class="mega" id="mega" aria-label="Master Conference"><span>MASTER</span></h1>
+
+    <div class="cast" id="cast"></div>
+    <div class="names" id="names" aria-hidden="true"></div>
+
+    <div class="base">
+      <p class="conf" aria-hidden="true"><span class="br l">[</span><span class="word">CONFERENCE</span><span class="br r">]</span></p>
+
+    </div>
+    <div class="row">
+        <span class="date" id="quando"></span>
+        <a class="btn" href="#indice">VER O ÍNDICE
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v11M3 8.5l5 5 5-5"/></svg></a>
+      </div>
+    <span class="cue" aria-hidden="true"></span>
+  </section>
+
+  <!-- ===================== DOBRA 2 · ÍNDICE (vazio por enquanto) ===================== -->
+  <section class="idx" id="indice" data-chap="COMECE POR AQUI">
+    <div class="wrap">
+      <span class="kick rv"><i>[</i>COMECE POR AQUI<i>]</i></span>
+      <h2 class="h2 rv d1">Como usar este material</h2>
+      <p class="idx-sub rv d2">Álex Porto explica o que tem em cada parte desta página e por onde começar.</p>
+
+      <div class="film2 rv d2" id="aula" data-dur="24 MIN">
+        <div class="stage">
+          <video class="v" playsinline preload="metadata" poster="https://material-apoio-master.vercel.app/material-apoio/media/aula/aula-capa.jpg"></video>
+          <video class="v" playsinline preload="none"></video>
+          <button class="cover" type="button" aria-label="Assistir ao vídeo">
+            <span class="pb"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+            <span class="cv-txt"><b>ASSISTIR</b><em id="aulaDur">24 MIN</em></span>
+          </button>
+          <div class="spin" aria-hidden="true"></div>
+        </div>
+        <div class="ctrl">
+          <button class="c-play" type="button" aria-label="Tocar ou pausar">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+          </button>
+          <span class="c-time"><span id="aulaCur">0:00</span><span class="sl"> / <span id="aulaTot">0:00</span></span></span>
+          <div class="c-bar" id="aulaBar" role="slider" aria-label="Posição do vídeo" tabindex="0"><i class="buf"></i><i class="prog"></i><b class="knob"></b><span class="tip" id="aulaTip">0:00</span></div>
+          <button class="c-rate" type="button" aria-label="Velocidade">1x</button>
+          <button class="c-mute" type="button" aria-label="Som">
+            <svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+            <svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+          </button>
+          <button class="c-fs" type="button" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+        </div>
+      </div>
+      <!-- o índice entra aqui quando todos os conteúdos estiverem prontos -->
+    </div>
+  </section>
+
+  <!-- ===================== SESSÃO 01 · CAPA ===================== -->
+  <section class="scover" id="ia" data-chap="INTELIGÊNCIA ARTIFICIAL">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="inner">
+      <span class="snum">SESSÃO 01</span>
+      <h2 class="stitle" aria-label="Inteligência Artificial">
+        <span class="ln l1" data-split>INTELIGÊNCIA</span>
+        <span class="ln l2">ARTIFICIAL</span>
+      </h2>
+      <p class="ssub">AS IAS &nbsp;·&nbsp; ABECEDÁRIO DA IA</p>
+    </div>
+  </section>
+
+  <!-- ===================== BLOCO 0 · CLAUDE x CHATGPT ===================== -->
+  <section class="paper b0" id="bloco-0" data-chap="INTELIGÊNCIA ARTIFICIAL" data-tone="light">
+    <div class="wrap">
+      <span class="kick rv"><i>[</i>BLOCO 0<i>]</i></span>
+      <h2 class="h2 rv d1">As IAs e o que corresponde a quê</h2>
+
+      <figure class="quote rv d2">
+        <blockquote>
+          <p>Vamos usar o Claude porque eu estou mais familiarizado e habituado com ele, e, na minha opinião, ele fornece mais ferramentas profissionais para nós.</p>
+          <p>Porém, quem usa o ChatGPT consegue aplicar o mesmo método. As funções existem dos dois lados, com nomes diferentes.</p>
+          <p>Eu uso mais o Claude, mas ainda uso muito o ChatGPT também.</p>
+        </blockquote>
+        <figcaption>ÁLEX PORTO</figcaption>
+      </figure>
+
+      <div class="tbl rv">
+        <table>
+          <thead><tr><th class="tc">No Claude</th><th class="tg">No ChatGPT</th><th>O que é</th></tr></thead>
+          <tbody id="vsRows"></tbody>
+        </table>
+      </div>
+
+      <div class="closing2">
+        <p class="rv">Com o tempo, você vai desenvolver o feeling de qual IA é melhor para determinada tarefa.</p>
+        <p class="rv d1">Recomendo sempre assinar as duas.</p>
+        <p class="rv d2 last">Porém, hoje vamos usar o Claude como a referência.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABECEDÁRIO DA IA ===================== -->
+  <section class="paper abc" id="abecedario" data-chap="INTELIGÊNCIA ARTIFICIAL" data-tone="light">
+    <div class="wrap abc-top">
+      <span class="kick rv"><i>[</i>ABECEDÁRIO DA IA<i>]</i></span>
+      <h2 class="h2 rv d1">Abecedário da IA</h2>
+      <p class="lede rv d2" style="margin-top:14px">Oito termos que você vai ouvir no evento e no dia a dia, em três grupos.</p>
+      <nav class="letters rv d3" aria-label="Termos">
+        <a href="#t-agente"><b>A</b>Agente</a><a href="#t-api"><b>A</b>API</a><a href="#t-llm"><b>L</b>LLM</a><a href="#t-token"><b>T</b>Token</a>
+        <span class="sep"></span>
+        <a href="#t-artefato"><b>A</b>Artefato</a><a href="#t-conector"><b>C</b>Conector</a><a href="#t-skill"><b>S</b>Skill</a>
+        <span class="sep"></span>
+        <a href="#t-vibe"><b>V</b>Vibe coding</a>
+      </nav>
+
+      <!-- mapa de base -->
+      <div class="map rv" id="mapa">
+        <span class="kick"><i>[</i>ANTES DOS TERMOS<i>]</i></span>
+        <h3 style="margin-top:12px">IA não é o nome de um aplicativo</h3>
+        <p class="lede">Inteligência artificial é a área inteira. Dentro dela existem três camadas, e o Claude é só a última delas.</p>
+        <div class="map-grid">
+          <div class="lab">EMPRESA<small>quem cria</small></div>
+          <div class="mcell" style="transition-delay:.1s"><strong>Anthropic</strong><span>empresa que cria o Claude</span></div>
+          <div class="mcell" style="transition-delay:.2s"><strong>OpenAI</strong><span>empresa que cria o ChatGPT</span></div>
+          <div class="lab">MODELO (LLM)<small>o "cérebro"</small></div>
+          <div class="mcell" style="transition-delay:.35s"><strong>Opus · Sonnet · Haiku</strong><span>os modelos que rodam no Claude</span></div>
+          <div class="mcell" style="transition-delay:.45s"><strong>GPT</strong><span>os modelos que rodam no ChatGPT</span></div>
+          <div class="lab">APLICATIVO<small>onde você conversa</small></div>
+          <div class="mcell hl" style="transition-delay:.6s"><strong>Claude</strong><span>site, celular e Claude Desktop</span></div>
+          <div class="mcell hl" style="transition-delay:.7s"><strong>ChatGPT</strong><span>site, celular e app para computador</span></div>
+        </div>
+        <div class="map-foot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+          <span>Quando alguém diz "a IA fez", quase sempre quer dizer: um aplicativo (Claude ou ChatGPT) usou um modelo (LLM) para fazer a tarefa.</span>
+        </div>
+      </div>
+
+      <!-- ===================== GRUPO 1 ===================== -->
+      <div class="grp rv"><h3>Termos gerais</h3><span>4 TERMOS</span></div>
+
+      <!-- AGENTE -->
+      <article class="term rv" id="t-agente">
+        <header class="term-hd">
+          <div class="letter">A</div>
+          <div><h4>Agente</h4>
+            <p class="one">Um agente é uma IA que recebe um objetivo e <mark>executa várias etapas sozinha</mark> até entregar o resultado.</p></div>
+        </header>
+        <div class="term-bd">
+          <div class="txt">
+            <h5>O QUE ELE FAZ SOZINHO</h5>
+            <div class="chips"><span>Pesquisa</span><span>Abre arquivos</span><span>Usa outras ferramentas</span><span>Confere o que fez</span><span>Entrega pronto</span></div>
+            <h5>A DIFERENÇA EM UMA LINHA</h5>
+            <p>No chat comum, a IA responde. No modo agente, ela faz.</p>
+            <h5>EXEMPLO DO CONFERENCE</h5>
+            <p>O pedido foi "me manda uma planilha com quem comprou a gravação e não é aluno do Master". O Claude consultou a Hotmart, cruzou com a lista de alunos, montou a planilha e salvou na pasta do computador.</p>
+          </div>
+          <div class="viz" data-viz="agente">
+            <div class="vlab">O MESMO PEDIDO, DOIS JEITOS</div>
+            <div class="ag">
+              <div class="ag-col">
+                <h6>CHAT COMUM</h6>
+                <div class="bub me">Como eu cruzo quem comprou a gravação com os alunos do Master?</div>
+                <div class="bub ai">Você pode exportar as duas listas e comparar os e-mails…</div>
+                <span class="ag-tag">ELE RESPONDE. VOCÊ FAZ.</span>
+              </div>
+              <div class="ag-col on">
+                <h6>MODO AGENTE</h6>
+                <div class="bub me">Me manda uma planilha com quem comprou a gravação e não é aluno do Master.</div>
+                <ul class="ag-steps">
+                  <li><i><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.5l2.2 2L9.5 3.5"/></svg></i>Consultou a Hotmart</li>
+                  <li><i><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.5l2.2 2L9.5 3.5"/></svg></i>Cruzou com a lista de alunos</li>
+                  <li><i><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.5l2.2 2L9.5 3.5"/></svg></i>Montou a planilha</li>
+                  <li><i><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.5l2.2 2L9.5 3.5"/></svg></i>Salvou na pasta do computador</li>
+                  <li class="last"><i><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.5l2.2 2L9.5 3.5"/></svg></i>Tarefa entregue</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="boxes">
+          <div class="box cmp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 7h10M7 12h7M4 4h16v16H4z"/></svg></span>
+            <div><b>COMPARAÇÃO</b><p>É a diferença entre um colega que tira sua dúvida e um assistente que volta com a tarefa feita.</p></div></div>
+          <div class="box warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg></span>
+            <div><b>CUIDADO</b><p>O agente também erra. Quanto mais etapas ele faz sozinho, mais importante é conferir o resultado final.</p></div></div>
+        </div>
+      </article>
+
+      <!-- API -->
+      <article class="term rv" id="t-api">
+        <header class="term-hd">
+          <div class="letter">A</div>
+          <div><h4>API</h4>
+            <p class="one">API é a forma padronizada de <mark>um sistema pedir dados ou ações a outro sistema</mark>.</p></div>
+        </header>
+        <div class="term-bd">
+          <div class="txt">
+            <h5>ONDE APARECE</h5>
+            <p>Quase toda ferramenta que você usa tem API. Quando o Claude busca suas vendas na Hotmart, o pedido passa pela API da Hotmart.</p>
+            <h5>COMPARAÇÃO</h5>
+            <p>A API é o garçom. Você faz o pedido, ele leva até a cozinha e traz o prato. Você nunca entra na cozinha.</p>
+          </div>
+          <div class="viz api" data-viz="api">
+            <div class="vlab">A API É O GARÇOM</div>
+            <svg viewBox="0 0 520 230" role="img" aria-label="Claude faz o pedido, a API leva até a Hotmart e traz os dados de volta">
+              <path id="pGo" class="path" d="M120 78 C 190 30, 230 30, 260 70 C 290 30, 330 30, 400 78"/>
+              <path id="pBack" class="path" d="M400 152 C 330 200, 290 200, 260 160 C 230 200, 190 200, 120 152"/>
+              <text class="lbl" x="260" y="22" text-anchor="middle">PEDIDO: "MINHAS VENDAS DE ONTEM"</text>
+              <text class="lbl" x="260" y="222" text-anchor="middle">PRATO: A LISTA DE VENDAS</text>
+              <g class="node"><rect x="10" y="70" width="110" height="90" rx="16"/><text class="t1" x="65" y="110" text-anchor="middle">Claude</text><text class="t2" x="65" y="130" text-anchor="middle">faz o pedido</text></g>
+              <g class="node mid"><rect x="205" y="70" width="110" height="90" rx="16"/><text class="t1" x="260" y="110" text-anchor="middle">API</text><text class="t2" x="260" y="130" text-anchor="middle">o garçom</text></g>
+              <g class="node"><rect x="400" y="70" width="110" height="90" rx="16"/><text class="t1" x="455" y="110" text-anchor="middle">Hotmart</text><text class="t2" x="455" y="130" text-anchor="middle">a cozinha</text></g>
+              <circle r="6" fill="#f3e6c8"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#pGo"/></animateMotion></circle>
+              <circle r="6" fill="#c9a583"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite"><mpath href="#pBack"/></animateMotion></circle>
+            </svg>
+            <div class="legend">
+              <div><b>Você / Claude</b> faz o pedido</div>
+              <div><b>API</b> leva e traz</div>
+              <div><b>Hotmart</b> guarda os dados</div>
+              <div><b>Os dados</b> voltam prontos</div>
+            </div>
+          </div>
+        </div>
+        <div class="boxes one-col">
+          <div class="box ok"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4L19 7"/></svg></span>
+            <div><b>TRANQUILO</b><p>Você não precisa mexer em API. Os conectores usam a API por baixo, e você só autoriza o acesso.</p></div></div>
+        </div>
+        <div class="la">
+          <div class="la-hd">
+            <span class="kick"><i>[</i>E AS IAS TAMBÉM TÊM API<i>]</i></span>
+            <h4>A API das LLMs e a "IA própria"</h4>
+          </div>
+
+          <!-- 1. poucas empresas vendem o cérebro -->
+          <div class="la-row">
+            <div class="la-txt">
+              <h5>QUEM VENDE O CÉREBRO</h5>
+              <p>As empresas que criam as LLMs, como a OpenAI (ChatGPT) e a Anthropic (Claude), também vendem o acesso aos seus modelos pela API. Qualquer empresa pode pagar por esse acesso e colocar o modelo dentro do próprio produto.</p>
+              <p>É assim que funciona a grande maioria das "IAs" que você vê no mercado: o app para nutricionista, o assistente de prescrição, a "IA da marca X". Por trás, quase sempre está o modelo de uma dessas poucas empresas, acessado pela API.</p>
+            </div>
+            <div class="viz la-viz" data-viz="supply">
+              <div class="vlab">POUCOS CÉREBROS, MUITAS "IAS"</div>
+              <svg class="sup" viewBox="0 0 520 330" role="img" aria-label="Três empresas no topo fornecem o modelo, pela API, para vários produtos embaixo">
+                <defs><linearGradient id="brg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e6c8"/><stop offset="1" stop-color="#c9a583"/></linearGradient></defs>
+                <g class="lines">
+                  <path id="sl1" d="M70 250 C 70 170, 90 140, 90 92"/>
+                  <path id="sl2" d="M194 250 C 194 170, 260 140, 260 92"/>
+                  <path id="sl3" d="M318 250 C 318 170, 260 140, 260 92"/>
+                  <path id="sl4" d="M442 250 C 442 170, 430 140, 430 92"/>
+                </g>
+                <text class="apilbl" x="260" y="176" text-anchor="middle">API</text>
+                <g class="brainbox"><rect x="20" y="30" width="140" height="62" rx="14"/><text class="b1" x="90" y="58" text-anchor="middle">OpenAI</text><text class="b2" x="90" y="78" text-anchor="middle">modelos GPT</text></g>
+                <g class="brainbox"><rect x="190" y="30" width="140" height="62" rx="14"/><text class="b1" x="260" y="58" text-anchor="middle">Anthropic</text><text class="b2" x="260" y="78" text-anchor="middle">modelos Claude</text></g>
+                <g class="brainbox"><rect x="360" y="30" width="140" height="62" rx="14"/><text class="b1" x="430" y="58" text-anchor="middle">Google</text><text class="b2" x="430" y="78" text-anchor="middle">modelos Gemini</text></g>
+                <g class="appbox"><rect x="14" y="250" width="112" height="56" rx="12"/><text x="70" y="274" text-anchor="middle">App para</text><text x="70" y="292" text-anchor="middle">nutricionista</text></g>
+                <g class="appbox"><rect x="138" y="250" width="112" height="56" rx="12"/><text x="194" y="274" text-anchor="middle">Assistente de</text><text x="194" y="292" text-anchor="middle">prescrição</text></g>
+                <g class="appbox"><rect x="262" y="250" width="112" height="56" rx="12"/><text x="318" y="274" text-anchor="middle">"IA da</text><text x="318" y="292" text-anchor="middle">marca X"</text></g>
+                <g class="appbox ghost"><rect x="386" y="250" width="112" height="56" rx="12"/><text x="442" y="283" text-anchor="middle">e muitas outras</text></g>
+                <circle r="4.5" class="pk"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#sl1"/></animateMotion></circle>
+                <circle r="4.5" class="pk"><animateMotion dur="2.4s" begin=".6s" repeatCount="indefinite"><mpath href="#sl2"/></animateMotion></circle>
+                <circle r="4.5" class="pk"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#sl3"/></animateMotion></circle>
+                <circle r="4.5" class="pk"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#sl4"/></animateMotion></circle>
+              </svg>
+              <p class="vnote">Os produtos de baixo são exemplos genéricos. Cada um aluga o modelo de uma empresa de cima.</p>
+            </div>
+          </div>
+
+          <!-- 2. o que é a "IA própria" -->
+          <div class="la-row rev">
+            <div class="viz la-viz" data-viz="stack">
+              <div class="vlab">O QUE TEM DENTRO DE UMA "IA PRÓPRIA"</div>
+              <div class="stack">
+                <div class="ctxwrap">
+                  <div class="lay l1"><b>Tela bonita</b><span>o app com a marca</span></div>
+                  <div class="lay l2"><b>Instruções</b><span>como ela deve responder</span></div>
+                  <div class="lay l3"><b>Base de conhecimento</b><span>os materiais da empresa</span></div>
+                  <div class="brk"><span>CONTEXTO</span></div>
+                </div>
+                <div class="pipe"><span>API</span></div>
+                <div class="lay l4"><b>Modelo (LLM)</b><span>da OpenAI, da Anthropic ou do Google</span></div>
+              </div>
+              <div class="eq"><span>"IA própria"</span> = <span class="g">contexto</span> + <span>cérebro alugado</span></div>
+            </div>
+            <div class="la-txt">
+              <h5>O QUE É A "IA PRÓPRIA"</h5>
+              <p>O que costuma ser chamado de "IA própria" é o modelo de uma dessas empresas somado a instruções, uma base de conhecimento e uma tela bonita. Ou seja: contexto.</p>
+            </div>
+          </div>
+
+          <!-- 3. por que quase ninguém cria a própria LLM -->
+          <div class="la-cost">
+            <div class="big rv">
+              <small>TREINAR UM MODELO DO ZERO CUSTA</small>
+              <strong>centenas de milhões de dólares</strong>
+              <div class="needs"><span>Centros de dados enormes</span><span>Equipes muito especializadas</span></div>
+            </div>
+            <div class="few rv d1">
+              <h5>QUEM FAZ ISSO</h5>
+              <p>Quase ninguém cria a própria LLM. Pouquíssimas empresas no mundo fazem isso: além da OpenAI e da Anthropic, o Google (Gemini) e mais algumas.</p>
+              <div class="chips" style="margin-top:12px"><span>OpenAI</span><span>Anthropic</span><span>Google (Gemini)</span><span>e mais algumas</span></div>
+            </div>
+          </div>
+
+          <!-- 4. por que você precisa saber -->
+          <div class="la-why">
+            <h5>POR QUE VOCÊ PRECISA SABER DISSO</h5>
+            <div class="why2">
+              <div class="rv"><b><i>1</i>Para não ser enganado</b>
+                <p>Quando alguém vender "a nossa IA exclusiva", pergunte qual modelo está por trás. O produto pode até ser bom, porque o valor pode estar no contexto que montaram. Mas não é um cérebro novo.</p>
+                <span class="ask">Pergunta-chave: "qual modelo está por trás?"</span></div>
+              <div class="rv d1"><b><i>2</i>O que muda o resultado é o contexto</b>
+                <p>As informações, os exemplos, as regras e os materiais que você entrega para a IA. Com o contexto certo, você tira do Claude ou do ChatGPT o que muitas ferramentas pagas entregam.</p></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- LLM -->
+      <article class="term rv" id="t-llm">
+        <header class="term-hd">
+          <div class="letter">L</div>
+          <div><h4>LLM</h4>
+            <p class="one">LLM é a sigla em inglês de "grande modelo de linguagem". É <mark>o "cérebro" por trás do Claude e do ChatGPT</mark>.</p></div>
+        </header>
+        <div class="term-bd">
+          <div class="txt">
+            <h5>COMO ELE APRENDEU</h5>
+            <p>Ele foi treinado com um volume enorme de textos e aprendeu os padrões da linguagem. Por isso escreve, resume e conversa com fluência.</p>
+            <h5>APLICATIVO X MODELO</h5>
+            <p>O Claude e o ChatGPT são os aplicativos. O LLM é o modelo que roda dentro deles. No Claude, os modelos se chamam Opus, Sonnet e Haiku.</p>
+            <h5>COMPARAÇÃO</h5>
+            <p>O aplicativo é o consultório. O LLM é o profissional que atende lá dentro.</p>
+          </div>
+          <div class="viz" data-viz="llm">
+            <div class="vlab">A SIGLA, LETRA POR LETRA</div>
+            <div class="acr">
+              <div><b>L</b><span>Large</span><em>Grande</em></div>
+              <div><b>L</b><span>Language</span><em>Linguagem</em></div>
+              <div><b>M</b><span>Model</span><em>Modelo</em></div>
+            </div>
+            <p class="acr-pt">Em português: <b>grande modelo de linguagem</b></p>
+            <div class="apps">
+              <div class="app"><div class="bar"><i></i><i></i><i></i></div><div class="nm">APLICATIVO<b>Claude</b></div>
+                <div class="brain"><small>LLM DENTRO</small><strong>Opus · Sonnet · Haiku</strong></div></div>
+              <div class="app"><div class="bar"><i></i><i></i><i></i></div><div class="nm">APLICATIVO<b>ChatGPT</b></div>
+                <div class="brain"><small>LLM DENTRO</small><strong>GPT</strong></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="how">
+          <div class="how-txt">
+            <h5>COMO ELE ESCREVE, PASSO A PASSO</h5>
+            <ol class="steps">
+              <li>Ele lê tudo o que já está escrito na frase.</li>
+              <li>Pensa nas palavras que costumam vir em seguida. Ele aprendeu isso lendo milhões de textos.</li>
+              <li>Escolhe a mais provável, coloca na frase e repete até terminar.</li>
+            </ol>
+            <p class="how-key">Ele não procura a resposta num arquivo. Ele monta a frase que <b>parece</b> mais certa. Quase sempre acerta. Quando não sabe, ele monta uma frase que parece certa do mesmo jeito.</p>
+          </div>
+          <div class="viz how-viz" data-viz="llmwrite">
+            <div class="vlab">VEJA ELE MONTANDO A FRASE</div>
+            <div class="sent" id="sent"></div>
+            <div class="cands">
+              <div class="cands-h"><span id="candT">Próxima palavra…</span><span id="candN"></span></div>
+              <div id="cands"></div>
+            </div>
+            <div class="hall" id="hall">
+              <div class="vlab" style="margin-bottom:10px">E QUANDO ELE NÃO SABE?</div>
+              <div class="bub me">Qual o telefone do consultório da Dra. Ana Lima?</div>
+              <div class="bub ai"><span id="hallA"></span></div>
+              <span class="stamp" id="stamp">INVENTADO</span>
+            </div>
+            <p class="vnote">Exemplo ilustrativo. A Dra. Ana Lima e as porcentagens não são reais.</p>
+          </div>
+        </div>
+        <div class="txt" style="border-top:1px solid rgba(20,19,19,.07)">
+          <h5>DUAS CONSEQUÊNCIAS PRÁTICAS</h5>
+          <div class="cons">
+            <div><b><i>1</i>Ele pode inventar</b><p>Ele escreve com segurança até quando não sabe. Às vezes inventa uma informação, e isso se chama alucinação. Por isso, todo dado clínico e todo número precisam ser conferidos.</p></div>
+            <div><b><i>2</i>Ele tem data de corte</b><p>Ele aprendeu até uma certa data. Para fatos mais recentes, precisa buscar na internet.</p></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TOKEN -->
+      <article class="term rv" id="t-token">
+        <header class="term-hd">
+          <div class="letter">T</div>
+          <div><h4>Token</h4>
+            <p class="one">Token é <mark>o pedaço de texto</mark> que a IA lê e escreve. Uma palavra pode virar um ou mais tokens.</p></div>
+        </header>
+        <div class="term-bd">
+          <div class="txt">
+            <h5>O QUE CONTA TOKENS</h5>
+            <p>Tudo o que entra e sai da conversa é contado em tokens:</p>
+            <div class="chips" style="margin-top:10px"><span>Suas mensagens</span><span>As respostas</span><span>Os arquivos anexados</span></div>
+            <h5>POR QUE ISSO IMPORTA</h5>
+            <ol class="steps">
+              <li>O tamanho máximo de uma conversa é medido em tokens. Conversas muito longas começam a perder detalhes do início.</li>
+              <li>O limite de uso do seu plano também é medido em tokens. Arquivos grandes e conversas longas gastam mais.</li>
+            </ol>
+          </div>
+          <div class="viz" data-viz="token">
+            <div class="vlab">COMO A IA "VÊ" UMA FRASE</div>
+            <div class="tok" id="tok"></div>
+            <p class="tok-count"><b id="tokn">0</b> tokens nesta frase · divisão ilustrativa, cada IA corta de um jeito</p>
+            <div class="win">
+              <div class="chatwin" aria-hidden="true"><div class="msgs" id="msgs"></div></div>
+              <div class="meters">
+                <div class="meter" id="mConv"><small><span>TAMANHO DA CONVERSA</span><span id="mConvT">0%</span></small><i></i></div>
+                <div class="meter" id="mPlan"><small><span>LIMITE DO PLANO</span><span id="mPlanT">0%</span></small><i></i></div>
+                <p class="vnote" style="margin-top:0">Quanto mais a conversa cresce, mais as mensagens do início ficam apagadas para a IA.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="txt" style="border-top:1px solid rgba(20,19,19,.07)">
+          <h5>NA PRÁTICA</h5>
+          <p>Por isso, no Conference, separamos um chat para cada frente: copy, página, ads e dados.</p>
+          <div class="fronts" style="margin-top:14px">
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/></svg>Copy</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/></svg>Página</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/></svg>Ads</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/></svg>Dados</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== GRUPO 2 ===================== -->
+      <div class="grp rv"><h3>Termos do Claude</h3><span>3 TERMOS</span></div>
+
+      <!-- ARTEFATO -->
+      <article class="term rv" id="t-artefato">
+        <header class="term-hd">
+          <div class="letter">A</div>
+          <div><h4>Artefato</h4>
+            <p class="one">Artefato é o que o Claude entrega como <mark>peça pronta, fora do texto da conversa</mark>.</p></div>
+        </header>
+        <div class="term-bd">
+          <div class="txt">
+            <h5>O QUE PODE SER</h5>
+            <p>Um documento, uma página, uma planilha, uma apresentação ou um design.</p>
+            <h5>O QUE VOCÊ FAZ COM ELE</h5>
+            <p>Ele tem link próprio. Você abre, edita e compartilha com quem quiser.</p>
+            <h5>EXEMPLOS DO CONFERENCE</h5>
+            <p>O canvas com as duas versões da identidade visual, de onde o Pedro escolheu a V1, e o canvas com os 10 ads. Este material de apoio também é um artefato.</p>
+            <span class="eqv"><b>NO CHATGPT</b>Canvas</span>
+          </div>
+          <div class="viz" data-viz="artefato">
+            <div class="vlab">CONVERSA DE UM LADO, PEÇA PRONTA DO OUTRO</div>
+            <div class="art">
+              <div class="chat">
+                <div class="bub me">Monta a página do evento com a identidade V1.</div>
+                <div class="bub ai">Pronto. A página está ao lado →</div>
+              </div>
+              <div class="card">
+                <div class="ttl">Página do evento</div>
+                <div class="url">claude.ai/artifact/…</div>
+                <div class="doc"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="acts"><span>ABRIR</span><span>EDITAR</span><span>COMPARTILHAR</span></div>
+              </div>
+            </div>
+            <div class="types">
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg>Documento</div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Página</div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></svg>Planilha</div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M12 17v3M8 21h8"/></svg>Apresentação</div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="5"/><rect x="11" y="11" width="9" height="9" rx="1.5"/></svg>Design</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CONECTOR -->
+      <article class="term rv" id="t-conector">
+        <header class="term-hd">
+          <div class="letter">C</div>
+          <div><h4>Conector</h4>
+            <p class="one">Conector é <mark>a ligação autorizada</mark> entre o Claude e outra ferramenta, como Google Drive, Gmail, Hotmart, Meta Ads ou Vercel.</p></div>
+        </header>
+        <div class="term-bd">
+          <div class="txt">
+            <h5>COMO FUNCIONA</h5>
+            <ol class="steps">
+              <li>Você autoriza uma vez.</li>
+              <li>Depois, o Claude consegue ler os dados dessa ferramenta.</li>
+              <li>Quando você permite, ele também faz ações nela.</li>
+            </ol>
+            <h5>EXEMPLOS DO CONFERENCE</h5>
+            <div class="ex3">
+              <div><span class="kick" style="letter-spacing:.1em">01</span><div>O custo por ingresso foi calculado cruzando o gasto no Meta Ads com as vendas na Hotmart.<div class="tl"><span>META ADS</span><span>HOTMART</span></div></div></div>
+              <div><span class="kick" style="letter-spacing:.1em">02</span><div>A página de vendas foi publicada na Vercel.<div class="tl"><span>VERCEL</span></div></div></div>
+              <div><span class="kick" style="letter-spacing:.1em">03</span><div>Os ads antigos da P2 foram encontrados no Google Drive e usados como referência.<div class="tl"><span>GOOGLE DRIVE</span></div></div></div>
+            </div>
+            <span class="eqv"><b>NO CHATGPT</b>Apps</span>
+          </div>
+          <div class="viz hub" data-viz="conector">
+            <div class="vlab">O CLAUDE NO CENTRO, SUAS FERRAMENTAS EM VOLTA</div>
+            <svg viewBox="0 0 440 300" role="img" aria-label="Claude ligado a Google Drive, Gmail, Hotmart, Meta Ads e Vercel">
+              <defs><radialGradient id="coreg"><stop offset="0" stop-color="#f3e6c8"/><stop offset="1" stop-color="#c9a583"/></radialGradient></defs>
+              <g id="spokes">
+                <line class="spoke" x1="220" y1="150" x2="220" y2="38"/>
+                <line class="spoke" x1="220" y1="150" x2="378" y2="104"/>
+                <line class="spoke" x1="220" y1="150" x2="340" y2="258"/>
+                <line class="spoke" x1="220" y1="150" x2="100" y2="258"/>
+                <line class="spoke" x1="220" y1="150" x2="62" y2="104"/>
+              </g>
+              <g id="sats">
+                <g class="sat"><rect x="160" y="16" width="120" height="40" rx="12"/><text x="220" y="41" text-anchor="middle">Google Drive</text></g>
+                <g class="sat"><rect x="330" y="84" width="96" height="40" rx="12"/><text x="378" y="109" text-anchor="middle">Gmail</text></g>
+                <g class="sat"><rect x="288" y="238" width="104" height="40" rx="12"/><text x="340" y="263" text-anchor="middle">Hotmart</text></g>
+                <g class="sat"><rect x="48" y="238" width="104" height="40" rx="12"/><text x="100" y="263" text-anchor="middle">Meta Ads</text></g>
+                <g class="sat"><rect x="14" y="84" width="96" height="40" rx="12"/><text x="62" y="109" text-anchor="middle">Vercel</text></g>
+              </g>
+              <g class="core"><circle cx="220" cy="150" r="46"/><text x="220" y="155" text-anchor="middle">Claude</text></g>
+            </svg>
+            <div class="flow3">
+              <div><b>1 · AUTORIZA</b>você libera o acesso uma vez</div>
+              <div><b>2 · LÊ</b>o Claude busca os dados</div>
+              <div><b>3 · AGE</b>só quando você permite</div>
+            </div>
+          </div>
+        </div>
+        <div class="boxes one-col">
+          <div class="layers">
+            <h5>CONECTOR X API: A MESMA LIGAÇÃO, EM DOIS NÍVEIS</h5>
+            <div class="lyr top"><span>O QUE VOCÊ VÊ</span><b>Conector</b><p>Você liga e autoriza. Ex.: "conectar a Vercel".</p></div>
+            <div class="lyr-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v15M6 13l6 6 6-6"/></svg>por baixo, sem você ver</div>
+            <div class="lyr bot"><span>O QUE RODA POR BAIXO</span><b>API</b><p>O caminho que o conector usa para pedir e trazer os dados da ferramenta.</p></div>
+            <p class="lyr-note">Por isso a Hotmart aparece nos dois termos: é a mesma ligação. Na prática, você só lida com o conector.</p>
+          </div>
+          <div class="box warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg></span>
+            <div><b>CUIDADO</b><p>Ao conectar, você dá acesso à sua conta. Autorize só o que precisa e revise antes de qualquer ação que mude algo, como pausar um anúncio ou publicar uma página.</p></div></div>
+        </div>
+      </article>
+
+      <!-- SKILL -->
+      <article class="term rv" id="t-skill">
+        <header class="term-hd">
+          <div class="letter">S</div>
+          <div><h4>Skill</h4>
+            <p class="one">Skill é um conjunto de instruções salvas que ensina o Claude a fazer uma tarefa <mark>sempre do mesmo jeito</mark>.</p></div>
+        </header>
+        <div class="term-bd">
+          <div class="txt">
+            <h5>O QUE VAI DENTRO</h5>
+            <div class="chips"><span>A estrutura</span><span>As regras</span><span>O que evitar</span><span>Os exemplos</span></div>
+            <p style="margin-top:12px">Ela vale para qualquer conversa, não só para um projeto.</p>
+            <h5>EXEMPLOS DO CONFERENCE</h5>
+            <ol class="steps">
+              <li>A skill de página de lançamento pago, com a estrutura de 13 dobras validada no Saúde da Mulher.</li>
+              <li>A skill de ads estáticos, que puxa os ângulos direto da página aprovada.</li>
+              <li>A skill que tira a "cara de IA" dos textos.</li>
+            </ol>
+          </div>
+          <div class="viz" data-viz="skill">
+            <div class="vlab">UMA RECEITA, SEMPRE O MESMO PADRÃO</div>
+            <div class="sk">
+              <div class="recipe">
+                <h6>SKILL · PÁGINA DE LANÇAMENTO</h6>
+                <ul>
+                  <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 2.5 7-7"/></svg>Estrutura de 13 dobras</li>
+                  <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 2.5 7-7"/></svg>Regras da marca</li>
+                  <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 2.5 7-7"/></svg>O que evitar</li>
+                  <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 2.5 7-7"/></svg>Exemplos aprovados</li>
+                </ul>
+              </div>
+              <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M14 6l6 6-6 6"/></svg></div>
+              <div class="outs">
+                <div class="out"><i></i><i></i><small>PEDIDO 1 · MESMO PADRÃO</small></div>
+                <div class="out"><i></i><i></i><small>PEDIDO 2 · MESMO PADRÃO</small></div>
+                <div class="out"><i></i><i></i><small>PEDIDO 3 · MESMO PADRÃO</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="boxes one-col">
+          <div class="box cmp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 7h10M7 12h7M4 4h16v16H4z"/></svg></span>
+            <div><b>COMPARAÇÃO</b><p>A skill é o seu protocolo de atendimento. Todo paciente passa pelo mesmo roteiro, e o resultado fica no seu padrão.</p></div></div>
+        </div>
+        <div class="txt" style="border-top:1px solid rgba(20,19,19,.07)">
+          <h5>DIFERENÇA PARA O PROJETO</h5>
+          <div class="pvs">
+            <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h7l2 2h9v10H3z"/></svg>Projeto</b><p>Guarda o contexto de um trabalho.</p></div>
+            <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Skill</b><p>Guarda o "como fazer".</p></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== GRUPO 3 ===================== -->
+      <div class="grp rv"><h3>Vibe coding</h3><span>1 TERMO</span></div>
+
+      <article class="term rv" id="t-vibe">
+        <header class="term-hd">
+          <div class="letter">V</div>
+          <div><h4>Vibe coding</h4>
+            <p class="one">Vibe coding é criar sites, páginas e ferramentas <mark>descrevendo o que você quer em linguagem comum</mark>. A IA escreve o código.</p></div>
+        </header>
+        <div class="term-bd">
+          <div class="txt">
+            <h5>COMO FUNCIONA</h5>
+            <p>Você avalia o resultado na tela e pede ajustes, sem precisar entender o código.</p>
+            <h5>EXEMPLO DO CONFERENCE</h5>
+            <p>A página de vendas inteira foi feita assim. Inclui a barra de compra fixa no celular e a colagem de depoimentos com fotos desfocadas, e foi testada em cinco tamanhos de tela antes de ir para o ar.</p>
+          </div>
+          <div class="viz" data-viz="vibe">
+            <div class="vlab">DO PEDIDO À TELA</div>
+            <div class="vc">
+              <div class="st"><h6><i>1</i>VOCÊ DESCREVE</h6><div class="bub me" style="margin:auto 0">Quero uma barra de compra fixa no celular.</div></div>
+              <div class="st"><h6><i>2</i>A IA ESCREVE</h6>
+<div class="code"><b>.barra</b> {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+<b>@media</b> (celular) {
+  …
+}</div></div>
+              <div class="st"><h6><i>3</i>VOCÊ AVALIA</h6><div class="phone"><i></i><i></i><i></i><i></i><span class="buy"></span></div></div>
+            </div>
+            <div class="loop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Não ficou bom? Você pede o ajuste e o ciclo recomeça.</div>
+          </div>
+        </div>
+        <div class="txt" style="border-top:1px solid rgba(20,19,19,.07)">
+          <h5>O QUE VOCÊ PRECISA SABER</h5>
+          <div class="light3">
+            <div class="g"><i></i>Funciona muito bem para páginas, landing pages e ferramentas simples.</div>
+            <div class="y"><i></i>Você continua responsável por saber o que quer e por testar o resultado.</div>
+            <div class="r"><i></i>Sistemas que guardam dados de pacientes ou processam pagamentos pedem cuidado extra e, de preferência, um profissional revisando.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== ESCADA (transição para o Bloco 1) ===================== -->
+      <div class="lad" id="escada">
+        <div class="lad-pin">
+          <div class="lad-hd">
+            <span class="kick"><i>[</i>COMO AS PEÇAS SE ENCAIXAM<i>]</i></span>
+            <h3>A escada de autonomia da IA</h3>
+          </div>
+          <div class="stair" id="stair">
+            <svg class="evo" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arw" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#f3e6c8"/></marker></defs><path id="evoPath" d="M2 64 L88 -4" marker-end="url(#arw)"/></svg>
+            <span class="evo-lbl">EVOLUÇÃO</span>
+            <div class="stp" data-i="0"><span class="pin"><i></i>VOCÊ ESTÁ AQUI</span><em>1</em><b>Conversa</b></div>
+            <div class="stp" data-i="1"><em>2</em><b>Habilidade</b></div>
+            <div class="stp" data-i="2"><em>3</em><b>Contexto</b></div>
+            <div class="stp" data-i="3"><em>4</em><b>Rotina</b></div>
+          </div>
+          <div class="lad-detail" id="ladDetail" aria-live="polite"></div>
+          <div class="lad-dots" id="ladDots"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <p class="ladder-end rv">Quase todo mundo está no degrau 1. Os próximos blocos mostram como subir.</p>
+    </div>
+  </section>
+
+  <!-- ===================== BLOCO 1 · ENTENDER O CLAUDE ===================== -->
+  <section class="paper b1" id="bloco-1" data-chap="BLOCO 1 · ENTENDER O CLAUDE" data-tone="light">
+    <div class="wrap">
+      <div class="b1-hd">
+        <span class="kick rv"><i>[</i>BLOCO 1<i>]</i></span>
+        <h2 class="h2 rv d1">Entender o Claude</h2>
+        <p class="lede rv d2" style="margin-top:14px">Nove tópicos para sair do degrau 1. Os comandos com o botão <b>copiar</b> podem ser colados direto no seu Claude.</p>
+        <nav class="tnav rv" aria-label="Tópicos do Bloco 1"><a href="#tp-1"><b>01</b>Baixar o Desktop</a><a href="#tp-2"><b>02</b>Conversa x Projeto</a><a href="#tp-3"><b>03</b>Por que esquece</a><a href="#tp-4"><b>04</b>Como pedir bem</a><a href="#tp-5"><b>05</b>Artefatos</a><a href="#tp-6"><b>06</b>Skills</a><a href="#tp-7"><b>07</b>Conectores</a><a href="#tp-8"><b>08</b>Pastas</a><a href="#tp-9"><b>09</b>Claude Code</a><a href="#skills" class="sk"><b>+</b>Skills recomendadas</a></nav>
+      </div>
+      <article class="topic rv" id="tp-1"><header class="tp-hd"><span class="tp-n">01</span><div><span class="tp-k">TÓPICO 1</span><h3>Baixar o Claude Desktop e criar a conta</h3><p class="tp-lead">O primeiro passo é ter a conta criada e o Claude Desktop instalado no computador. É nele que vamos trabalhar daqui para frente.</p></div></header><div class="tp-bd"><h5>PASSO A PASSO</h5><ol class="steps"><li><span>Crie a sua conta em <a class="lk" href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>, com e-mail ou com a conta Google.</span></li><li><span>Baixe o Claude Desktop em <a class="lk" href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a>. Tem versão para Mac e para Windows.</span></li><li><span>Instale o aplicativo e entre com a mesma conta.</span></li></ol><h5>POR QUE O DESKTOP, E NÃO O SITE</h5><p>É o mesmo Claude, com a mesma conta. Seus Projetos e conversas aparecem nos dois. A diferença é até onde ele consegue chegar.</p><div class="tbl2 yn3"><table><thead><tr><th>O que dá para fazer</th><th>Site (claude.ai)</th><th>Claude Desktop</th></tr></thead><tbody><tr><td>Conversar, criar Projetos e usar conectores da internet, como o Google Drive</td><td><span class="yn y"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 2.5 7-7"/></svg>Sim</span></td><td><span class="yn y"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 2.5 7-7"/></svg>Sim</span></td></tr><tr><td>Ler e salvar arquivos nas pastas do seu computador</td><td><span class="yn n"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg>Não</span></td><td><span class="yn y"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 2.5 7-7"/></svg>Sim</span></td></tr><tr><td>Usar conectores que rodam no seu computador</td><td><span class="yn n"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg>Não</span></td><td><span class="yn y"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 2.5 7-7"/></svg>Sim</span></td></tr><tr><td>Mexer nos programas do seu computador</td><td><span class="yn n"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg>Não</span></td><td><span class="yn y"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 2.5 7-7"/></svg>Sim</span></td></tr></tbody></table></div><div class="confx"><span class="ctag">P2 · CONFERENCE</span><h6>Exemplos do Conference que só funcionaram no Desktop</h6><ol class="steps"><li><span>A planilha de compradores para o comercial foi salva direto na pasta da P2 no computador.</span></li><li><span>Os 20 PNGs dos ads foram encontrados nos Downloads e renomeados pelo Claude.</span></li><li><span>A consulta de vendas na Hotmart roda pelo computador e não fica disponível no celular.</span></li></ol></div><div class="tbs"><div class="tb cmp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 7h10M7 12h7M4 4h16v16H4z"/></svg></span><div><b>COMPARAÇÃO</b><p>O site é atender por telefone: dá para orientar, mas você não toca em nada. O Desktop é atender no consultório: você examina, pega o prontuário e entrega a prescrição na mão.</p></div></div><div class="tb warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg></span><div><b>PONTO DE ATENÇÃO</b><p>No aplicativo aparece também a área do Claude Code. Ela é para programadores. Vamos falar dela no <a class="lk" href="#tp-9">Tópico 9</a>.</p></div></div></div><div class="sub-hd"><span>PLANOS E USO</span><h4>Quanto custa e como funciona o uso</h4></div><p>Criar a conta e baixar o Claude Desktop é grátis. O que muda de um plano para outro é quanto você pode usar e quais funções ficam liberadas.</p><div class="tbl2 plans"><table><thead><tr><th>Plano</th><th>Preço</th><th>Quanto dá para usar</th></tr></thead><tbody><tr><td><b>Gratuito</b></td><td>US$ 0</td><td>Uso limitado</td></tr><tr><td><b>Pro</b></td><td>US$ 20 por mês, ou US$ 17 por mês no plano anual (US$ 200 cobrados de uma vez)</td><td>Mais que o gratuito</td></tr><tr><td><b>Max</b></td><td>US$ 100 por mês</td><td>5 vezes o Pro</td></tr><tr><td><b>Ultra</b></td><td>US$ 200 por mês</td><td>10 vezes o uso semanal do Pro</td></tr></tbody></table></div><p class="small">Os preços são em dólar e não incluem impostos. Por isso, o valor que aparece no cartão muda com o câmbio. Veja os planos em <a class="lk" href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a>.</p><h5>O QUE O GRATUITO NÃO TEM</h5><ol class="steps neg"><li><span>Os modelos mais fortes, como o Opus.</span></li><li><span>Projetos ilimitados. O gratuito permite até 5.</span></li><li><span>O Claude no Chrome e as tarefas agendadas.</span></li><li><span>Créditos extras para continuar usando quando o limite acaba.</span></li></ol><h5>COMO FUNCIONA O "SALDO"</h5><div class="two"><div><p>O Claude não conta mensagens. Ele mede o quanto você usou em duas janelas de tempo:</p><ol class="kv"><li><span><b>Sessão de 5 horas:</b> existe um limite de uso a cada 5 horas. Quando ele acaba, é preciso esperar a sessão renovar.</span></li><li><span><b>Limite semanal:</b> existe também um total por semana, que renova sempre no mesmo dia e horário. Você vê quando ele renova em Configurações, na parte de Uso.</span></li></ol><p><b>O que gasta mais rápido:</b> modelos mais fortes, conversas muito longas e arquivos grandes. É a mesma lógica dos tokens, do <a class="lk" href="#t-token">Abecedário</a>.</p></div><div class="viz usage" data-viz="usage"><div class="vlab">AS DUAS FRANQUIAS</div><div class="um"><small><span>SESSÃO DE 5 HORAS</span><span class="uv" id="uS">0%</span></small><i id="uSb"></i><em id="uSr">renova em 5h</em></div><div class="um"><small><span>LIMITE SEMANAL</span><span class="uv" id="uW">0%</span></small><i id="uWb"></i><em>renova no mesmo dia e horário</em></div><p class="vnote">Ilustrativo: a sessão enche mais rápido e renova várias vezes; a semanal vai somando.</p></div></div><div class="tbs"><div class="tb cmp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 7h10M7 12h7M4 4h16v16H4z"/></svg></span><div><b>COMPARAÇÃO</b><p>Funciona como a franquia de internet do celular: tem a franquia da sessão, que renova a cada 5 horas, e a franquia da semana.</p></div></div><div class="tb ok"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4L19 7"/></svg></span><div><b>NOS PLANOS PAGOS</b><p>Quando o limite acaba, dá para comprar créditos extras e continuar trabalhando, sem esperar a renovação.</p></div></div></div></div></article><article class="topic rv" id="tp-2"><header class="tp-hd"><span class="tp-n">02</span><div><span class="tp-k">TÓPICO 2</span><h3>Conversa x Projeto</h3><p class="tp-lead">Uma conversa avulsa começa do zero toda vez. O Projeto é um espaço que guarda tudo de um mesmo trabalho, e toda conversa aberta dentro dele já começa sabendo o que importa.</p></div></header><div class="tp-bd"><div class="two"><div><h5>O QUE UM PROJETO GUARDA</h5><ol class="kv"><li><span><b>Instruções:</b> como você quer que o Claude trabalhe naquele projeto. Exemplo da P2: "Seja direto. Sempre em português. Nunca invente números."</span></li><li><span><b>Arquivos de referência:</b> os materiais que ele precisa consultar, como persona, resultados de campanhas e padrão de comunicação.</span></li><li><span><b>Conversas:</b> todos os chats daquele trabalho ficam juntos, num lugar só.</span></li><li><span><b>Memória:</b> o que ele aprende sobre você ao longo das conversas daquele projeto.</span></li></ol><p class="small">No plano gratuito, dá para ter até 5 Projetos. Nos planos pagos, eles são ilimitados.</p></div><div class="viz proj" data-viz="proj"><div class="vlab">O PROJETO É UMA PASTA QUE TODO CHAT LÊ</div><div class="folder"><div class="ftab">P2 ACADEMY</div><div class="fbody"><span class="fi">Instruções</span><span class="fi">Persona</span><span class="fi">Resultados</span><span class="fi">Comunicação</span><span class="fi">Decisões</span></div></div><div class="chats"><span>Chat de copy</span><span>Chat da página</span><span>Chat de ads</span><span>Chat de dados</span></div><p class="vnote">Cada chat novo já abre sabendo o que está na pasta.</p></div></div><div class="confx"><span class="ctag">P2 · CONFERENCE</span><h6>Exemplo do Conference</h6><p>O lançamento inteiro rodou dentro do Projeto "P2 ACADEMY". Antes de começar, ele já tinha a persona (com 996 respostas de pesquisa), os resultados das campanhas anteriores, o padrão de comunicação e o contexto do Pedro. Durante o lançamento, entraram as decisões, a copy aprovada da página e as peças aprovadas. Cada chat novo (copy, página, ads, dados) já abria sabendo de tudo isso.</p></div><div class="tbs solo"><div class="tb cmp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 7h10M7 12h7M4 4h16v16H4z"/></svg></span><div><b>COMPARAÇÃO</b><p>O Projeto é o prontuário do paciente. Atender numa conversa avulsa é atender sem prontuário: você tem que perguntar tudo de novo a cada consulta.</p></div></div></div><h5>QUANDO USAR CADA UM</h5><div class="vs2"><div><b>Conversa avulsa</b><p>Dúvida rápida, que você resolve e esquece.</p></div><div class="hl"><b>Projeto</b><p>Trabalho que vai ter várias conversas ou que se repete, como um lançamento, o seu consultório ou a sua produção de conteúdo.</p></div></div></div></article><article class="topic rv" id="tp-3"><header class="tp-hd"><span class="tp-n">03</span><div><span class="tp-k">TÓPICO 3</span><h3>Por que o chat "esquece"</h3><p class="tp-lead">Toda conversa tem um tamanho máximo, medido em tokens. Quando ela fica muito longa, os detalhes do início perdem força: o Claude pode esquecer uma decisão ou voltar a cometer um erro que você já corrigiu.</p></div></header><div class="tp-bd"><h5>SINAIS DE QUE A CONVERSA FICOU LONGA DEMAIS</h5><div class="signs"><div><i>1</i>Ele repete algo que você já tinha corrigido.</div><div><i>2</i>Ele esquece uma decisão tomada lá no começo.</div><div><i>3</i>As respostas ficam mais genéricas.</div><div><i>4</i>O próprio app avisa que a conversa chegou no limite.</div></div><h5>O QUE FAZER: O MÉTODO QUE USAMOS NO CONFERENCE</h5><div class="flow4"><div><span>1</span><b>Um chat para cada frente.</b><p>O lançamento teve chats separados para copy, páginas, ads, otimização dos anúncios e planilha do comercial.</p></div><div><span>2</span><b>Decisões salvas em documento do Projeto.</b><p>O Conference tinha um documento de "decisões e pendências", com nome, oferta, botão de compra, o que não usar e o que faltava fazer. A copy aprovada também ficava salva em documento próprio.</p></div><div><span>3</span><b>Chat novo começa lendo os documentos.</b><p>Assim ele continua de onde o outro parou, sem você explicar tudo de novo.</p></div><div><span>4</span><b>Fechar a tarefa antes de sair.</b><p>No fim de cada conversa, peça o comando abaixo. A skill <a class="lk" href="#skill-1">Fechar sessão</a>, nas Skills recomendadas, faz isso por você.</p></div></div><div class="prompt"><span class="pt">NO FIM DE CADA CONVERSA</span><pre>salva no projeto as decisões e o que ficou pendente</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="tbs"><div class="tb cmp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 7h10M7 12h7M4 4h16v16H4z"/></svg></span><div><b>COMPARAÇÃO</b><p>É a evolução no prontuário. No fim da consulta, você registra o que foi decidido. Na próxima, qualquer profissional lê e continua o tratamento.</p></div></div><div class="tb ok"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4L19 7"/></svg></span><div><b>BÔNUS</b><p>Conversas longas também gastam o seu limite de uso mais rápido. Separar os chats economiza.</p></div></div></div></div></article><article class="topic rv" id="tp-4"><header class="tp-hd"><span class="tp-n">04</span><div><span class="tp-k">TÓPICO 4</span><h3>Como pedir bem</h3><p class="tp-lead">O Claude não sabe o que está na sua cabeça. A qualidade da resposta depende do que você entrega no pedido.</p></div></header><div class="tp-bd"><h5>OS 4 ELEMENTOS DE UM BOM PEDIDO</h5><div class="el4"><div><span>1</span><b>Contexto</b><p>Quem você é, para quem é o trabalho e o que já existe.</p></div><div><span>2</span><b>Objetivo</b><p>O que você quer alcançar com aquilo.</p></div><div><span>3</span><b>Formato</b><p>Como quer receber (tamanho, tom, estrutura).</p></div><div><span>4</span><b>Exemplo</b><p>Um modelo do que é bom, ou do que você não quer.</p></div></div><h5>ANTES E DEPOIS</h5><div class="ba"><div class="bad"><span class="bl">PEDIDO FRACO</span><p>"Faz um post sobre suplementação."</p></div><div class="good"><span class="bl">PEDIDO BOM</span><p class="annot"><mark class="m1">Sou nutricionista e atendo mulheres na menopausa.</mark> <mark class="m2">Quero um post para o Instagram que gere perguntas nos comentários.</mark> <mark class="m3">Formato: carrossel de 5 telas, linguagem simples, sem termos técnicos.</mark> <mark class="m4">Segue um post meu que funcionou bem: [colar].</mark></p><div class="legend4"><span class="m1">Contexto</span><span class="m2">Objetivo</span><span class="m3">Formato</span><span class="m4">Exemplo</span></div></div></div><div class="prompt"><span class="pt">COPIE E TROQUE PELO SEU CASO</span><pre>Sou nutricionista e atendo mulheres na menopausa. Quero um post para o Instagram que gere perguntas nos comentários. Formato: carrossel de 5 telas, linguagem simples, sem termos técnicos. Segue um post meu que funcionou bem: [colar]</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="confx"><span class="ctag">P2 · CONFERENCE</span><h6>Exemplo do Conference</h6><p>O pedido da página de vendas não foi "faz uma página". Ele trouxe a persona, os dados do evento (data, preço, entregáveis), a ideia central e uma lista do que não fazer, como urgência falsa e termos que o público não usa. Esse briefing virou um documento do Projeto, que todo chat de copy lia antes de escrever.</p></div><h5>TRÊS DICAS QUE FAZEM DIFERENÇA</h5><div class="tips3"><div><span>1</span><b>Peça para ele perguntar antes.</b><p>Termine o pedido com:</p><div class="prompt"><pre>Antes de começar, me pergunte o que faltar.</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div></div><div><span>2</span><b>Corrija explicando o motivo.</b><p>No Conference, a primeira versão do banner do checkout repetia a promessa da página. A correção foi: "não pode ser a mesma promessa da página de vendas". Com o motivo, ele trouxe três opções novas, e uma foi aprovada.</p></div><div><span>3</span><b>Peça opções quando estiver em dúvida.</b><p>Ajuda a enxergar o que você quer.</p><div class="prompt"><pre>Me dá 3 versões</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div></div></div><div class="tbs solo"><div class="tb cmp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 7h10M7 12h7M4 4h16v16H4z"/></svg></span><div><b>COMPARAÇÃO</b><p>Um bom pedido é uma boa anamnese. Se o paciente só diz "não estou bem", você não consegue prescrever. Quanto mais informação, melhor a conduta.</p></div></div></div></div></article><article class="topic rv" id="tp-5"><header class="tp-hd"><span class="tp-n">05</span><div><span class="tp-k">TÓPICO 5</span><h3>Artefatos na prática</h3><p class="tp-lead">A definição está no <a class="lk" href="#t-artefato">Abecedário</a>.</p></div></header><div class="tp-bd"><div class="feature"><span class="ctag light">CLAUDE DESIGN</span><h4>O salto de qualidade</h4><blockquote class="mini-q">Na minha opinião, o Claude Design foi uma revolução no mundo das IAs. A qualidade visual do que a IA entrega subiu de um jeito absurdo. E o mais importante: hoje ele funciona dentro do chat normal.</blockquote><p>O Claude Design cria trabalho visual, como landing pages, one-pagers, mockups e protótipos. Você pode trazer o seu design system para que tudo já venha na sua marca, e editar direto na tela: arrastar, redimensionar e alinhar qualquer elemento.</p><p>Desde setembro de 2026, dá para pedir um design, uma apresentação ou um documento em qualquer conversa e editar com o Claude ou diretamente. Os artefatos, incluindo Claude Design, Claude Slides e Claude Docs, estão disponíveis em todos os planos, inclusive no gratuito.</p></div><h5>OS TRÊS TIPOS DE ARTEFATO QUE MAIS VAMOS USAR</h5><div class="types3"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="5"/><rect x="11" y="11" width="9" height="9" rx="1.5"/></svg><b>Claude Design</b><p>Peças visuais, como página, anúncio, identidade visual e one-pager.</p></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M12 17v3M8 21h8"/></svg><b>Claude Slides</b><p>Apresentações.</p></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg><b>Claude Docs</b><p>Documentos que você e a sua equipe editam juntos, como este material.</p></div></div><h5>COMO PEDIR</h5><p>Peça um design numa conversa. O Claude monta a peça ao lado da conversa.</p><div class="prompt"><pre>Faça um one-pager a partir desta proposta</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="confx"><span class="ctag">P2 · CONFERENCE</span><h6>Como usamos no Conference</h6><ol class="kv"><li><span><b>Identidade visual:</b> o Claude montou duas versões lado a lado num artefato, e o Pedro escolheu a V1 olhando ali mesmo.</span></li><li><span><b>Ads:</b> os 10 anúncios, em feed e story, ficaram num artefato. Foi lá que a versão nota 2/10 virou a versão aprovada.</span></li><li><span><b>Análise para o Pedro:</b> a pesquisa de inscrição do evento virou uma página visual para mandar a ele, em vez de um texto longo.</span></li><li><span><b>Este material de apoio:</b> também é um artefato.</span></li></ol></div><h5>COMO USAR NO SEU CLAUDE</h5><ol class="kv"><li><span><b>Peça do jeito certo.</b> Diga o que você quer receber: "monta isso como um documento que eu possa editar" ou "faz uma página visual para eu mandar para a minha sócia".</span></li><li><span><b>Ajuste conversando.</b> O artefato abre ao lado da conversa. Você pede as mudanças no chat e vê o resultado na hora.</span></li><li><span><b>Compartilhe pelo link.</b> Todo artefato nasce privado. Para mandar para alguém, use o botão de compartilhar.</span></li></ol><div class="pgrid"><div class="prompt"><pre>Monta isso como um documento que eu possa editar</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>Faz uma página visual para eu mandar para a minha sócia</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div></div><h5>QUANDO VALE A PENA</h5><ol class="steps"><li><span>Quando outra pessoa vai ler ou aprovar, como sócio, equipe ou paciente.</span></li><li><span>Quando você vai voltar àquilo várias vezes, como um material, uma planilha ou um plano.</span></li><li><span>Quando visual explica melhor que texto, como uma comparação, um resumo de resultados ou um cardápio.</span></li></ol><div class="tbs solo"><div class="tb warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg></span><div><b>CUIDADO</b><p>Antes de compartilhar, confira quem vai ter acesso. Um link aberto pode ser visto por qualquer pessoa que o receber. Nunca coloque dados de pacientes num artefato compartilhado.</p></div></div></div></div></article><article class="topic rv" id="tp-6"><header class="tp-hd"><span class="tp-n">06</span><div><span class="tp-k">TÓPICO 6</span><h3>Skills na prática</h3><p class="tp-lead">A definição está no <a class="lk" href="#t-skill">Abecedário</a>.</p></div></header><div class="tp-bd"><div class="confx"><span class="ctag">P2 · CONFERENCE</span><h6>Como usamos no Conference</h6><ol class="kv"><li><span><b>Página de vendas:</b> a estrutura de 13 dobras que funcionou no lançamento Saúde da Mulher virou uma skill. Ela foi usada de novo no Exames Laboratoriais e no Conference.</span></li><li><span><b>Ads estáticos:</b> uma skill que puxa os ângulos direto da página aprovada e separa os anúncios por público, entre frio e remarketing.</span></li><li><span><b>E-mails e WhatsApp:</b> uma skill para convite, aquecimento, venda e últimas horas.</span></li><li><span><b>Revisão de texto:</b> a skill que tira a "cara de IA" de tudo antes de publicar.</span></li><li><span><b>Fechar a tarefa:</b> a skill que salva as decisões no Projeto, que é a base da <a class="lk" href="#skill-1">Skill 1</a> das Skills recomendadas.</span></li></ol></div><h5>COMO NASCE UMA SKILL</h5><p>Ela não nasce do zero. Ela nasce de algo que já funcionou:</p><div class="born"><div><span>1</span><p>Você faz uma tarefa com o Claude até chegar num resultado bom.</p></div><div><span>2</span><p>Pede:</p><div class="prompt"><pre>Transforma o que fizemos aqui numa skill</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div></div><div><span>3</span><p>Na próxima vez, ele já sabe fazer do seu jeito.</p></div></div><div class="tbs solo"><div class="tb star"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><div><b>REGRA PRÁTICA</b><p>Se você já explicou a mesma coisa três vezes, ela merece virar skill. Ou use a <a class="lk" href="#skill-2">Skill 2</a>, das Skills recomendadas, para o Claude te entrevistar e encontrar as suas.</p></div></div></div><h5>COMO O CLAUDE USA</h5><p>Ele escolhe a skill sozinho quando o seu pedido combina com a descrição dela. Você também pode chamar pelo nome. Por isso, a descrição precisa dizer quando a skill deve ser usada.</p><h5>IDEIAS PARA COMEÇAR</h5><div class="ideas"><div>Orientação de pós-consulta no seu padrão.</div><div>Resumo de artigo científico em linguagem para paciente.</div><div>Legenda de Instagram no seu tom de voz.</div><div>Resposta para as dúvidas mais comuns de pacientes no WhatsApp.</div></div><p><b>Como ativar:</b> o passo a passo está nas <a class="lk" href="#skills">Skills recomendadas</a>.</p></div></article><article class="topic rv" id="tp-7"><header class="tp-hd"><span class="tp-n">07</span><div><span class="tp-k">TÓPICO 7</span><h3>Os conectores que você vai usar</h3><p class="tp-lead">A definição está no <a class="lk" href="#t-conector">Abecedário</a>.</p></div></header><div class="tp-bd"><p>Para criar páginas e posts com o Claude, três conectores fazem a maior diferença. As peças visuais você cria no Claude Design. Os conectores cuidam do resto: buscar os seus materiais, colocar a página no ar e guardar as informações que ela recebe.</p><div class="conns"><div class="conn"><div class="ch"><span>1</span><div><h6>Google Drive</h6><small>onde estão os seus materiais</small></div></div><div class="cr"><b>O que faz</b><p>Busca, lê e envia arquivos na hora.</p></div><div class="cr"><b>Por que instalar</b><p>O Claude passa a consultar os seus materiais sem você precisar anexar um por um: fotos, textos antigos, apresentações, referências.</p></div><div class="cr"><b>No Conference</b><p>O Claude encontrou no Drive os ads antigos da P2. Eles viraram a referência da versão aprovada.</p></div></div><div class="conn"><div class="ch"><span>2</span><div><h6>Vercel</h6><small>onde a sua página fica no ar</small></div></div><div class="cr"><b>O que faz</b><p>Analisa, corrige e gerencia projetos e publicações.</p></div><div class="cr"><b>Por que instalar</b><p>É ele que pega o arquivo da página e coloca no ar com um endereço. Sem ele, a página fica só no seu computador.</p></div><div class="cr"><b>No Conference</b><p>Publicou a página de vendas e trocou os links do checkout e do WhatsApp sem ninguém mexer em código.</p></div></div><div class="conn adv"><div class="ch"><span>3</span><div><h6>Supabase</h6><small>avançado: para quem vai guardar dados de pacientes</small></div></div><div class="cr"><b>Quando você vai precisar dele</b><p>Só quando quiser criar algo mais avançado, que guarda informações das pessoas. Por exemplo: um formulário de pré-consulta, um quiz que salva as respostas ou uma ferramenta de acompanhamento de pacientes.</p></div><div class="cr"><b>O que ele é</b><p>O "arquivo" onde ficam guardadas as informações que o seu site ou ferramenta recebe. O conector gerencia bancos de dados, autenticação e armazenamento.</p></div><div class="cr"><b>Na P2</b><p>O quiz de GLP-1 guarda as respostas no Supabase, e a base de conhecimento do Agente de Exames também fica lá.</p></div></div></div><p class="small">Se você só quer fazer páginas e posts, não precisa dele. Drive e Vercel resolvem.</p><div class="tbs solo"><div class="tb warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg></span><div><b>CUIDADO REDOBRADO</b><p>Dados de saúde de pacientes são dados sensíveis pela LGPD. Antes de guardar qualquer informação de paciente:</p><ol class="steps"><li><span>Tenha o consentimento do paciente para coletar e guardar aquele dado.</span></li><li><span>Peça ao Claude para configurar a segurança do banco, para que só quem tem permissão veja os dados.</span></li><li><span>Antes de colocar no ar, peça para um profissional de tecnologia revisar.</span></li></ol></div></div></div><div class="two"><div><h5>COMO CONECTAR</h5><ol class="steps"><li><span>Vá em <b>Personalizar &gt; Conectores</b> e selecione "Descobrir" para ver o diretório.</span></li><li><span>Escolha o conector e entre com a sua conta da ferramenta.</span></li><li><span>Quando o login terminar, ele aparece em "Seus conectores" com o status "Conectado".</span></li></ol><p class="small">Para Vercel e Supabase, você precisa ter conta na própria ferramenta antes de conectar. Dá para limitar o que cada conector faz: por exemplo, deixar o Claude ler arquivos no Drive, mas não criar nem editar documentos.</p></div><div><h5>CUIDADOS</h5><ol class="kv"><li><span><b>Ler é diferente de agir.</b> No Conference, o Claude listou os 18 anúncios para pausar, mas só pausaria depois de confirmação. Revise antes de qualquer ação que mude algo.</span></li><li><span><b>Autorize só o que precisa.</b> Ao conectar, você dá acesso à sua conta.</span></li><li><span><b>Conector pode cair.</b> Quando acontecer, espere e tente de novo.</span></li></ol></div></div><p class="small">Veja todos os conectores em <a class="lk" href="https://claude.com/connectors" target="_blank" rel="noopener">claude.com/connectors</a>.</p></div></article><article class="topic rv" id="tp-8"><header class="tp-hd"><span class="tp-n">08</span><div><span class="tp-k">TÓPICO 8</span><h3>Acesso às pastas do computador</h3><p class="tp-lead">É o que só o Claude Desktop faz, como vimos no <a class="lk" href="#tp-1">Tópico 1</a>. Você escolhe uma pasta do seu computador, e o Claude passa a ler, criar e organizar arquivos dentro dela.</p></div></header><div class="tp-bd"><div class="confx"><span class="ctag">P2 · CONFERENCE</span><h6>Como usamos no Conference</h6><ol class="kv"><li><span><b>Planilha do comercial:</b> a lista de compradores para o time abordar foi salva direto na pasta da P2.</span></li><li><span><b>Ads renomeados:</b> o Claude achou os 20 PNGs dos anúncios nos Downloads e renomeou todos no padrão combinado, conferindo se cada um era feed ou story.</span></li><li><span><b>Certificado:</b> os arquivos finais do certificado do evento foram salvos na pasta do lançamento.</span></li><li><span><b>Cópia da página:</b> o código da página de vendas ficou salvo no computador, para as próximas edições.</span></li></ol></div><div class="two"><div><h5>COMO LIBERAR UMA PASTA</h5><ol class="steps"><li><span>Abra o Claude Desktop.</span></li><li><span>Ao começar uma conversa, use o botão de adicionar pasta e escolha a pasta.</span></li><li><span>Peça direto:</span></li></ol><div class="pgrid"><div class="prompt"><pre>Organiza os PDFs desta pasta por tema</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>Salva a planilha nesta pasta</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div></div><p class="small">O app precisa estar aberto no computador para isso funcionar.</p></div><div><h5>IDEIAS PARA O SEU DIA A DIA</h5><div class="ideas col"><div>Organizar e renomear os seus materiais de aula ou artigos.</div><div>Juntar várias planilhas numa só.</div><div>Transformar um PDF longo num resumo, salvo na mesma pasta.</div></div><h5>CUIDADOS</h5><ol class="kv"><li><span><b>Libere só a pasta que precisa,</b> nunca o computador inteiro.</span></li><li><span><b>O Claude não apaga arquivos por conta própria.</b> Para apagar, ele pede a sua permissão antes.</span></li><li><span><b>Cuidado com pastas que têm dados de pacientes,</b> como exames e fichas. Se não precisar, não libere.</span></li></ol></div></div><div class="tbs solo"><div class="tb star"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><div><b>O PRÓXIMO PASSO</b><p>As pastas são o que separa o uso básico do uso avançado. Quando o Claude trabalha dentro de uma pasta, ele deixa de só conversar e passa a construir: cria arquivos, organiza e edita. É exatamente assim que funciona o Claude Code.</p></div></div></div></div></article><article class="topic rv" id="tp-9"><header class="tp-hd"><span class="tp-n">09</span><div><span class="tp-k">TÓPICO 9</span><h3>Claude Code: o CTO da sua equipe</h3><p class="tp-lead">O chat é o CEO: pensa a estratégia, escreve, decide o quê e por quê. O Claude Code é o CTO, o responsável pela tecnologia: pega a decisão e constrói a parte técnica.</p></div></header><div class="tp-bd"><div class="ceo"><div class="role c1"><span class="rk">O CEO</span><h6>Chat</h6><dl><dt>Onde trabalha</dt><dd>Na conversa e nos artefatos</dd><dt>O que entrega</dt><dd>Textos, estratégias, peças visuais, documentos</dd><dt>Quando usar</dt><dd>Para pensar, escrever e criar</dd></dl></div><div class="role-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M14 6l6 6-6 6"/></svg><span>decide e passa</span></div><div class="role c2"><span class="rk">O CTO</span><h6>Claude Code</h6><dl><dt>Onde trabalha</dt><dd>Dentro de uma pasta do seu computador</dd><dt>O que entrega</dt><dd>Sites, ferramentas e sistemas com vários arquivos</dd><dt>Quando usar</dt><dd>Quando o projeto cresce e precisa ser construído</dd></dl></div></div><div class="tbs solo"><div class="tb star"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><div><b>POR QUE A PASTA É DETERMINANTE</b><p>O Claude Code trabalha sempre dentro de uma pasta de projeto. Tudo o que ele constrói fica salvo ali, organizado. Assim, ele pode voltar, editar e continuar de onde parou.</p></div></div></div><h5>NO QUE VOCÊ USARIA O CLAUDE CODE</h5><ol class="kv"><li><span><b>Um site completo,</b> com várias páginas, como o site do seu consultório.</span></li><li><span><b>Ferramentas próprias,</b> como uma calculadora para pacientes, um quiz ou um painel de acompanhamento.</span></li><li><span><b>Projetos que vão crescendo,</b> em que uma página sozinha não basta.</span></li></ol><div class="confx"><span class="ctag">P2 · CONFERENCE</span><h6>Feito com o Claude Code na P2</h6><ol class="kv"><li><span><b>Agente de Exames:</b> o principal projeto da P2. É uma ferramenta que ajuda a interpretar exames laboratoriais, construída do zero com o Claude Code.</span></li><li><span><b>Software de Avaliação GLP-1:</b> uma ferramenta para avaliar pacientes em uso de análogos de GLP-1, exclusiva para alunos do Master. O nutricionista preenche durante a consulta, junto com o paciente: cadastro, composição corporal e 13 pilares de saúde. No final, recebe a Teia Metabólica, com uma nota de 0 a 10 para cada pilar e a ordem sugerida para abordar o tratamento. E ele foi pensado para não guardar nenhum dado de paciente: o resultado sai impresso ou em PDF.</span></li></ol></div><h5>IMPORTANTE SABER</h5><ol class="kv"><li><span><b>Ele está nos planos pagos.</b> O Pro já inclui o Claude Code.</span></li><li><span><b>Ele usa o mesmo limite do chat.</b> Toda a atividade no Claude e no Claude Code conta para o mesmo limite.</span></li><li><span><b>Não precisa saber programar.</b> Você descreve o que quer, como no <a class="lk" href="#t-vibe">vibe coding</a> do Abecedário, e ele constrói.</span></li></ol></div></article>
+    </div>
+  </section>
+
+  <!-- ===================== SKILLS RECOMENDADAS ===================== -->
+  <section class="paper sks" id="skills" data-chap="SKILLS RECOMENDADAS" data-tone="light">
+    <div class="wrap">
+      <span class="kick rv"><i>[</i>PARA LEVAR PARA CASA<i>]</i></span>
+      <h2 class="h2 rv d1">Skills recomendadas</h2>
+      
+      <article class="skill rv" id="skill-1">
+        <header class="sk-hd"><span class="sk-n">SKILL 1</span><h3>Fechar sessão</h3><p>No fim de cada conversa, você escreve "fecha", e o Claude salva o que foi decidido. Assim, o próximo chat continua de onde este parou.</p></header>
+        <div class="prompt big collapsed">
+          <span class="pt">TEXTO DA SKILL · 40 LINHAS</span>
+          <pre>---
+name: fechar-sessao
+description: Fecha a conversa salvando no Projeto as decisões, os textos aprovados e as pendências, e pergunta antes o que estiver em aberto. Use quando eu escrever &quot;fecha&quot;, &quot;fechar sessão&quot; ou &quot;salva no projeto&quot;.
+---
+
+# Fechar sessão
+
+Objetivo: o que importa desta conversa fica registrado, fiel ao que foi aprovado, para que o próximo chat continue de onde este parou.
+
+## 1. Separe o conteúdo
+- Decisões tomadas (o que foi decidido e, em meia linha, por quê)
+- Textos aprovados: só a versão final, completa
+- O que não usar: uma linha para cada ideia rejeitada
+- Pendências e próximo passo
+
+Não salve rascunhos, versões intermediárias nem discussões.
+
+## 2. Confira se está tudo fechado
+Antes de salvar, procure:
+- Duas versões de um texto sem ficar claro qual foi aprovada
+- Uma decisão discutida que eu não confirmei
+- Um número ou dado com valores diferentes na conversa
+- Uma informação faltando (data, preço, link, nome)
+- Informação clínica que ainda precisa ser conferida
+
+Se encontrar algum desses pontos, não salve ainda. Mande uma única mensagem com as dúvidas numeradas, uma por linha, com as opções quando houver. Espere a minha resposta.
+Nunca preencha uma lacuna por conta própria. Nunca escolha uma versão por mim.
+
+## 3. Salve sem apagar nada
+1. Use um documento por assunto, com nome simples (ex.: decisoes-lancamento-marco, textos-aprovados-consultorio).
+2. Se o documento já existir, leia antes e junte o conteúdo novo ao antigo.
+3. Se uma decisão nova substituir uma antiga, troque e anote &quot;(atualizado em DD/MM)&quot;.
+4. Se não conseguir salvar direto no Projeto, me entregue o documento pronto e me diga como adicioná-lo aos arquivos do Projeto.
+
+## 4. Responda em 3 linhas
+- Onde salvou
+- O que salvou
+- Pendências e próximo passo
+
+Se a conversa estiver longa, sugira abrir um chat novo e já me dê a primeira mensagem pronta.</pre>
+          <div class="fade"></div>
+          <div class="pbar"><button class="expand" type="button">VER A SKILL INTEIRA</button>
+          <button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR A SKILL</span></button></div>
+        </div>
+        <div class="save"><h5>COMO SALVAR NO SEU CLAUDE</h5><ol class="steps"><li><span>Nas Configurações, ative a opção "Criar e editar arquivos". As skills precisam dela para funcionar.</span></li><li><span>Abra um chat novo e diga: "Quero criar uma skill com este texto". Depois, cole o texto acima.</span></li><li><span>O Claude monta a skill para você salvar.</span></li></ol><p class="small">Outro caminho: em Personalizar, na parte de Skills, clique em "+", depois em "Create skill" e escolha "Upload a skill" para enviar o arquivo ZIP da skill.</p><p class="small">As skills funcionam em todos os planos, inclusive no gratuito.</p></div>
+      </article>
+      
+      <article class="skill rv" id="skill-2">
+        <header class="sk-hd"><span class="sk-n">SKILL 2</span><h3>Entrevistador de skills</h3><p>O Claude entrevista você sobre a sua rotina de atendimento, encontra as tarefas que se repetem e cria as suas skills, uma por vez.</p><div class="sk-use"><b>COMO USAR</b><p>Depois de salvar, abra um chat novo e diga:</p><div class="prompt"><pre>me entrevista para criar minhas skills</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div></div></header>
+        <div class="prompt big collapsed">
+          <span class="pt">TEXTO DA SKILL · 46 LINHAS</span>
+          <pre>---
+name: entrevistador-de-skills
+description: Entrevista o nutricionista sobre a rotina de atendimento, encontra as tarefas que se repetem e cria as skills dele, uma por vez. Use quando eu disser &quot;me entrevista&quot;, &quot;quero criar minhas skills&quot; ou &quot;quais skills eu deveria ter&quot;.
+---
+
+# Entrevistador de skills
+
+Objetivo: entender o meu momento atual como nutricionista e transformar as tarefas que eu repito em skills que trabalham do meu jeito.
+
+## 1. Entreviste
+Faça uma pergunta por vez, em linguagem simples. Espere a minha resposta antes da próxima. Se eu responder de forma vaga, peça um exemplo real.
+
+Descubra:
+- Minha área de atuação e o tipo de paciente que eu atendo
+- Meu momento atual (começando, consultório em crescimento, agenda cheia)
+- Como é um atendimento meu, do primeiro contato ao pós-consulta
+- O que eu escrevo ou explico toda semana para pacientes
+- Onde eu mais perco tempo
+- Quais materiais eu já tenho (modelos, orientações, protocolos, textos)
+- Como eu falo com meus pacientes (tom, formalidade, canais)
+
+Não passe de 10 perguntas. Não suponha nada que eu não disse.
+
+## 2. Monte o mapa
+Mostre uma lista com até 5 skills que fariam diferença para mim. Para cada uma:
+- Nome
+- O que ela faz, em uma linha
+- Quanto tempo ela me economiza (alto, médio ou baixo)
+
+Ordene da que mais ajuda para a que menos ajuda. Pergunte qual eu quero criar primeiro.
+
+## 3. Crie a skill escolhida
+1. Peça um exemplo real dessa tarefa feita do jeito que eu gosto. Sem exemplo, não escreva.
+2. Escreva a skill com: nome, descrição dizendo quando usar, passo a passo, regras, o que evitar e o exemplo.
+3. Mostre a skill para mim e ajuste até eu aprovar.
+
+## 4. Teste
+Sugira um pedido de teste, rode a skill e me mostre o resultado. Ajuste o que eu apontar.
+
+## 5. Salve e siga
+Me ajude a salvar a skill no Claude. Depois, pergunte se quero criar a próxima do mapa.
+
+## Regras
+- Conteúdo clínico (doses, condutas, protocolos) sai só dos meus materiais. Nunca invente.
+- Nunca coloque nome, telefone ou dados de pacientes reais nos exemplos da skill.
+- A skill ajuda no atendimento, mas não substitui o meu julgamento clínico.</pre>
+          <div class="fade"></div>
+          <div class="pbar"><button class="expand" type="button">VER A SKILL INTEIRA</button>
+          <button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR A SKILL</span></button></div>
+        </div>
+        <div class="save"><p class="small">Para salvar, siga o mesmo passo a passo da <a class="lk" href="#skill-1">Skill 1</a>.</p></div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+/* ===================== DADOS (edite aqui) ===================== */
+var DADOS = {
+  quando: "04 DE DEZEMBRO · SÃO PAULO",
+  elenco: [                                       // ordem na tela: esquerda, centro, direita
+    { nome: "ÁLEX PORTO",      funcao: "SÓCIO DA P2",    foto: "https://material-apoio-master.vercel.app/material-apoio/media/alex2.webp",  pos: "s1" },
+    { nome: "PEDRO PERIM",     funcao: "FUNDADOR DA P2", foto: "https://material-apoio-master.vercel.app/material-apoio/media/pedro.webp", pos: "lead" },
+    { nome: "LAURA GONÇALVES", funcao: "SÓCIA DA P2",    foto: "https://material-apoio-master.vercel.app/material-apoio/media/laura.webp", pos: "s2" }
+  ]
+};
+/* ============================================================== */
+
+var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* monta o elenco a partir dos dados */
+var cast = document.getElementById('cast');
+cast.innerHTML = DADOS.elenco.map(function(p){
+  return '<figure class="fig '+p.pos+'">'+
+         '<img src="'+p.foto+'" alt="'+p.nome+'" draggable="false">'+
+         '<figcaption class="who"><strong>'+p.nome+'</strong><em>'+p.funcao+'</em></figcaption></figure>';
+}).join('');
+document.getElementById('names').innerHTML = DADOS.elenco.map(function(p){
+  return '<div><strong>'+p.nome+'</strong><em>'+p.funcao+'</em></div>';
+}).join('');
+document.getElementById('quando').textContent = DADOS.quando;
+
+/* dispara a abertura quando as fotos e a fonte estiverem prontas */
+var imgs = [].slice.call(cast.querySelectorAll('img'));
+var ready = imgs.map(function(i){ return i.decode ? i.decode().catch(function(){}) : Promise.resolve(); });
+if (document.fonts && document.fonts.ready) ready.push(document.fonts.ready);
+var started = false;
+function start(){ if(started) return; started = true; requestAnimationFrame(function(){ document.body.classList.add('on'); }); }
+Promise.all(ready).then(start); setTimeout(start, 2500);
+
+/* barra: fundo sólido ao rolar, capítulo atual e progresso */
+var bar = document.getElementById('topbar'), chap = document.getElementById('chap');
+var secs = [].slice.call(document.querySelectorAll('[data-chap]'));
+var mega = document.getElementById('mega'), hero = document.getElementById('inicio');
+var mx = 0, my = 0, sy = 0, ticking = false;
+function frame(){
+  ticking = false;
+  var h = document.documentElement.scrollHeight - innerHeight;
+  bar.classList.toggle('solid', sy > 40);
+  bar.style.setProperty('--prog', (h > 0 ? sy / h * 100 : 0) + '%');
+  var cur = secs[0];
+  secs.forEach(function(s){ if (s.offsetTop - 120 <= sy) cur = s; });
+  if (chap.textContent !== cur.dataset.chap) chap.textContent = cur.dataset.chap;
+  bar.classList.toggle('light', cur.dataset.tone === 'light');
+  if (!RM && sy < hero.offsetHeight) {
+    mega.style.transform = 'translate3d(' + (mx * -14) + 'px,' + (sy * 0.32 + my * -8) + 'px,0)';
+    mega.style.opacity = Math.max(0, 1 - sy / (hero.offsetHeight * 0.75));
+    cast.style.transform = 'translate3d(' + (mx * 10) + 'px,' + (sy * -0.08 + my * 6) + 'px,0)';
+  }
+}
+function req(){ if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+addEventListener('scroll', function(){ sy = scrollY; req(); }, { passive: true });
+if (!RM && matchMedia('(pointer:fine)').matches) {
+  hero.addEventListener('mousemove', function(e){
+    mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; req();
+  });
+}
+frame();
+
+/* poeira dourada no fundo (pausa fora da tela) */
+var cv = document.getElementById('dust');
+if (!RM && cv.getContext) {
+  var cx = cv.getContext('2d'), W, H, dpr, parts = [], run = true;
+  function size(){
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(90, W * H / 16000));
+    parts = []; for (var i = 0; i < n; i++) parts.push(mk(true));
+  }
+  function mk(any){
+    return { x: Math.random() * W, y: any ? Math.random() * H : H + 10, r: Math.random() * 1.6 + .4,
+             v: Math.random() * .35 + .12, d: Math.random() * Math.PI * 2, a: Math.random() * .5 + .15 };
+  }
+  function tick(){
+    if (!run) return;
+    cx.clearRect(0, 0, W, H);
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i]; p.y -= p.v; p.d += .01; p.x += Math.sin(p.d) * .25;
+      if (p.y < -10) parts[i] = p = mk(false);
+      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283);
+      cx.fillStyle = 'rgba(232,206,170,' + (p.a * Math.min(1, p.y / (H * .35))) + ')'; cx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  size(); addEventListener('resize', size);
+  new IntersectionObserver(function(es){ run = es[0].isIntersecting; if (run) requestAnimationFrame(tick); }).observe(hero);
+}
+
+/* ======================= CONTEÚDO: SESSÃO IA ======================= */
+
+/* tabela Claude x ChatGPT (dados do material) */
+var VS = [
+  { c: "Chat", g: "Chat", w: "A conversa comum" },
+  { c: "Projetos", g: "Projetos", w: "Espaço que guarda arquivos, instruções e conversas de um mesmo trabalho" },
+  { c: "Memória", g: "Memória", w: "O que a IA lembra de você entre as conversas" },
+  { c: "Artefatos", g: "Canvas", w: "Documento, página ou código que a IA cria e você edita" },
+  { c: "Página publicada com link", g: "Sites", gTbd: true, w: "Transformar o trabalho num site com endereço próprio" },
+  { c: "Skills", g: "GPTs personalizados (parecido, não igual)", w: "Instruções salvas para repetir uma tarefa sempre do mesmo jeito" },
+  { c: "Conectores", g: "Apps (antes chamados de conectores)", w: "Acesso a outras ferramentas, como Drive, Gmail e Hotmart" },
+  { c: "Claude Desktop", g: "App do ChatGPT para computador", w: "Aplicativo instalado, com acesso a arquivos e programas do computador" },
+  { c: "Claude Code", g: "Codex", w: "Versão para programadores" },
+  { c: "Claude Design", g: "Interno no próprio chat", w: "Criação visual de páginas e peças" }
+];
+var vsRows = document.getElementById('vsRows');
+if (vsRows) {
+  vsRows.innerHTML = VS.map(function(r, i){
+    return '<tr style="--i:' + i + '"><td class="tc">' + r.c + '</td><td class="tg">' + r.g +
+      (r.gTbd ? ' <span class="tbdtag">A CONFIRMAR</span>' : '') + '</td><td class="tw">' + r.w + '</td></tr>';
+  }).join('');
+}
+
+/* quebra títulos em letras para a entrada animada */
+[].slice.call(document.querySelectorAll('[data-split]')).forEach(function(el){
+  var t = el.textContent; el.textContent = '';
+  t.split('').forEach(function(ch, i){
+    var s = document.createElement('span'); s.textContent = ch;
+    s.style.transitionDelay = (0.25 + i * 0.045) + 's'; el.appendChild(s);
+  });
+});
+
+/* revelação ao rolar + gatilhos dos desenhos */
+var vizHandlers = {};
+function onSeen(el){
+  el.classList.add('in');
+  var v = el.getAttribute('data-viz');
+  if (v && vizHandlers[v] && !el._ran) { el._ran = true; vizHandlers[v](el); }
+}
+var watch = [].slice.call(document.querySelectorAll('.rv,.viz,.map,.scover'));
+if (!RM && 'IntersectionObserver' in window) {
+  var rio = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if (en.isIntersecting) { onSeen(en.target); if (!en.target.hasAttribute('data-viz') && !en.target.classList.contains('scover')) rio.unobserve(en.target); } });
+  }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+  watch.forEach(function(el){ rio.observe(el); });
+  // linhas da tabela são criadas acima: observar também
+  [].slice.call(document.querySelectorAll('.vs-row')).forEach(function(el){ rio.observe(el); });
+} else {
+  watch.concat([].slice.call(document.querySelectorAll('.vs-row'))).forEach(onSeen);
+}
+
+/* Agente: etapas marcando uma a uma */
+vizHandlers.agente = function(el){
+  var lis = [].slice.call(el.querySelectorAll('.ag-steps li'));
+  function run(){
+    lis.forEach(function(li){ li.classList.remove('done', 'fin'); });
+    lis.forEach(function(li, i){
+      setTimeout(function(){ li.classList.add('done'); if (li.classList.contains('last')) li.classList.add('fin'); }, 500 + i * 650);
+    });
+  }
+  run(); if (!RM) setInterval(run, 7000);
+};
+
+/* LLM: monta a frase palavra por palavra e depois mostra a alucinação */
+vizHandlers.llmwrite = function(){
+  var base = ['O', 'nutricionista', 'atende', 'seus'];
+  var STEPS = [
+    { c: [['pacientes', 68], ['clientes', 20], ['alunos', 6]] },
+    { c: [['no', 61], ['pelo', 18], ['em', 12]] },
+    { c: [['consultório.', 72], ['hospital.', 14], ['celular.', 7]] }
+  ];
+  var sent = document.getElementById('sent'), box = document.getElementById('cands');
+  var T = document.getElementById('candT'), N = document.getElementById('candN');
+  var hall = document.getElementById('hall'), hA = document.getElementById('hallA'), stamp = document.getElementById('stamp');
+  var words, timers = [];
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function render(newIdx){
+    sent.innerHTML = words.map(function(w, i){ return '<span class="w' + (i === newIdx ? ' new' : '') + '">' + w + '</span>'; }).join('') + '<span class="cur"></span>';
+  }
+  function step(k){
+    if (k >= STEPS.length) { T.textContent = 'Frase pronta'; N.textContent = ''; box.innerHTML = ''; later(halluc, 900); return; }
+    var st = STEPS[k];
+    T.textContent = 'As mais prováveis'; N.textContent = 'PALAVRA ' + (k + 1) + '/' + STEPS.length;
+    box.innerHTML = st.c.map(function(c){ return '<div class="cand"><span style="text-align:left">' + c[0] + '</span><i><b></b></i><span>' + c[1] + '%</span></div>'; }).join('');
+    var bars = box.querySelectorAll('i b');
+    later(function(){ st.c.forEach(function(c, j){ bars[j].style.width = c[1] + '%'; }); }, 150);
+    later(function(){ box.firstChild.classList.add('win'); T.textContent = 'Escolheu esta'; }, 1500);
+    later(function(){ words.push(st.c[0][0]); render(words.length - 1); step(k + 1); }, 2500);
+  }
+  function halluc(){
+    hall.classList.add('on');
+    var txt = 'O telefone do consultório da Dra. Ana Lima é (11) 3456-7821.', i = 0;
+    (function type(){ if (i <= txt.length) { hA.textContent = txt.slice(0, i); i++; later(type, 32); } else later(function(){ stamp.classList.add('on'); }, 300); })();
+    later(restart, 7500);
+  }
+  function restart(){
+    timers.forEach(clearTimeout); timers = [];
+    words = base.slice(); render(-1); hall.classList.remove('on'); hA.textContent = ''; stamp.classList.remove('on');
+    later(function(){ step(0); }, 900);
+  }
+  restart();
+};
+
+/* Token: frase cortada em pedaços + conversa enchendo */
+vizHandlers.token = function(el){
+  var parts = ['A', ' supl', 'ementação', ' intelig', 'ente', ' muda', ' a', ' con', 'duta'];
+  var box = document.getElementById('tok'), n = document.getElementById('tokn');
+  box.innerHTML = parts.map(function(p, i){ return '<span style="transition-delay:' + (i * 0.12) + 's">' + p.replace(' ', '&nbsp;') + '</span>'; }).join('');
+  var k = 0, t = setInterval(function(){ k++; n.textContent = k; if (k >= parts.length) clearInterval(t); }, 120);
+
+  var msgs = document.getElementById('msgs'), conv = document.getElementById('mConv'), plan = document.getElementById('mPlan');
+  var ct = document.getElementById('mConvT'), pt = document.getElementById('mPlanT');
+  var step = 0, MAX = 12;
+  function tick(){
+    step++;
+    if (step > MAX + 3) { step = 0; msgs.innerHTML = ''; msgs.style.transform = ''; }
+    else if (step <= MAX) {
+      var m = document.createElement('div'); m.className = 'm ' + (step % 2 ? 'u' : 'a'); msgs.appendChild(m);
+      var all = msgs.children, over = Math.max(0, all.length - 7);
+      for (var i = 0; i < all.length; i++) all[i].classList.toggle('old', i < over);
+      msgs.style.transform = 'translateY(' + (-over * 28) + 'px)';
+    }
+    var c = Math.min(100, Math.round(Math.min(step, MAX) / MAX * 100)), p = Math.min(100, Math.round(Math.min(step, MAX) / MAX * 46));
+    conv.style.setProperty('--v', c + '%'); ct.textContent = c + '%'; conv.classList.toggle('hot', c >= 75);
+    plan.style.setProperty('--v', p + '%'); pt.textContent = p + '%';
+  }
+  tick(); setInterval(tick, RM ? 99999 : 650);
+};
+
+/* Conector: as ligações acendem uma a uma */
+vizHandlers.conector = function(el){
+  var sp = [].slice.call(el.querySelectorAll('.spoke')), st = [].slice.call(el.querySelectorAll('.sat')), i = 0;
+  function tick(){
+    sp.forEach(function(s, j){ s.classList.toggle('lit', j === i); });
+    st.forEach(function(s, j){ s.classList.toggle('lit', j === i); });
+    i = (i + 1) % sp.length;
+  }
+  tick(); if (!RM) setInterval(tick, 1100);
+};
+
+/* capa da sessão: título se move ao rolar + rede de pontos */
+var sc = document.getElementById('ia');
+if (sc) {
+  var l1 = sc.querySelector('.l1'), l2 = sc.querySelector('.l2');
+  function slide(){
+    if (RM) return;
+    var r = sc.getBoundingClientRect(), p = 1 - (r.top + r.height / 2) / (innerHeight / 2 + r.height / 2); // 0 entrando · 1 no centro · 2 saindo
+    p = Math.max(0, Math.min(2, p));
+    var d = (p - 1) * (innerWidth < 760 ? 3 : 9);
+    l1.style.transform = 'translateX(' + (-d) + 'vw)';
+    l2.style.transform = 'translateX(' + d + 'vw)';
+  }
+  addEventListener('scroll', function(){ requestAnimationFrame(slide); }, { passive: true }); slide();
+
+  var cv2 = document.getElementById('net');
+  if (!RM && cv2.getContext) {
+    var g = cv2.getContext('2d'), W2, H2, pts = [], on2 = false, mxs = -999, mys = -999;
+    function sz(){
+      var d = Math.min(devicePixelRatio || 1, 2); W2 = cv2.clientWidth; H2 = cv2.clientHeight;
+      cv2.width = W2 * d; cv2.height = H2 * d; g.setTransform(d, 0, 0, d, 0, 0);
+      var n = Math.round(Math.min(110, W2 * H2 / 11000)); pts = [];
+      for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W2, y: Math.random() * H2, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3 });
+    }
+    function draw(){
+      if (!on2) return;
+      g.clearRect(0, 0, W2, H2);
+      for (var i = 0; i < pts.length; i++) {
+        var a = pts[i]; a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > W2) a.vx *= -1; if (a.y < 0 || a.y > H2) a.vy *= -1;
+        for (var j = i + 1; j < pts.length; j++) {
+          var b = pts[j], dx = a.x - b.x, dy = a.y - b.y, dd = dx * dx + dy * dy;
+          if (dd < 16000) { g.strokeStyle = 'rgba(201,165,131,' + (0.16 * (1 - dd / 16000)) + ')'; g.lineWidth = 1; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); }
+        }
+        var mdx = a.x - mxs, mdy = a.y - mys, md = mdx * mdx + mdy * mdy;
+        if (md < 30000) { g.strokeStyle = 'rgba(243,230,200,' + (0.35 * (1 - md / 30000)) + ')'; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(mxs, mys); g.stroke(); }
+        g.fillStyle = 'rgba(232,206,170,.7)'; g.beginPath(); g.arc(a.x, a.y, 1.6, 0, 6.283); g.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    sz(); addEventListener('resize', sz);
+    sc.addEventListener('mousemove', function(e){ var r = cv2.getBoundingClientRect(); mxs = e.clientX - r.left; mys = e.clientY - r.top; });
+    sc.addEventListener('mouseleave', function(){ mxs = mys = -999; });
+    new IntersectionObserver(function(es){ on2 = es[0].isIntersecting; if (on2) requestAnimationFrame(draw); }).observe(sc);
+  }
+}
+
+
+/* Escada: degraus sobem um a um conforme a rolagem */
+(function(){
+  var lad = document.getElementById('escada'); if (!lad) return;
+  var steps = [].slice.call(lad.querySelectorAll('.stp')), stair = document.getElementById('stair');
+  var det = document.getElementById('ladDetail'), dots = [].slice.call(document.querySelectorAll('#ladDots i'));
+  var D = [
+    { n: 'Conversa', d: 'Você para, ela para.', e: 'Você pede um texto de orientação para a paciente e ajusta ali mesmo, na conversa.', t: [['LLM','#t-llm'],['Token','#t-token']] },
+    { n: 'Habilidade', d: 'O que se repete vira procedimento.', e: 'A orientação de pós-consulta sai sempre no seu padrão, sem você explicar de novo.', t: [['Skill','#t-skill'],['Artefato','#t-artefato']] },
+    { n: 'Contexto', d: 'Ela conhece o seu trabalho sem você explicar de novo.', e: 'Seus protocolos, materiais e jeito de escrever ficam guardados num Projeto.', t: [['Projetos','#bloco-0'],['Conector','#t-conector'],['API','#t-api']] },
+    { n: 'Rotina', d: 'Roda sozinha, no horário, sem você mandar.', e: 'Toda segunda de manhã, o resumo dos artigos da semana chega pronto.', t: [['Agente','#t-agente']] }
+  ];
+  det.innerHTML = D.map(function(x, i){
+    return '<div class="ld"><div class="ld-h"><span class="dn">' + (i + 1) + '</span><h4>' + x.n + '</h4></div><p class="def">' + x.d + '</p><p class="ex">' + x.e + '</p>' +
+      '<div class="tags">' + x.t.map(function(t){ return '<a href="' + t[1] + '">' + t[0] + '</a>'; }).join('') + '</div></div>';
+  }).join('');
+  var cur = -1, staticMode = RM || innerHeight < 560;
+  function show(k){
+    if (k === cur) return; cur = k;
+    steps.forEach(function(s, i){ s.classList.toggle('on', i <= k); s.classList.toggle('cur', i === k); });
+    dots.forEach(function(d, i){ d.classList.toggle('on', i <= k); });
+    lad.style.setProperty('--evo', ((k + 1) / 4 * 100) + '%');
+    stair.querySelector('.evo').style.clipPath = 'inset(-40% ' + (100 - (k + 1) / 4 * 100) + '% 0 0)';
+    stair.classList.toggle('full', k === 3);
+    [].slice.call(det.children).forEach(function(el, i){ el.classList.toggle('on', i <= k); el.classList.toggle('cur', i === k); });
+  }
+  function upd(){
+    var r = lad.getBoundingClientRect(), span = r.height - innerHeight;
+    if (staticMode || span <= 0) { show(3); return; }
+    var p = Math.max(0, Math.min(1, -r.top / span));
+    if (r.top > innerHeight * 0.5) { show(0); return; }
+    show(Math.min(3, Math.floor(p * 4.4)));
+  }
+  addEventListener('scroll', function(){ requestAnimationFrame(upd); }, { passive: true });
+  addEventListener('resize', upd); show(0); upd();
+})();
+
+
+/* ======================= BLOCO 1 ======================= */
+
+/* copiar: funciona em todos os cartões de prompt */
+function copyText(t){
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+  return new Promise(function(ok, no){
+    try { var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); var r = document.execCommand('copy'); document.body.removeChild(ta); r ? ok() : no(); }
+    catch (e) { no(e); }
+  });
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.prompt .copy');
+  if (b) {
+    var pre = b.closest('.prompt').querySelector('pre'), lab = b.querySelector('span'), orig = lab.textContent;
+    copyText(pre.textContent).then(function(){
+      b.classList.add('ok'); lab.textContent = 'COPIADO';
+      setTimeout(function(){ b.classList.remove('ok'); lab.textContent = orig; }, 1800);
+    }, function(){
+      // sem permissão: seleciona o texto para copiar à mão
+      var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      lab.textContent = 'SELECIONADO: CTRL+C';
+      setTimeout(function(){ lab.textContent = orig; }, 2600);
+    });
+    return;
+  }
+  var x = e.target.closest('.prompt.big .expand');
+  if (x) {
+    var card = x.closest('.prompt'); var c = card.classList.toggle('collapsed');
+    x.textContent = c ? 'VER A SKILL INTEIRA' : 'RECOLHER';
+    if (c) card.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
+  }
+});
+
+/* Tópico 1: as duas franquias de uso */
+vizHandlers.usage = function(){
+  var sB = document.getElementById('uSb'), wB = document.getElementById('uWb'), sV = document.getElementById('uS'), wV = document.getElementById('uW'), sR = document.getElementById('uSr');
+  var s = 0, w = 0;
+  function tick(){
+    s += 9; w += 2.4;
+    if (s >= 100) { s = 100; sB.classList.add('full'); sR.textContent = 'esgotou: espera renovar'; }
+    if (s >= 100 && Math.random() < 0.35) { s = 0; sB.classList.remove('full'); sR.textContent = 'renovou'; }
+    if (w >= 100) { w = 0; s = 0; }
+    sB.style.setProperty('--v', s + '%'); wB.style.setProperty('--v', w + '%');
+    sV.textContent = Math.round(s) + '%'; wV.textContent = Math.round(w) + '%';
+    wB.classList.toggle('full', w >= 90);
+  }
+  tick(); setInterval(tick, RM ? 99999 : 700);
+};
+
+
+/* ======================= VÍDEO "COMECE POR AQUI" =======================
+   O vídeo está dividido em partes (limite de tamanho por arquivo).
+   O player toca as partes em sequência, com uma barra única. */
+(function(){
+  var box = document.getElementById('aula'); if (!box) return;
+  var PARTS = [
+    ['https://material-apoio-master.vercel.app/material-apoio/media/aula/aula-00.mp4', 242.000], ['https://material-apoio-master.vercel.app/material-apoio/media/aula/aula-01.mp4', 240], ['https://material-apoio-master.vercel.app/material-apoio/media/aula/aula-02.mp4', 240],
+    ['https://material-apoio-master.vercel.app/material-apoio/media/aula/aula-03.mp4', 240], ['https://material-apoio-master.vercel.app/material-apoio/media/aula/aula-04.mp4', 240], ['https://material-apoio-master.vercel.app/material-apoio/media/aula/aula-05.mp4', 240],
+    ['https://material-apoio-master.vercel.app/material-apoio/media/aula/aula-06.mp4', 32.867]
+  ];
+  var starts = [], TOTAL = 0;
+  PARTS.forEach(function(p){ starts.push(TOTAL); TOTAL += p[1]; });
+  var vids = [].slice.call(box.querySelectorAll('.v')), cover = box.querySelector('.cover');
+  var bar = document.getElementById('aulaBar'), prog = bar.querySelector('.prog'), buf = bar.querySelector('.buf'), knob = bar.querySelector('.knob'), tip = document.getElementById('aulaTip');
+  var curT = document.getElementById('aulaCur'), totT = document.getElementById('aulaTot');
+  var rateBtn = box.querySelector('.c-rate'), RATES = [1, 1.25, 1.5, 1.75, 2], ri = 0;
+  var cur = 0, A = 0, wantPlay = false, dragging = false;
+  function fmt(t){ t = Math.max(0, Math.floor(t)); var m = Math.floor(t / 60), s = t % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+  totT.textContent = fmt(TOTAL); document.getElementById('aulaDur').textContent = Math.round(TOTAL / 60) + ' MIN';
+  function act(){ return vids[A]; } function other(){ return vids[1 - A]; }
+  function load(v, i){ if (v.dataset.i != i) { v.src = PARTS[i][0]; v.dataset.i = i; v.load(); } }
+  function prepNext(){ if (cur + 1 < PARTS.length) { var o = other(); o.preload = 'auto'; load(o, cur + 1); } }
+  function show(){ vids.forEach(function(v, k){ v.classList.toggle('act', k === A); }); }
+  function globalTime(){ return starts[cur] + (act().currentTime || 0); }
+  function paint(t){
+    var f = Math.min(1, t / TOTAL); prog.style.width = (f * 100) + '%'; knob.style.left = (f * 100) + '%'; curT.textContent = fmt(t);
+    var v = act(), b = 0; try { if (v.buffered.length) b = starts[cur] + v.buffered.end(v.buffered.length - 1); } catch (e) {}
+    buf.style.width = Math.min(100, b / TOTAL * 100) + '%';
+  }
+  function seek(t, play){
+    t = Math.max(0, Math.min(TOTAL - .2, t));
+    var i = 0; while (i + 1 < PARTS.length && starts[i + 1] <= t) i++;
+    var off = t - starts[i];
+    if (i !== cur) {
+      act().pause();
+      var o = other();
+      if (o.dataset.i == i) { A = 1 - A; } else { load(act(), i); }
+      cur = i; show();
+    }
+    var v = act();
+    function go(){ try { v.currentTime = off; } catch (e) {} v.playbackRate = RATES[ri]; if (play) start(); paint(t); prepNext(); }
+    if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true });
+  }
+  function start(){
+    box.classList.add('started'); wantPlay = true;
+    var v = act(); v.playbackRate = RATES[ri]; v.muted = box.classList.contains('muted');
+    var p = v.play(); if (p && p.catch) p.catch(function(){ wantPlay = false; box.classList.remove('playing'); });
+  }
+  function pause(){ wantPlay = false; act().pause(); }
+  vids.forEach(function(v, k){
+    v.addEventListener('playing', function(){ if (k === A) { box.classList.add('playing'); box.classList.remove('loading'); } });
+    v.addEventListener('pause', function(){ if (k === A && !v.ended) box.classList.remove('playing'); });
+    v.addEventListener('waiting', function(){ if (k === A) box.classList.add('loading'); });
+    v.addEventListener('canplay', function(){ if (k === A) box.classList.remove('loading'); });
+    v.addEventListener('timeupdate', function(){ if (k === A && !dragging) paint(globalTime()); });
+    v.addEventListener('ended', function(){
+      if (k !== A) return;
+      if (cur + 1 >= PARTS.length) { box.classList.remove('playing'); wantPlay = false; return; }
+      var o = other(); if (o.dataset.i != cur + 1) load(o, cur + 1);
+      A = 1 - A; cur++; show(); o.currentTime = 0; if (wantPlay) start(); prepNext();
+    });
+    v.addEventListener('click', function(){ wantPlay ? pause() : start(); });
+  });
+  load(vids[0], 0); show();
+  cover.addEventListener('click', function(){
+    start(); prepNext();
+    // libera o segundo player no iPhone (precisa de um toque para tocar som)
+    var o = other(); o.muted = true; var q = o.play(); if (q && q.then) q.then(function(){ o.pause(); o.currentTime = 0; o.muted = box.classList.contains('muted'); }, function(){ o.muted = box.classList.contains('muted'); });
+  });
+  box.querySelector('.c-play').addEventListener('click', function(){ wantPlay ? pause() : start(); });
+  rateBtn.addEventListener('click', function(){ ri = (ri + 1) % RATES.length; rateBtn.textContent = RATES[ri].toString().replace('.', ',') + 'x'; act().playbackRate = RATES[ri]; });
+  box.querySelector('.c-mute').addEventListener('click', function(){ var m = box.classList.toggle('muted'); vids.forEach(function(v){ v.muted = m; }); });
+  box.querySelector('.c-fs').addEventListener('click', function(){
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+      var r = box.requestFullscreen || box.webkitRequestFullscreen;
+      if (r) { var pr = r.call(box); if (pr && pr.catch) pr.catch(nativeFs); } else nativeFs();
+    } catch (e) { nativeFs(); }
+  });
+  function nativeFs(){ var v = act(); if (v.webkitEnterFullscreen) { try { v.webkitEnterFullscreen(); } catch (e) {} } }
+  function tAt(x){ var r = bar.getBoundingClientRect(); return Math.max(0, Math.min(1, (x - r.left) / r.width)) * TOTAL; }
+  bar.addEventListener('pointerdown', function(e){ dragging = true; bar.setPointerCapture(e.pointerId); paint(tAt(e.clientX)); });
+  bar.addEventListener('pointermove', function(e){
+    var t = tAt(e.clientX), r = bar.getBoundingClientRect(); tip.textContent = fmt(t); tip.style.left = (e.clientX - r.left) + 'px';
+    if (dragging) paint(t);
+  });
+  bar.addEventListener('pointerup', function(e){ if (!dragging) return; dragging = false; seek(tAt(e.clientX), wantPlay || !box.classList.contains('started') ? true : wantPlay); });
+  bar.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight') { seek(globalTime() + 10, wantPlay); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { seek(globalTime() - 10, wantPlay); e.preventDefault(); }
+  });
+  /* pausa se a pessoa rolar para longe do vídeo */
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ if (!es[0].isIntersecting && wantPlay) pause(); }, { threshold: 0 }).observe(box);
+})();
+
+})();
+</script>
+</body>
+</html>
