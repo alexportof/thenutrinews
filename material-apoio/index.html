@@ -1172,6 +1172,7 @@ a{color:inherit;text-decoration:none}
 .vid .pgrid{margin-top:6px}
 .vid .pgrid .prompt pre{padding-right:96px}
 .vid .closing2{margin-top:44px}
+.steps li .prompt{margin-top:12px}
 .vid .closing2 p{font-size:clamp(20px,2.4vw,28px);line-height:1.4;letter-spacing:-.01em}
 
 @media (max-width:900px){
@@ -1192,6 +1193,123 @@ a{color:inherit;text-decoration:none}
   .tbl2.sk5 tr{border-top:1px solid rgba(20,19,19,.07);padding:12px 4px}
   .tbl2.sk5 td{border:0;padding:4px 14px}
 }
+
+/* ---------- BLOCO 5 · BÔNUS (cartão escuro e dourado) ---------- */
+.tnav a.bonus{background:linear-gradient(100deg,var(--gold-dp),var(--gold) 45%,var(--gold-lt));border-color:transparent;color:var(--ink);font-weight:600}
+.tnav a.bonus b{background:var(--ink);color:var(--gold-lt)}
+.tnav a.bonus:hover{color:var(--ink);filter:brightness(1.05)}
+.topic.bonus{position:relative;background:radial-gradient(70% 50% at 100% 0%,rgba(201,165,131,.22),transparent 70%),radial-gradient(60% 40% at 0% 100%,rgba(201,165,131,.12),transparent 70%),var(--ink);
+  border:1px solid rgba(201,165,131,.55);box-shadow:0 0 0 1px rgba(201,165,131,.12),0 50px 110px -50px rgba(201,165,131,.55);color:var(--tx);overflow:hidden}
+.topic.bonus::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold-dp),var(--gold-lt),var(--gold),transparent);background-size:200% 100%;animation:bnline 6s linear infinite}
+@keyframes bnline{to{background-position:-200% 0}}
+.bn-badge{position:absolute;top:26px;right:26px;z-index:2;display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.26em;font-weight:800;color:var(--ink);
+  background:linear-gradient(100deg,var(--gold-dp),var(--gold) 40%,var(--gold-lt) 60%,var(--gold));background-size:200% 100%;padding:9px 16px;border-radius:999px;box-shadow:0 10px 30px -8px rgba(201,165,131,.7);animation:shimmer 6s linear infinite}
+.bn-badge svg{width:14px;height:14px}
+.topic.bonus .tp-hd{background:none;padding-right:170px}
+.topic.bonus .tp-hd h3{color:var(--tx);font-size:clamp(28px,3.4vw,44px)}
+.topic.bonus .tp-k{color:var(--gold)}
+.topic.bonus .tp-lead{color:var(--tx2)}
+.topic.bonus .tp-bd{border-top-color:rgba(201,165,131,.18)}
+.topic.bonus .tp-bd h5{color:var(--gold)}
+.topic.bonus .tp-bd p{color:var(--tx2)}
+.topic.bonus .tp-bd b{color:var(--tx)}
+.topic.bonus .lk{color:var(--gold-lt);border-bottom-color:rgba(243,230,200,.4)}
+.topic.bonus .tb.warn{background:rgba(224,112,58,.10)}
+.topic.bonus .tb.warn b{color:#f0a070}
+.topic.bonus .tb.warn .ic{color:#f0a070;background:rgba(224,112,58,.16)}
+.topic.bonus .tb.cmp{background:rgba(201,165,131,.10)}
+.topic.bonus .tb.cmp b{color:var(--gold-lt)}
+.topic.bonus .tb.cmp .ic{color:var(--gold-lt);background:rgba(201,165,131,.18)}
+.topic.bonus .tb p{color:var(--tx2)}
+.topic.bonus .kv li{color:var(--tx2)}
+.topic.bonus .kv li::before{background:var(--gold);color:var(--ink)}
+.topic.bonus .kv li b{color:var(--tx)}
+.topic.bonus .prompt{background:rgba(255,255,255,.035);border-color:rgba(201,165,131,.4)}
+
+/* telefones com as animações de exemplo */
+.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:6px}
+.phones figure{margin:0}
+.ph{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:1px solid rgba(201,165,131,.35);
+  background:radial-gradient(80% 50% at 50% 30%,#3a332d,transparent 70%),linear-gradient(180deg,#2a2622,#151312);box-shadow:0 30px 60px -36px rgba(0,0,0,.9)}
+.ph::before{content:"";position:absolute;left:50%;top:9px;width:34%;height:5px;border-radius:9px;background:rgba(0,0,0,.55);translate:-50% 0;z-index:3}
+.ph .pers{position:absolute;left:50%;bottom:-24%;width:60%;aspect-ratio:1/1.25;translate:-50% 0;border-radius:50% 50% 12% 12%;background:linear-gradient(180deg,#4a413a,#2c2622);opacity:.75}
+.ph .pers::before{content:"";position:absolute;left:50%;top:-34%;width:48%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:#544a42}
+.ph .lay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:14%;z-index:2}
+.phones figcaption{margin-top:12px;font-size:14px;line-height:1.45;color:var(--tx2)}
+.phones figcaption b{display:block;font-size:10.5px;letter-spacing:.22em;color:var(--gold);margin-bottom:4px}
+
+/* 1 · título animado */
+.ph-t .lay{align-content:start;gap:4px;padding-top:26%}
+.ph-t span{display:block;font-weight:800;line-height:.95;letter-spacing:-.02em;color:#fff;font-size:clamp(18px,2vw,26px);opacity:0;translate:0 60%}
+.ph-t span.g{color:transparent;background:linear-gradient(100deg,var(--gold-dp),var(--gold-lt));-webkit-background-clip:text;background-clip:text;font-size:clamp(22px,2.6vw,34px)}
+.bonus.in .ph-t span{animation:phT 4.2s var(--ease) infinite}
+.bonus.in .ph-t span:nth-child(2){animation-delay:.18s}
+.bonus.in .ph-t span:nth-child(3){animation-delay:.36s}
+@keyframes phT{0%{opacity:0;translate:0 60%;filter:blur(6px)}14%,78%{opacity:1;translate:0 0;filter:none}92%,100%{opacity:0;translate:0 -30%;filter:blur(4px)}}
+
+/* 2 · palavra-chave grande */
+.ph-k .lay{align-content:start;padding-top:34%}
+.ph-k .big{font-weight:800;font-size:clamp(20px,2.3vw,30px);letter-spacing:-.02em;color:var(--ink);background:var(--gold-lt);padding:.15em .4em;border-radius:10px;rotate:-4deg;scale:0}
+.ph-k .cap{position:absolute;left:8%;right:8%;bottom:12%;font-size:clamp(10px,1vw,13px);font-weight:700;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;line-height:1.3}
+.ph-k .cap em{font-style:normal;color:var(--gold-lt)}
+.bonus.in .ph-k .big{animation:phK 3.6s cubic-bezier(.34,1.56,.64,1) infinite}
+@keyframes phK{0%,18%{scale:0}30%{scale:1.15}38%,80%{scale:1}92%,100%{scale:0}}
+
+/* 3 · número subindo */
+.ph-n .lay{align-content:start;gap:6px;padding-top:28%}
+.ph-n .num,.ph-n .lbl{display:block}
+.ph-n .num{font-weight:800;font-size:clamp(22px,3vw,40px);letter-spacing:-.03em;line-height:1;color:transparent;background:linear-gradient(100deg,var(--gold-dp),var(--gold-lt));-webkit-background-clip:text;background-clip:text;font-variant-numeric:tabular-nums}
+.ph-n .lbl{font-size:11px;letter-spacing:.3em;font-weight:700;color:#fff}
+.ph-n .bar{width:80%;height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px auto 0}
+.ph-n .bar i{display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,var(--gold-dp),var(--gold-lt));border-radius:9px}
+
+/* 4 · tela final */
+.ph-e{background:linear-gradient(180deg,#1d1a18,#0f0e0e)}
+.ph-e .wipe{position:absolute;inset:0;background:linear-gradient(140deg,var(--gold-dp),var(--gold) 55%,var(--gold-lt));clip-path:circle(0% at 50% 50%);z-index:1}
+.ph-e .lay{align-content:center;gap:10px}
+.ph-e .logo{width:clamp(52px,5.4vw,84px);height:clamp(52px,5.4vw,84px);border-radius:50%;background:var(--ink);display:grid;place-items:center;margin:0 auto;color:var(--gold-lt);font-weight:800;font-size:clamp(16px,1.8vw,22px);scale:0}
+.ph-e .at,.ph-e .cta{display:block}
+.ph-e .lay > div{width:100%}
+.ph-e .logo{margin-bottom:10px!important}
+.ph-e .at{font-weight:700;font-size:clamp(13px,1.3vw,17px);color:var(--ink);opacity:0}
+.ph-e .cta{font-size:9.5px;letter-spacing:.24em;font-weight:800;color:var(--ink);opacity:0}
+.bonus.in .ph-e .wipe{animation:phW 4s var(--ease) infinite}
+.bonus.in .ph-e .logo{animation:phL 4s cubic-bezier(.34,1.56,.64,1) infinite}
+.bonus.in .ph-e .at{animation:phA 4s var(--ease) infinite}
+.bonus.in .ph-e .cta{animation:phA 4s var(--ease) .15s infinite}
+@keyframes phW{0%,8%{clip-path:circle(0% at 50% 50%);opacity:1}30%,86%{clip-path:circle(80% at 50% 50%);opacity:1}100%{clip-path:circle(80% at 50% 50%);opacity:0}}
+@keyframes phL{0%,26%{scale:0}40%{scale:1.1}48%,86%{scale:1}100%{scale:0}}
+@keyframes phA{0%,40%{opacity:0;translate:0 10px}54%,86%{opacity:1;translate:0 0}100%{opacity:0;translate:0 0}}
+.phones .ill{grid-column:1 / -1;font-size:11px;color:#8f877f;letter-spacing:.04em;margin-top:-4px}
+
+/* instalação em destaque */
+.bn-install{margin-top:34px;border-radius:22px;padding:clamp(22px,3vw,34px);position:relative;overflow:hidden;
+  background:linear-gradient(180deg,rgba(201,165,131,.16),rgba(201,165,131,.05));border:1px solid rgba(201,165,131,.55)}
+.bn-install::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(243,230,200,.22),transparent);pointer-events:none}
+.bn-ih{display:flex;align-items:center;gap:16px;margin-bottom:22px;position:relative}
+.bn-ih .ic{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(140deg,var(--gold-dp),var(--gold-lt));color:var(--ink);box-shadow:0 10px 30px -10px rgba(201,165,131,.8)}
+.bn-ih .ic svg{width:26px;height:26px}
+.bn-ih small{display:block;font-size:10.5px;letter-spacing:.26em;font-weight:700;color:var(--gold)}
+.bn-ih h4{margin:4px 0 0;font-size:clamp(24px,2.8vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.05;color:transparent;background:linear-gradient(100deg,var(--gold-lt),var(--gold) 60%,var(--gold-dp));-webkit-background-clip:text;background-clip:text}
+.bn-steps{list-style:none;margin:0;padding:0;position:relative}
+.bn-steps::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:linear-gradient(180deg,var(--gold),rgba(201,165,131,.25))}
+.bn-steps li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;padding:8px 0}
+.bn-steps li > i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;color:var(--ink);background:var(--gold-lt);box-shadow:0 0 0 6px var(--ink),0 0 24px rgba(201,165,131,.5);position:relative}
+.bn-steps li > div{padding-top:10px;font-size:16.5px;line-height:1.55;color:var(--tx)}
+.bn-steps li.key > div{font-weight:600}
+.bn-steps .prompt{margin-top:14px;background:#0f0e0e!important;border:1px solid var(--gold)!important;box-shadow:0 20px 50px -30px rgba(201,165,131,.6)}
+.bn-steps .prompt pre{font-size:14px;color:#f3ede3;font-weight:400}
+@media (max-width:900px){ .phones{grid-template-columns:1fr 1fr} }
+@media (max-width:760px){
+  .bn-badge{position:static;margin:22px 0 0 20px}
+  .topic.bonus .tp-hd{padding-right:20px}
+  .phones{gap:12px}
+  .bn-steps li{grid-template-columns:36px 1fr;gap:12px}
+  .bn-steps li > i{width:36px;height:36px;font-size:14px}
+  .bn-steps::before{left:17px}
+  .bn-steps li > div{font-size:15px;padding-top:7px}
+}
+@media (prefers-reduced-motion:reduce){ .ph *{animation:none!important;opacity:1!important;translate:none!important;scale:1!important;clip-path:none!important} }
 </style>
 </head>
 <body>
@@ -2005,7 +2123,7 @@ Me ajude a salvar a skill no Claude. Depois, pergunte se quero criar a próxima 
       <div class="b1-hd">
         <span class="kick rv"><i>[</i>SESSÃO 02<i>]</i></span>
         <h2 class="h2 rv d1">Editar vídeos com o Claude Code</h2>
-        <nav class="tnav rv" aria-label="Blocos da Sessão 02"><a href="#v-0"><b>00</b>O que é o Claude Code</a><a href="#v-1"><b>01</b>O Editor de Vídeos</a><a href="#v-2"><b>02</b>Passo a passo</a><a href="#v-3"><b>03</b>Pedidos prontos</a><a href="#v-4"><b>04</b>Se der erro</a></nav>
+        <nav class="tnav rv" aria-label="Blocos da Sessão 02"><a href="#v-0"><b>00</b>O que é o Claude Code</a><a href="#v-1"><b>01</b>O Editor de Vídeos</a><a href="#v-2"><b>02</b>Passo a passo</a><a href="#v-3"><b>03</b>Pedidos prontos</a><a href="#v-4"><b>04</b>Se der erro</a><a href="#v-5" class="bonus"><b>05</b>Bônus: Remotion</a></nav>
       </div>
 
       <!-- BLOCO 0 -->
@@ -2162,6 +2280,55 @@ Me ajude a salvar a skill no Claude. Depois, pergunte se quero criar a próxima 
           <div class="pgrid"><div class="prompt"><pre>cortou uma palavra aos 00:42</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>a legenda está pequena</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>ficou corrido demais</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div></div>
 
           <div class="closing2"><p class="last">O Claude não é um programa que trava e acabou. É um assistente: você conversa, ele ajusta.</p></div>
+        </div>
+      </article>
+
+      <!-- BLOCO 5 · BÔNUS REMOTION -->
+      <article class="topic rv bonus" id="v-5">
+        <span class="bn-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>BÔNUS</span>
+        <header class="tp-hd"><span class="tp-n">05</span><div><span class="tp-k">BLOCO 5 · BÔNUS</span><h3>Bônus: animações com o Remotion</h3><p class="tp-lead">O editor já corta as pausas, deixa no formato de Reels e coloca legenda. Se você quiser subir o nível do design, com títulos animados, palavras grandes na tela, números e transições, dá para instalar o Remotion. É opcional.</p></div></header>
+        <div class="tp-bd">
+          <h5>O QUE É</h5>
+          <p>Uma ferramenta gratuita que cria animações para vídeo. Quem costuma usar é programador, mas o Claude usa por você: você descreve a animação em português, e ele monta.</p>
+
+          <h5>O QUE DÁ PARA PEDIR</h5>
+          <div class="phones" aria-label="Exemplos de animação">
+            <figure><div class="ph ph-t"><span class="pers"></span><div class="lay"><div><span>3 ERROS</span><span>NO CAFÉ DA</span><span class="g">MANHÃ</span></div></div></div><figcaption><b>TÍTULO</b>Um título animado no começo do vídeo.</figcaption></figure>
+            <figure><div class="ph ph-k"><span class="pers"></span><div class="lay"><span class="big">PROTEÍNA</span><span class="cap">a <em>proteína</em> ajuda na saciedade</span></div></div><figcaption><b>PALAVRA-CHAVE</b>Palavras-chave aparecendo grandes enquanto você fala.</figcaption></figure>
+            <figure><div class="ph ph-n"><span class="pers"></span><div class="lay"><div><span class="num" data-count="3000">+0</span><span class="lbl">ALUNOS</span><span class="bar"><i></i></span></div></div></div><figcaption><b>NÚMEROS</b>Um número subindo ("+3.000 alunos"), um gráfico simples ou uma lista que aparece item por item.</figcaption></figure>
+            <figure><div class="ph ph-e"><span class="wipe"></span><div class="lay"><div><span class="logo">P2</span><span class="at">@seuperfil</span><span class="cta">SIGA PARA MAIS</span></div></div></div><figcaption><b>TELA FINAL</b>Uma tela final com o seu @ e as cores da sua marca.</figcaption></figure>
+            <p class="ill">Ilustrativo: exemplos do tipo de animação que você pode pedir.</p>
+          </div>
+
+          <div class="tbs">
+            <div class="tb warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg></span><div><b>PONTO DE ATENÇÃO</b><p>A instalação é maior. Ele precisa de mais um programa gratuito, o Node.js, e baixa algumas centenas de MB na primeira vez. Faça em casa, com calma e com boa internet.</p></div></div>
+            <div class="tb cmp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg></span><div><b>LICENÇA</b><p>O Remotion é grátis para pessoas físicas e para empresas ou equipes de até 3 pessoas, inclusive para uso comercial. Empresas com 4 pessoas ou mais precisam comprar a licença no site deles. Na dúvida, confira em <a class="lk" href="https://www.remotion.dev/docs/license" target="_blank" rel="noopener">remotion.dev/docs/license</a>.</p></div></div>
+          </div>
+
+          <div class="bn-install">
+            <div class="bn-ih"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg></span><div><small>COMO INSTALAR</small><h4>O Claude faz por você</h4></div></div>
+            <ol class="bn-steps">
+              <li><i>1</i><div>Abra a pasta <b>Editor-de-Videos-Claude</b> no Claude Code, como você já faz para editar.</div></li>
+              <li class="key"><i>2</i><div>Copie e cole este pedido:<div class="prompt"><pre>Quero usar o Remotion para colocar animações nos meus vídeos. Instala o Node.js se ainda não estiver instalado. Depois, instala as skills oficiais do Remotion nesta pasta com o comando npx skills add remotion-dev/skills --agent claude-code --skill &#x27;*&#x27; --yes. Por fim, cria um projeto do Remotion dentro da pasta animacoes e me mostra uma animação de teste.</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div></div></li>
+              <li><i>3</i><div>Aceite as permissões que o Claude pedir e espere.</div></li>
+              <li><i>4</i><div>Se o Claude não reconhecer o Remotion depois disso, abra uma conversa nova na mesma pasta.</div></li>
+            </ol>
+          </div>
+
+          <h5>PRIMEIROS PEDIDOS</h5>
+          <div class="pgrid"><div class="prompt"><pre>Cria uma abertura de 3 segundos com o título [seu título], nas cores #E84A5F e branco, e coloca no começo do meu vídeo.</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>Enquanto eu falo, mostra a palavra [palavra] grande na tela quando eu disser ela.</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>Cria uma tela final de 4 segundos com meu @ [seu @] e o logo que está na pasta.</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>Faz um número subindo de 0 até 3.000 com o texto &quot;alunos&quot;, no estilo da minha marca.</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>me mostra a prévia</pre><span class="pnote">→ antes de gerar o vídeo final. A animação abre no navegador, e você pede os ajustes na hora.</span><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div></div>
+
+          <h5>DICAS PARA FICAR BONITO</h5>
+          <ol class="kv">
+            <li><span><b>Mostre referências.</b> Salve prints ou vídeos de animações de que você gosta numa pasta "referencias" e diga: "quero algo nesse estilo".</span></li>
+            <li><span><b>Dê as cores e a fonte da sua marca</b>, com o código da cor (ex.: #E84A5F) e o arquivo da fonte (.ttf ou .otf) na pasta.</span></li>
+            <li><span><b>Ajuste em rodadas:</b> "mais rápido", "maior", "outra cor".</span></li>
+            <li><span><b>Salve o que deu certo.</b> Escreva: "salva esse estilo de animação para os próximos vídeos".</span></li>
+            <li><span><b>Menos é mais.</b> Uma ou duas animações bem feitas valem mais que o vídeo inteiro piscando.</span></li>
+          </ol>
+
+          <h5>SE DER ERRO</h5>
+          <p>Faça o mesmo que no editor (<a class="lk" href="#v-4">Bloco 4</a>): conte para o Claude o que aconteceu ou cole um print, e peça "resolve pra mim".</p>
         </div>
       </article>
 
@@ -2508,6 +2675,23 @@ vizHandlers.conector = function(el){
   var ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
   pick(/win/i.test(ua) ? btns[1] : btns[0]);
 });
+
+
+/* bônus: número subindo no telefone de exemplo */
+(function(){
+  var el = document.querySelector('.ph-n .num'); if (!el) return;
+  var bar = document.querySelector('.ph-n .bar i'), max = +el.getAttribute('data-count'), on = false, t0 = 0;
+  function fmt(n){ return '+' + Math.round(n).toLocaleString('pt-BR'); }
+  if (RM) { el.textContent = fmt(max); bar.style.setProperty('--p', '100%'); return; }
+  function tick(t){
+    if (!on) return;
+    if (!t0) t0 = t;
+    var c = ((t - t0) % 4200) / 1000, p = Math.min(1, Math.max(0, (c - .3) / 1.6)), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(max * e); bar.style.setProperty('--p', (e * 100) + '%');
+    requestAnimationFrame(tick);
+  }
+  new IntersectionObserver(function(es){ on = es[0].isIntersecting; if (on) { t0 = 0; requestAnimationFrame(tick); } }).observe(el);
+})();
 
 /* ======================= BLOCO 1 ======================= */
 
