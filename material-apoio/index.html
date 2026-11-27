@@ -1090,6 +1090,108 @@ a{color:inherit;text-decoration:none}
   .cover{flex-direction:column;gap:10px}
   .cv-txt{text-align:center}
 }
+
+/* =====================================================================
+   SESSÃO 02 · EDIÇÃO DE VÍDEO
+   ===================================================================== */
+#video .stitle{font-size:clamp(46px,15vw,184px)}
+#video .stitle .l2{padding-top:.14em;margin-top:-.14em}
+.vid{padding:120px 0 120px;border-top:1px solid rgba(20,19,19,.08)}
+.vid .topic:first-of-type{margin-top:34px}
+.say{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.4;background:#1a1817;color:#ece6dc;border-radius:8px;padding:3px 9px;border:1px solid rgba(201,165,131,.3);white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tbl2.sk5 td:first-child{font-weight:600;color:var(--ink);width:20%}
+.tbl2.sk5 td:last-child{width:26%}
+.tbl2.ch3 th:nth-child(2),.tbl2.ch3 th:nth-child(3){width:31%}
+.tbl2.ch3 th:nth-child(3){color:var(--gold)}
+.tbl2.ch3 td:first-child,.tbl2.err td:first-child{font-weight:600;color:var(--ink)}
+.tbl2.err td:first-child{width:38%}
+
+/* termos */
+.terms4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.terms4 > div{border-radius:16px;padding:18px;border:1px solid rgba(20,19,19,.08);background:#fff}
+.terms4 b{display:block;font-size:16px;margin-bottom:6px;color:var(--ink)}
+.terms4 b em{font-style:normal;font-weight:500;color:#6b625a;font-size:13px}
+.terms4 p{font-size:14px!important;line-height:1.55}
+
+/* download */
+.dl{margin-top:26px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;border-radius:20px;padding:24px 26px;background:var(--ink);color:var(--tx);position:relative;overflow:hidden}
+.dl::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 100% 0%,rgba(201,165,131,.2),transparent 70%);pointer-events:none}
+.dl > *{position:relative}
+.dl-ic{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:rgba(201,165,131,.16);color:var(--gold-lt)}
+.dl-ic svg{width:26px;height:26px}
+.dl b{display:block;font-size:17px;font-weight:600;color:var(--tx);overflow-wrap:break-word}
+.dl small{display:block;font-size:12px;letter-spacing:.12em;color:var(--gold);margin-top:4px}
+.dl p{margin-top:8px!important;font-size:14px!important;color:var(--tx2)!important}
+.dl-btn{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.22em;font-weight:600;color:var(--ink);white-space:nowrap;
+  background:linear-gradient(100deg,var(--gold-dp),var(--gold) 45%,var(--gold-lt));padding:14px 22px;border-radius:999px;transition:transform .2s,box-shadow .3s}
+.dl-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(201,165,131,.55)}
+.dl-btn svg{width:14px;height:14px}
+
+/* árvore de pastas */
+.ftree{border-radius:20px;background:var(--ink);color:var(--tx);padding:26px clamp(18px,3vw,30px);position:relative;overflow:hidden}
+.ftree::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 0% 0%,rgba(201,165,131,.13),transparent 70%);pointer-events:none}
+.ftree > *{position:relative}
+.ft-root{display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;color:var(--gold-lt);padding-bottom:14px;border-bottom:1px solid rgba(201,165,131,.22)}
+.ft-root svg,.ft-row svg{flex:none;width:22px;height:22px}
+.ft-rows{list-style:none;margin:0;padding:6px 0 0 11px;border-left:1px solid rgba(201,165,131,.28);margin-left:10px}
+.ft-row{display:grid;grid-template-columns:22px minmax(150px,230px) 1fr;gap:14px;align-items:start;padding:12px 0 12px 16px;position:relative}
+.ft-row::before{content:"";position:absolute;left:-11px;top:23px;width:20px;height:1px;background:rgba(201,165,131,.28)}
+.ft-row + .ft-row{border-top:1px solid rgba(237,235,231,.06)}
+.ft-row svg{color:var(--gold)}
+.ft-row b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;font-weight:600;color:var(--tx);line-height:22px}
+.ft-row span{font-size:14.5px;line-height:1.5;color:var(--tx2)}
+.ft-row.key b{color:var(--gold-lt)}
+.ft-row.ghost{opacity:.62}
+.ft-row.ghost b{font-style:italic;font-weight:500}
+.ft-row.ghost svg{color:#8f877f}
+
+/* fluxo de 3 etapas */
+.vflow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.vflow > div{border:1px solid rgba(20,19,19,.08);border-radius:16px;padding:18px;background:#fff}
+.vflow > div > span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:700;font-size:13px;margin-bottom:12px}
+.vflow b{display:block;font-size:15.5px;line-height:1.35;margin-bottom:8px;color:var(--ink)}
+.vflow p{font-size:14px!important;color:#4a4540!important}
+
+/* abas Mac / Windows */
+.ostabs{margin-top:26px}
+.os-btns{display:inline-flex;gap:6px;padding:5px;border-radius:999px;background:var(--paper);border:1px solid rgba(20,19,19,.08)}
+.os-btns button{font:inherit;font-size:11px;letter-spacing:.22em;font-weight:700;color:#4a4540;background:none;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .25s,color .25s}
+.os-btns button svg{width:15px;height:15px}
+.os-btns button[aria-selected="true"]{background:var(--ink);color:var(--gold-lt)}
+.os-btns button:focus-visible{outline:2px solid var(--gold-dp);outline-offset:2px}
+.os-panel{margin-top:20px}
+.os-panel[hidden]{display:none}
+.os-panel .steps li > span > b{font-weight:600;color:var(--ink)}
+.os-panel .sub{list-style:none;margin:10px 0 2px;padding:0;display:grid;gap:8px}
+.os-panel .sub li{counter-increment:none;position:relative;padding:10px 14px 10px 30px;background:var(--paper);border-radius:12px;font-size:14.5px;line-height:1.5;display:block}
+.os-panel .sub li::before{content:"";position:absolute;left:14px;top:18px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.vid .steps li.hl::before{background:var(--gold);color:var(--ink)}
+
+/* pedidos prontos */
+.pnote{display:block;margin-top:8px;font-size:12px;color:var(--gold);letter-spacing:.02em}
+.vid .pgrid{margin-top:6px}
+.vid .pgrid .prompt pre{padding-right:96px}
+.vid .closing2{margin-top:44px}
+.vid .closing2 p{font-size:clamp(20px,2.4vw,28px);line-height:1.4;letter-spacing:-.01em}
+
+@media (max-width:900px){
+  .terms4{grid-template-columns:1fr 1fr}
+  .ft-row{grid-template-columns:22px 1fr}
+  .ft-row span{grid-column:2}
+}
+@media (max-width:760px){
+  .vid{padding:90px 0 80px}
+  .terms4,.vflow{grid-template-columns:1fr}
+  .dl{grid-template-columns:auto 1fr;gap:16px;padding:20px}
+  .dl-btn{grid-column:1 / -1;justify-content:center}
+  .os-btns{display:flex}
+  .os-btns button{flex:1;justify-content:center;padding:10px 12px}
+  .tbl2.sk5 td:first-child,.tbl2.sk5 td:last-child,.tbl2.err td:first-child{width:auto}
+  .tbl2.sk5 table,.tbl2.sk5 tbody,.tbl2.sk5 tr,.tbl2.sk5 td{display:block}
+  .tbl2.sk5 thead{display:none}
+  .tbl2.sk5 tr{border-top:1px solid rgba(20,19,19,.07);padding:12px 4px}
+  .tbl2.sk5 td{border:0;padding:4px 14px}
+}
 </style>
 </head>
 <body>
@@ -1883,6 +1985,189 @@ Me ajude a salvar a skill no Claude. Depois, pergunte se quero criar a próxima 
       </article>
     </div>
   </section>
+
+  <!-- ===================== SESSÃO 02 · CAPA ===================== -->
+  <section class="scover" id="video" data-chap="EDIÇÃO DE VÍDEO">
+    <canvas aria-hidden="true"></canvas>
+    <div class="inner">
+      <span class="snum">SESSÃO 02</span>
+      <h2 class="stitle" aria-label="Edição de vídeo">
+        <span class="ln l1" data-split>EDIÇÃO</span>
+        <span class="ln l2">DE VÍDEO</span>
+      </h2>
+      <p class="ssub">CLAUDE CODE &nbsp;·&nbsp; EDITOR DE VÍDEOS</p>
+    </div>
+  </section>
+
+  <!-- ===================== SESSÃO 02 · CONTEÚDO ===================== -->
+  <section class="paper vid" id="sessao-2" data-chap="EDIÇÃO DE VÍDEO" data-tone="light">
+    <div class="wrap">
+      <div class="b1-hd">
+        <span class="kick rv"><i>[</i>SESSÃO 02<i>]</i></span>
+        <h2 class="h2 rv d1">Editar vídeos com o Claude Code</h2>
+        <nav class="tnav rv" aria-label="Blocos da Sessão 02"><a href="#v-0"><b>00</b>O que é o Claude Code</a><a href="#v-1"><b>01</b>O Editor de Vídeos</a><a href="#v-2"><b>02</b>Passo a passo</a><a href="#v-3"><b>03</b>Pedidos prontos</a><a href="#v-4"><b>04</b>Se der erro</a></nav>
+      </div>
+
+      <!-- BLOCO 0 -->
+      <article class="topic rv" id="v-0">
+        <header class="tp-hd"><span class="tp-n">00</span><div><span class="tp-k">BLOCO 0</span><h3>O que é o Claude Code</h3><p class="tp-lead">Até aqui, você usou o Claude para conversar. No Claude Code, ele sai da conversa e trabalha com os arquivos do seu computador.</p></div></header>
+        <div class="tp-bd">
+          <div class="tbs solo"><div class="tb cmp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 7h10M7 12h7M4 4h16v16H4z"/></svg></span><div><b>COMPARAÇÃO</b><p>No Chat, o Claude é o colega que você liga para pedir uma opinião. Ele explica, mas quem faz é você. No Code, ele é o assistente dentro do consultório, com acesso à sua mesa e aos seus equipamentos. Você diz o que quer, e ele faz e mostra cada passo.</p></div></div></div>
+
+          <h5>CHAT X CODE</h5>
+          <div class="tbl2 ch3"><table>
+            <thead><tr><th></th><th>Chat</th><th>Code</th></tr></thead>
+            <tbody>
+              <tr><td>Onde trabalha</td><td>Na conversa</td><td>Numa pasta do seu computador</td></tr>
+              <tr><td>O que entrega</td><td>Texto, ideia, explicação</td><td>O arquivo pronto, como o vídeo editado</td></tr>
+              <tr><td>Usa os programas do computador</td><td><span class="yn n"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg>Não</span></td><td><span class="yn y"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 2.5 7-7"/></svg>Sim, com a sua permissão</span></td></tr>
+              <tr><td>Onde ficam as regras</td><td>Nas instruções do Projeto</td><td>Num arquivo dentro da pasta</td></tr>
+            </tbody>
+          </table></div>
+
+          <h5>O QUE VOCÊ PRECISA</h5>
+          <ol class="steps">
+            <li><span>Um plano pago do Claude (Pro ou superior). O plano gratuito não tem o Claude Code.</span></li>
+            <li><span>O app do Claude instalado no computador, Mac ou Windows. Para mexer nos arquivos do computador, o site e o celular não servem.</span></li>
+          </ol>
+
+          <div class="tbs">
+            <div class="tb warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg></span><div><b>PONTO DE ATENÇÃO</b><p>Antes de rodar um programa ou mexer num arquivo, o Claude pede a sua autorização. Na primeira vez, ele vai pedir várias. É normal: leia a frase que ele mostra e aceite quando for parte do que você pediu.</p></div></div>
+            <div class="tb warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg></span><div><b>CUIDADO</b><p>Só abra no Claude Code pastas em que você confia. A pasta do editor que você baixa aqui é segura.</p></div></div>
+          </div>
+
+          <h5>4 TERMOS QUE VOCÊ VAI VER</h5>
+          <div class="terms4">
+            <div><b>Pasta do projeto</b><p>A pasta que você abre no Claude Code. Ele só enxerga o que está dentro dela.</p></div>
+            <div><b>Skill</b><p>Uma receita salva que o Claude segue sozinho quando o pedido combina. Você não precisa decorar o nome.</p></div>
+            <div><b>Regras da casa <em>(CLAUDE.md)</em></b><p>Um arquivo com as instruções daquela pasta. O Claude lê antes de começar, como o protocolo do consultório.</p></div>
+            <div><b>Terminal</b><p>A tela de comandos do computador. O Claude usa por você. No Mac, talvez você precise abrir uma vez, para instalar um programa.</p></div>
+          </div>
+
+          <div class="tbs solo"><div class="tb star"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><div><b>REGRA PRÁTICA</b><p>Você não precisa saber programar. Precisa saber pedir, do jeito que pediria a um editor.</p></div></div></div>
+        </div>
+      </article>
+
+      <!-- BLOCO 1 -->
+      <article class="topic rv" id="v-1">
+        <header class="tp-hd"><span class="tp-n">01</span><div><span class="tp-k">BLOCO 1</span><h3>O Editor de Vídeos</h3><p class="tp-lead">É uma pasta pronta para você editar Reels conversando com o Claude. Você baixa, abre no Claude Code e faz o pedido.</p></div></header>
+        <div class="tp-bd">
+          <div class="dl">
+            <span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M12 11v5M9.5 13.5L12 16l2.5-2.5"/></svg></span>
+            <div><b>Editor-de-Videos-Claude</b><small>ARQUIVO .ZIP · 12 KB</small><p>Na primeira vez, o Claude baixa sozinho o que falta, cerca de 470 MB.</p></div>
+            <a class="dl-btn" href="https://master.pedroperim.com.br/material-apoio/downloads/Editor-de-Videos-Claude.zip" download="Editor-de-Videos-Claude.zip">BAIXAR O EDITOR <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v11M3 8.5l5 5 5-5"/></svg></a>
+          </div>
+
+          <h5>O QUE TEM DENTRO DA PASTA</h5>
+          <div class="ftree">
+            <div class="ft-root"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>Editor-de-Videos-Claude</div>
+            <ul class="ft-rows">
+              <li class="ft-row key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg><b>entrada</b><span>Onde você coloca o vídeo gravado. O Claude nunca apaga nem altera nada aqui.</span></li>
+              <li class="ft-row key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg><b>prontos</b><span>Onde o vídeo editado aparece.</span></li>
+              <li class="ft-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg><b>LEIA-ME.txt</b><span>O resumo em 5 passos.</span></li>
+              <li class="ft-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h5"/></svg><b>CLAUDE.md</b><span>As regras da casa. Não apague.</span></li>
+              <li class="ft-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg><b>trabalho, modelos e ferramentas</b><span>Pastas de uso interno do editor. Você não precisa mexer.</span></li>
+              <li class="ft-row ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2.5"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg><b>pasta oculta</b><span>As 5 skills ficam numa pasta oculta. Você não vê e não precisa mexer.</span></li>
+            </ul>
+          </div>
+
+          <h5>AS 5 SKILLS</h5>
+          <div class="tbl2 sk5"><table>
+            <thead><tr><th>Skill</th><th>O que faz</th><th>Frase que aciona</th></tr></thead>
+            <tbody>
+              <tr><td>Preparar o computador</td><td>Instala dois programas gratuitos (o ffmpeg, que edita o vídeo, e o whisper, que transcreve a fala) e baixa o modelo que entende português. Só na primeira vez.</td><td><span class="say">prepara meu computador</span></td></tr>
+              <tr><td>Cortar pausas</td><td>Tira os silêncios, medindo o volume do som.</td><td><span class="say">tira só as pausas</span></td></tr>
+              <tr><td>Formato Reels</td><td>Deixa o vídeo vertical (1080 x 1920) e com o volume no padrão das redes.</td><td><span class="say">deixa no formato de reels</span></td></tr>
+              <tr><td>Legendar</td><td>Transcreve a fala e coloca a legenda branca com contorno, um pouco acima da parte de baixo.</td><td><span class="say">coloca legenda</span></td></tr>
+              <tr><td>Sugerir cortes</td><td>Lê um vídeo longo (live, aula, podcast) e sugere de 3 a 5 trechos de 20 a 60 segundos para virar Reels.</td><td><span class="say">acha os melhores trechos desse vídeo</span></td></tr>
+            </tbody>
+          </table></div>
+
+          <h5>QUANDO VOCÊ ESCREVE <span class="say">edita meu vídeo</span></h5>
+          <div class="vflow">
+            <div><span>1</span><b>Tira as pausas.</b><p>No fim, ele mostra a duração antes e depois e quantas pausas saíram.</p></div>
+            <div><span>2</span><b>Deixa no formato Reels.</b><p>Se o vídeo for horizontal, avisa que as laterais vão sair.</p></div>
+            <div><span>3</span><b>Coloca a legenda, sempre por último.</b><p>Se aparecer nome próprio ou marca na fala, ele pergunta como se escreve antes de legendar.</p></div>
+          </div>
+          <p>No fim, ele diz onde salvou o vídeo. Se já existir um vídeo pronto com o mesmo nome, ele cria uma nova versão (_v2, _v3) em vez de apagar a anterior.</p>
+
+          <div class="tbs solo"><div class="tb cmp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 7h10M7 12h7M4 4h16v16H4z"/></svg></span><div><b>COMPARAÇÃO</b><p>É como entregar o vídeo a um editor que segue sempre o mesmo protocolo: primeiro limpa, depois enquadra e, por último, legenda.</p></div></div></div>
+        </div>
+      </article>
+
+      <!-- BLOCO 2 -->
+      <article class="topic rv" id="v-2">
+        <header class="tp-hd"><span class="tp-n">02</span><div><span class="tp-k">BLOCO 2</span><h3>Passo a passo</h3><p class="tp-lead">Na primeira vez, a preparação leva de 5 a 15 minutos. Depois, é só colocar o vídeo na pasta e pedir.</p></div></header>
+        <div class="tp-bd">
+          <ol class="steps" style="margin-top:30px">
+            <li><span>Confira se a sua assinatura do Claude está ativa. O Claude Code só funciona nos planos pagos.</span></li>
+            <li><span>Clique em <a class="lk" href="#v-1">Baixar o editor</a> e descompacte o arquivo.</span></li>
+            <li><span>No app do Claude, abra a aba <b>Code</b> e escolha a pasta <b>Editor-de-Videos-Claude</b>.</span></li>
+            <li class="hl"><span>Escreva <span class="say">prepara meu computador</span> e aceite as permissões. Se ele pedir algo, como a senha do computador, é só seguir o que ele mostrar na tela.</span></li>
+            <li><span>Coloque um vídeo na pasta <b>entrada</b>.</span></li>
+            <li class="hl"><span>Escreva <span class="say">edita meu vídeo</span></span></li>
+            <li><span>Abra a pasta <b>prontos</b> e assista antes de postar.</span></li>
+          </ol>
+
+          <div class="tbs solo"><div class="tb warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg></span><div><b>PONTO DE ATENÇÃO</b><p>Cada computador é de um jeito. Se aparecer um erro, veja o <a class="lk" href="#v-4">Bloco 4</a>: você só precisa contar para o Claude o que aconteceu.</p></div></div></div>
+        </div>
+      </article>
+
+      <!-- BLOCO 3 -->
+      <article class="topic rv" id="v-3">
+        <header class="tp-hd"><span class="tp-n">03</span><div><span class="tp-k">BLOCO 3</span><h3>Pedidos prontos</h3><p class="tp-lead">Você pode escrever do seu jeito, porque o Claude entende. Os pedidos abaixo são para copiar e colar enquanto você pega o costume.</p></div></header>
+        <div class="tp-bd">
+          <h5>NA PRIMEIRA VEZ</h5>
+          <div class="pgrid"><div class="prompt"><pre>prepara meu computador</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div></div>
+          <h5>PARA EDITAR</h5>
+          <div class="pgrid"><div class="prompt"><pre>edita meu vídeo</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>edita o vídeo [nome do arquivo]</pre><span class="pnote">→ quando houver mais de um vídeo na pasta entrada</span><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>tira só as pausas</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>deixa no formato de reels</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>coloca legenda</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div></div>
+          <h5>PARA AJUSTAR A LEGENDA</h5>
+          <div class="pgrid"><div class="prompt"><pre>deixa a legenda maior</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>deixa a legenda amarela</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>sobe a legenda um pouco</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>me entrega só o arquivo da legenda</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div></div>
+          <h5>PARA AJUSTAR O CORTE</h5>
+          <div class="pgrid"><div class="prompt"><pre>cortou o fim de algumas palavras, refaz com mais folga</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>ainda sobrou pausa, corta mais</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>ficou corrido demais, deixa um respiro entre as frases</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div></div>
+          <h5>PARA VÍDEO LONGO (LIVE, AULA, PODCAST)</h5>
+          <div class="pgrid"><div class="prompt"><pre>acha os melhores trechos desse vídeo pra virar reels</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>edita os cortes 1 e 3</pre><span class="pnote">→ depois que ele mostrar a tabela com as sugestões</span><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div></div>
+          <h5>QUANDO DER ERRO</h5>
+          <div class="pgrid"><div class="prompt"><pre>deu esse erro aqui, resolve pra mim: [cole o erro ou anexe o print]</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div></div>
+        </div>
+      </article>
+
+      <!-- BLOCO 4 -->
+      <article class="topic rv" id="v-4">
+        <header class="tp-hd"><span class="tp-n">04</span><div><span class="tp-k">BLOCO 4</span><h3>Se der erro</h3><p class="tp-lead">Erro faz parte, principalmente na primeira instalação. Você não precisa entender nada técnico, só contar para o Claude o que aconteceu.</p></div></header>
+        <div class="tp-bd">
+          <h5>COMO PEDIR AJUDA</h5>
+          <ol class="steps">
+            <li><span>Copie a mensagem de erro ou tire um print da tela.</span></li>
+            <li><span>Mande para o Claude: <span class="say">deu esse erro aqui, resolve pra mim</span></span></li>
+            <li><span>Ele lê, explica em uma frase o que aconteceu e tenta corrigir. Aceite as permissões que ele pedir.</span></li>
+            <li><span>Se ele pedir para você fazer algo (abrir o Terminal no Mac, fechar e abrir o app), faça e escreva <b>pronto</b>.</span></li>
+          </ol>
+
+          <h5>SITUAÇÕES COMUNS</h5>
+          <div class="tbl2 err"><table>
+            <thead><tr><th>O que aparece</th><th>O que fazer</th></tr></thead>
+            <tbody>
+              <tr><td>Ele pede permissão toda hora</td><td>É normal na primeira vez. Leia e aceite quando for parte do que você pediu.</td></tr>
+              <tr><td>A aba Code não abre no Windows</td><td>Instale o Git for Windows em <a class="lk" href="https://git-scm.com/downloads/win" target="_blank" rel="noopener">git-scm.com/downloads/win</a>, feche o app do Claude e abra de novo.</td></tr>
+              <tr><td>No Windows, logo depois da instalação, ele diz que não achou o programa</td><td>Feche o app do Claude, abra de novo e escreva <span class="say">continua de onde parou</span></td></tr>
+              <tr><td>A edição trava ou um arquivo some</td><td>Confira se a pasta não está no iCloud, no OneDrive ou no Google Drive. Se estiver, mova para a sua pasta de usuário e abra de novo no Code.</td></tr>
+              <tr><td>O download do modelo de português parou no meio</td><td>Escreva <span class="say">o download do modelo parou, baixa de novo</span></td></tr>
+              <tr><td>Aparece o aviso de limite de uso</td><td>O plano tem um limite por sessão de 5 horas e outro por semana. Espere o horário que o aviso mostrar e continue.</td></tr>
+            </tbody>
+          </table></div>
+
+          <h5>SE NÃO GOSTOU DO RESULTADO</h5>
+          <p>Peça do jeito que pediria a um editor, de preferência com o minuto e o segundo:</p>
+          <div class="pgrid"><div class="prompt"><pre>cortou uma palavra aos 00:42</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>a legenda está pequena</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div><div class="prompt"><pre>ficou corrido demais</pre><button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR</span></button></div></div>
+
+          <div class="closing2"><p class="last">O Claude não é um programa que trava e acabou. É um assistente: você conversa, ele ajusta.</p></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
 </main>
 
 <script>
@@ -2122,8 +2407,8 @@ vizHandlers.conector = function(el){
 };
 
 /* capa da sessão: título se move ao rolar + rede de pontos */
-var sc = document.getElementById('ia');
-if (sc) {
+[].slice.call(document.querySelectorAll('.scover')).forEach(function(sc){
+{
   var l1 = sc.querySelector('.l1'), l2 = sc.querySelector('.l2');
   function slide(){
     if (RM) return;
@@ -2135,7 +2420,7 @@ if (sc) {
   }
   addEventListener('scroll', function(){ requestAnimationFrame(slide); }, { passive: true }); slide();
 
-  var cv2 = document.getElementById('net');
+  var cv2 = sc.querySelector('canvas');
   if (!RM && cv2.getContext) {
     var g = cv2.getContext('2d'), W2, H2, pts = [], on2 = false, mxs = -999, mys = -999;
     function sz(){
@@ -2166,6 +2451,7 @@ if (sc) {
     new IntersectionObserver(function(es){ on2 = es[0].isIntersecting; if (on2) requestAnimationFrame(draw); }).observe(sc);
   }
 }
+});
 
 
 /* Escada: degraus sobem um a um conforme a rolagem */
@@ -2204,6 +2490,24 @@ if (sc) {
   addEventListener('resize', upd); show(0); upd();
 })();
 
+
+
+/* abas Mac / Windows (abre no sistema de quem está lendo) */
+[].slice.call(document.querySelectorAll('[data-ostabs]')).forEach(function(box){
+  var btns = [].slice.call(box.querySelectorAll('[role="tab"]'));
+  function pick(b){
+    btns.forEach(function(x){ var on = x === b; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  }
+  btns.forEach(function(b, i){
+    b.addEventListener('click', function(){ pick(b); });
+    b.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var n = btns[(i + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length]; pick(n); n.focus(); e.preventDefault(); }
+    });
+  });
+  var ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+  pick(/win/i.test(ua) ? btns[1] : btns[0]);
+});
 
 /* ======================= BLOCO 1 ======================= */
 
