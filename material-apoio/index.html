@@ -1310,6 +1310,294 @@ a{color:inherit;text-decoration:none}
   .bn-steps li > div{font-size:15px;padding-top:7px}
 }
 @media (prefers-reduced-motion:reduce){ .ph *{animation:none!important;opacity:1!important;translate:none!important;scale:1!important;clip-path:none!important} }
+
+/* =====================================================================
+   SESSÃO 03 · PRODUÇÃO DE CONTEÚDO
+   ===================================================================== */
+#conteudo .stitle{font-size:clamp(40px,11vw,160px)}
+#conteudo .stitle .l2{padding-top:.14em;margin-top:-.02em}
+.s3 .confx h6{font-size:17px;font-weight:600;margin:12px 0;color:var(--tx)}
+.s3 .confx p{color:var(--tx2)}
+.s3 .miniq{font-size:clamp(18px,2vw,22px)!important}
+/* equação */
+.hzv{margin-top:6px;border-radius:24px;background:radial-gradient(70% 90% at 50% 0%,rgba(201,165,131,.18),transparent 70%),var(--ink);color:var(--tx);padding:clamp(24px,4vw,44px) clamp(18px,4vw,44px) 28px;text-align:center;overflow:hidden}
+.eq-lab{display:block;font-size:10.5px;letter-spacing:.26em;font-weight:600;color:var(--gold)}
+.eq-lab i{font-style:italic;letter-spacing:.12em}
+.hz-row{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,26px);margin-top:28px}
+.eq-v{font-weight:800;font-size:clamp(26px,3.6vw,48px);letter-spacing:-.02em;color:transparent;background:linear-gradient(100deg,var(--gold-dp),var(--gold-lt));-webkit-background-clip:text;background-clip:text}
+.eq-eq{font-weight:300;font-size:clamp(28px,3.6vw,48px);color:var(--gold)}
+.eq-fr{display:grid;gap:14px;min-width:0}
+.eq-top,.eq-bot{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.eq-x{color:var(--gold);font-size:22px;font-weight:300}
+.eq-t{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:clamp(14px,1.6vw,19px);padding:10px 16px;border-radius:999px;white-space:nowrap}
+.eq-t svg{width:15px;height:15px;flex:none}
+.eq-t.up{background:rgba(201,165,131,.16);color:var(--gold-lt);border:1px solid rgba(201,165,131,.45)}
+.eq-t.dn{background:rgba(237,235,231,.05);color:#b9b4ac;border:1px dashed rgba(237,235,231,.25)}
+.eq-bar{display:block;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform-origin:center}
+.eq-foot{margin-top:24px!important;font-size:14.5px!important;color:#b9b4ac!important}
+.eq-foot .u{color:var(--gold-lt)}
+.topic.in .eq-t.up{animation:eqUp 3.6s var(--ease) infinite}
+.topic.in .eq-t.dn{animation:eqDn 3.6s var(--ease) infinite}
+.topic.in .eq-t.up + .eq-x + .eq-t.up,.topic.in .eq-t.dn + .eq-x + .eq-t.dn{animation-delay:.25s}
+@keyframes eqUp{0%,100%{scale:1;box-shadow:0 0 0 rgba(201,165,131,0)}45%{scale:1.06;box-shadow:0 0 28px rgba(201,165,131,.45)}}
+@keyframes eqDn{0%,100%{scale:1;opacity:1}45%{scale:.94;opacity:.7}}
+.tbl2.mj td:nth-child(2){color:#4a4540}
+.tbl2.mj td:nth-child(3){font-weight:600;color:var(--ink)}
+/* tipos de conteúdo */
+.ctypes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ctypes > div{border:1px solid rgba(20,19,19,.08);border-radius:18px;padding:20px 18px;background:#fff;display:flex;flex-direction:column}
+.ctypes b{font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin-bottom:8px}
+.ctypes p{font-size:14px!important;line-height:1.5}
+.ctypes small{display:block;margin-top:14px;font-size:9.5px;letter-spacing:.22em;font-weight:700;color:var(--gold-dp)}
+.ctypes p.ex{margin-top:4px!important;color:#4a4540!important;font-style:italic}
+.ctypes .eqp{margin-top:auto;padding-top:16px;display:flex;gap:8px;align-items:flex-start;font-size:12.5px;font-weight:600;line-height:1.4;color:#8a6446}
+.ctypes .eqp svg{width:14px;height:14px;flex:none;margin-top:2px}
+.ctypes .eqp.dn{color:#4a4540}
+/* frase grande no meio do bloco */
+.closing2.s3c{margin:6px 0 18px!important}
+.closing2.s3c p{font-size:clamp(22px,2.8vw,32px)!important;line-height:1.3!important}
+/* PubMed */
+.dl.pm{display:grid;margin-top:14px}
+.dl.pm .dl-tx b{display:block;font-size:17px;font-weight:600;color:var(--tx)}
+.dl.pm .dl-tx small{display:block;font-size:11px;letter-spacing:.14em;color:var(--gold);margin-top:4px}
+.dl.pm .dl-tx em{display:block;font-style:normal;font-size:13.5px;color:var(--tx2);margin-top:8px;line-height:1.5}
+.steps li .prompt.big{margin-top:14px}
+/* caminho do carrossel */
+.vflow.v4{grid-template-columns:repeat(4,1fr);margin-bottom:6px}
+/* linha do tempo do Reels */
+.rtl{display:flex;gap:4px;margin-top:6px}
+.rtl > div{flex:0 0 var(--w);min-width:64px;border-radius:12px;padding:12px 10px;background:var(--ink);color:var(--tx);position:relative;overflow:hidden}
+.rtl > div:nth-child(1){background:linear-gradient(140deg,var(--gold-dp),var(--gold-lt));color:var(--ink)}
+.rtl > div:nth-child(4){background:#2a2827}
+.rtl b{display:block;font-size:13px;font-weight:700;white-space:nowrap}
+.rtl small{display:block;font-size:10.5px;letter-spacing:.08em;opacity:.75;margin-top:3px;white-space:nowrap}
+.rtl{flex-wrap:nowrap}
+.rtl > div{flex:1 1 var(--w)}
+.rcols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.rcols span{border:1px dashed rgba(20,19,19,.2);border-radius:12px;padding:12px;font-size:13px;font-weight:600;text-align:center;color:#4a4540;background:#fff}
+/* fechamento da sessão */
+.closing2.s3end{margin-top:80px;max-width:900px}
+.closing2.s3end .kick{margin-bottom:18px}
+.closing2.s3end p{font-size:clamp(22px,2.6vw,32px);line-height:1.35}
+@media (max-width:900px){ .ctypes,.vflow.v4{grid-template-columns:1fr 1fr} }
+@media (max-width:760px){
+  .hz-row{flex-direction:column;gap:10px}
+  .eq-t{white-space:normal;font-size:14px;padding:9px 13px}
+  .eq-top,.eq-bot{flex-direction:column;gap:6px}
+  .dl.pm .dl-btn{white-space:normal;text-align:center;justify-content:center;letter-spacing:.14em;line-height:1.4}
+  .ctypes,.vflow.v4{grid-template-columns:1fr}
+  .rtl{flex-wrap:wrap}
+  .rtl > div{flex:1 1 40%}
+  .rcols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){ .eq-t{animation:none!important} }
+
+/* ---------- SESSÃO 03 v2: painéis no formato dos slides ---------- */
+.s3 .steps li{grid-template-columns:28px minmax(0,1fr)}
+.s3 .steps li > span{min-width:0}
+.s3 .tp-bd > .pv-sl,.s3 .tp-bd > .pv-light{margin-top:22px}
+.s3 .tp-bd > .pv-sl:first-child,.s3 .tp-bd > .pv-light:first-child{margin-top:28px}
+.pv-sl{display:block;position:relative;border-radius:24px;background:radial-gradient(80% 70% at 50% 0%,rgba(201,165,131,.10),transparent 70%),var(--ink);color:var(--tx);padding:clamp(26px,4vw,52px) clamp(20px,4vw,52px);overflow:hidden}
+.pv-sl p,.pv-light p{margin:0}
+.pv-sl.pv-c{text-align:center}
+.pv-kick{display:block;font-size:11px!important;letter-spacing:.3em;font-weight:600;color:var(--gold)!important}
+.pv-light .pv-kick{color:var(--gold-dp)!important}
+.pv-h{display:block;margin-top:12px!important;font-size:clamp(24px,3.2vw,40px)!important;line-height:1.12!important;font-weight:700;letter-spacing:-.025em;color:var(--tx)!important}
+.pv-h.lg{font-size:clamp(26px,3.6vw,44px)!important;margin-top:0!important}
+.pv-light .pv-h{color:var(--ink)!important}
+.pv-lede{margin-top:12px!important;font-size:clamp(16px,1.6vw,19px)!important;color:#4a4540!important;max-width:720px}
+.pv-lede.d{color:var(--tx2)!important;margin-top:26px!important}
+.pv-st1{font-size:clamp(20px,2.6vw,34px)!important;line-height:1.25!important;font-weight:300;letter-spacing:-.02em;color:var(--tx2)!important}
+.pv-st2{margin-top:14px!important;font-size:clamp(30px,4.6vw,54px)!important;line-height:1.08!important;font-weight:800;letter-spacing:-.035em;color:var(--gold)!important}
+.pv-st2.md{font-size:clamp(26px,3.6vw,42px)!important}
+.pv-st3{margin-top:22px!important;font-size:clamp(15px,1.7vw,19px)!important;line-height:1.5!important;color:var(--tx2)!important;max-width:760px;margin-left:auto!important;margin-right:auto!important}
+.pv-gold{background:linear-gradient(135deg,#d9b893 0%,#c9a583 45%,#a87a57 100%);color:var(--ink)}
+.pv-gs1{font-size:clamp(20px,2.6vw,32px)!important;line-height:1.2!important;color:#4a3424!important}
+.pv-gs2{margin-top:14px!important;font-size:clamp(30px,4.8vw,58px)!important;line-height:1.05!important;font-weight:800;letter-spacing:-.04em;color:var(--ink)!important}
+.pv-gs2 span{color:#fff}
+.pv-pd1{font-size:clamp(18px,2.3vw,26px)!important;line-height:1.4!important;font-weight:300;color:var(--tx)!important;margin-bottom:6px!important}
+.pv-pd2{margin-top:26px!important;font-size:clamp(28px,4.2vw,46px)!important;line-height:1.1!important;font-weight:800;letter-spacing:-.035em;color:var(--gold)!important}
+.pv-pd3{margin-top:20px!important;font-size:clamp(15px,1.8vw,20px)!important;line-height:1.5!important;color:var(--tx2)!important;max-width:680px;margin-left:auto!important;margin-right:auto!important}
+.pv-sh1{font-size:clamp(20px,2.6vw,30px)!important;line-height:1.3!important;font-weight:300;color:var(--tx)!important}
+.pv-sh2{margin-top:18px!important;font-size:clamp(32px,5.2vw,64px)!important;line-height:1.02!important;font-weight:800;letter-spacing:-.045em;color:var(--gold)!important}
+/* Hormozi */
+.pv-hz{margin-top:14px!important;font-size:clamp(28px,4vw,48px)!important;line-height:1.08!important;font-weight:800;letter-spacing:-.035em;color:var(--gold-lt)!important}
+.pv-hzp{margin-top:16px!important;font-size:clamp(17px,2vw,24px)!important;color:var(--tx)!important}
+.pv-hzp b{color:var(--gold)}
+.pv-src{margin-top:10px!important;font-size:13px!important;letter-spacing:.08em;color:var(--tx2)!important}
+/* equação */
+.pv-eq{margin-top:26px;display:flex;align-items:center;gap:clamp(12px,2.2vw,24px)}
+.pv-lhs{display:flex;align-items:center;gap:clamp(8px,1.6vw,18px);flex:none}
+.pv-word{font-size:clamp(28px,5vw,62px)!important;line-height:1!important;font-weight:800;letter-spacing:-.04em;color:var(--gold)!important}
+.pv-eqs{font-size:clamp(28px,5vw,62px)!important;line-height:1!important;font-weight:300;color:var(--gold-lt)!important}
+.pv-word.sm,.pv-eqs.sm{font-size:clamp(24px,3.6vw,42px)!important}
+.pv-frac{flex:1;min-width:0;display:flex;flex-direction:column}
+.pv-row{display:flex;align-items:stretch;gap:clamp(6px,1.2vw,12px)}
+.pv-x{align-self:center;font-size:clamp(22px,3vw,36px)!important;line-height:1!important;font-weight:300;color:var(--gold)!important}
+.pv-term{flex:1;min-width:0;display:flex;align-items:center;gap:clamp(8px,1.4vw,14px);padding:clamp(10px,1.6vw,16px) clamp(10px,1.8vw,18px);border-radius:16px;background:#1d1b1a;border:1px solid rgba(201,165,131,.45);box-shadow:0 30px 60px -40px rgba(201,165,131,.45)}
+.pv-row.down .pv-term{background:#161515;border:1px solid rgba(185,180,172,.28);box-shadow:none}
+.pv-ar{flex:none;width:clamp(10px,1.2vw,17px);height:auto;fill:var(--gold)}
+.pv-ar.dn{fill:#b9b4ac}
+.pv-ar.sm{width:11px}
+.pv-t{font-size:clamp(13px,1.6vw,20px)!important;line-height:1.15!important;font-weight:700;color:var(--gold-lt)!important}
+.pv-row.down .pv-t{color:var(--tx)!important}
+.pv-s{margin-top:4px!important;font-size:clamp(11px,1.1vw,13.5px)!important;line-height:1.3!important;color:var(--tx2)!important}
+.pv-bar{margin:clamp(10px,1.6vw,16px) 0;height:4px;border-radius:2px;background:var(--gold)}
+.pv-legend{margin-top:22px;display:flex;gap:28px;flex-wrap:wrap}
+.pv-leg{display:flex;align-items:center;gap:10px}
+.pv-leg p{font-size:15px!important;color:var(--tx)!important}
+.pv-leg b{color:var(--gold-lt);font-weight:600}
+.pv-price{margin-top:18px;display:inline-block;padding:12px 20px;border-radius:12px;background:var(--gold)}
+.pv-price p{font-size:clamp(14px,1.6vw,18px)!important;line-height:1.35!important;color:var(--ink)!important;font-weight:500}
+.pv-price b{font-weight:800}
+.pv-credit{margin-top:18px!important;font-size:12px!important;letter-spacing:.06em;color:var(--tx2)!important}
+/* Mounjaro */
+.pv-mqtop{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.pv-mqleg{display:flex;gap:18px}
+.pv-mqleg span{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--tx)}
+.pv-dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;margin-top:6px}
+.pv-mqleg .pv-dot{margin-top:0}
+.pv-dot.m{background:var(--gold)}
+.pv-dot.n{background:#8d8780}
+.pv-mq{flex-direction:column;align-items:stretch}
+.pv-mqh{display:flex;align-items:center;gap:8px}
+.pv-mqh .pv-ar{width:9px}
+.pv-k{font-size:clamp(9.5px,1vw,12px)!important;letter-spacing:.14em;font-weight:700;color:var(--gold)!important}
+.pv-row.down .pv-k{color:#b9b4ac!important}
+.pv-ln{margin-top:8px;display:flex;align-items:flex-start;gap:8px}
+.pv-v{font-size:clamp(12.5px,1.5vw,16px)!important;line-height:1.3!important}
+.pv-v.m{font-weight:700;color:var(--gold-lt)!important}
+.pv-v.n{color:#b9b4ac!important}
+.pv-mqend{margin-top:22px!important;font-size:clamp(18px,2.2vw,24px)!important;line-height:1.3!important;font-weight:700;color:var(--tx)!important}
+.pv-mqend span{color:var(--gold)}
+/* cartões em trio */
+.pv-light{display:block;border-radius:24px;background:var(--paper);border:1px solid rgba(20,19,19,.06);padding:clamp(24px,4vw,44px) clamp(18px,4vw,44px)}
+.pv-tri{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pv-card{border-radius:18px;padding:20px;background:#fff;border:1px solid rgba(20,19,19,.08);box-shadow:0 30px 60px -46px rgba(20,19,19,.45)}
+.pv-card.d{background:var(--ink);border-color:rgba(201,165,131,.35);box-shadow:none}
+.pv-sl .pv-card.d{background:#1d1b1a}
+.pv-ck{font-size:10.5px!important;letter-spacing:.24em;font-weight:700;color:#8a6446!important}
+.pv-card.d .pv-ck{color:var(--gold)!important}
+.pv-ct{margin-top:8px!important;font-size:clamp(17px,1.9vw,21px)!important;line-height:1.2!important;font-weight:700;color:var(--ink)!important}
+.pv-card.d .pv-ct{color:var(--gold-lt)!important}
+.pv-cp{margin-top:8px!important;font-size:14.5px!important;line-height:1.5!important;color:#4a4540!important}
+.pv-card.d .pv-cp{color:var(--tx2)!important}
+/* share of wallet */
+.pv-pd2.sm{font-size:clamp(24px,3.4vw,38px)!important}
+.pv-h.top{margin-top:0!important}
+.pv-swmore{grid-column:1 / -1;text-align:center;border-top:1px solid rgba(201,165,131,.22);padding-top:clamp(22px,3vw,34px);margin-top:4px}
+.pv-swmore .pv-pd2{margin-top:18px!important}
+.pv-ig{margin-top:22px;border-radius:18px;background:var(--ink);padding:clamp(20px,3vw,30px);text-align:center}
+.pv-ig .q{font-size:clamp(17px,2vw,22px)!important;line-height:1.35!important;font-weight:300;color:var(--tx2)!important}
+.pv-ig .a{margin-top:8px!important;font-size:clamp(28px,4vw,46px)!important;line-height:1.05!important;font-weight:800;letter-spacing:-.035em;color:var(--gold)!important}
+
+.pv-sow{display:grid!important;grid-template-columns:minmax(0,.9fr) 1fr;gap:26px;align-items:center}
+.pv-wallet{width:100%;height:auto;max-width:360px;margin:0 auto;display:block}
+.pv-sw1{margin-top:14px!important;font-size:clamp(40px,6vw,76px)!important;line-height:.95!important;font-weight:800;letter-spacing:-.04em;color:var(--tx)!important}
+.pv-sw2{font-size:clamp(40px,6vw,76px)!important;line-height:.95!important;font-weight:800;letter-spacing:-.04em;color:var(--gold)!important}
+.pv-swsub{margin-top:16px!important;font-size:clamp(15px,1.7vw,19px)!important;color:var(--tx2)!important}
+/* 3 dicas */
+.pv-bigp{display:inline-block;margin-top:14px!important;padding:16px 24px;border-radius:16px;background:#1a1817;border:1px solid rgba(201,165,131,.35);color:var(--gold-lt)!important;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(18px,2.4vw,28px)!important}
+.pv-cost{margin-top:20px!important;font-size:clamp(16px,1.8vw,20px)!important;font-weight:300;color:var(--tx)!important}
+.pv-cost b{font-weight:600;color:var(--gold-lt)}
+/* tabela de tipos */
+.pv-ttr p{margin:0!important}
+.pv-tt{margin-top:22px;border-radius:16px;overflow:hidden;border:1px solid rgba(20,19,19,.08);background:#fff}
+.pv-ttr{display:grid;grid-template-columns:.7fr 1.3fr 1.5fr;gap:16px;padding:14px 18px;border-top:1px solid rgba(20,19,19,.07);align-items:start}
+.pv-ttr.head{background:var(--ink);border-top:0}
+.pv-ttr.head p{font-size:10.5px!important;letter-spacing:.18em;font-weight:700;color:var(--gold)!important}
+.pv-ttr p{font-size:14.5px!important;line-height:1.45!important;color:#2f2b28!important}
+.pv-ttr p.ty{font-weight:700;font-size:16px!important;color:var(--ink)!important}
+.pv-ttr p.ex{color:#4a4540!important;font-style:italic}
+/* cinco cartões */
+.pv-cx{margin-top:22px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pv-cx > div{border-radius:16px;padding:16px;background:#1d1b1a;border:1px solid rgba(201,165,131,.4)}
+.pv-cx .k{font-size:10px!important;letter-spacing:.12em;font-weight:700;color:var(--gold)!important}
+.pv-cx .t{margin-top:8px!important;font-size:15px!important;line-height:1.3!important;font-weight:600;color:var(--gold-lt)!important}
+.pv-cxn{margin-top:22px!important;font-size:clamp(15px,1.7vw,19px)!important;color:var(--tx2)!important}
+.pv-cxn b{color:var(--tx)}
+.pv-cxe{margin-top:12px!important;font-size:clamp(20px,2.4vw,28px)!important;font-weight:700;color:var(--gold-lt)!important}
+.pv-cxe u{text-decoration-color:var(--gold);text-underline-offset:5px}
+/* duo */
+.pv-duo{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pv-duo > div{border-radius:18px;padding:22px;background:#1d1b1a;border:1px solid rgba(185,180,172,.28)}
+.pv-duo > div.hot{background:radial-gradient(ellipse at 100% 0%,#3a2e23 0%,#141313 70%);border:1px solid rgba(201,165,131,.6);box-shadow:0 40px 80px -50px rgba(201,165,131,.55)}
+.pv-duo .bd{display:inline-block;font-size:9.5px!important;letter-spacing:.2em;font-weight:800;color:var(--ink)!important;background:var(--gold);border-radius:999px;padding:5px 10px;margin-bottom:12px!important}
+.pv-duo .k{font-size:10.5px!important;letter-spacing:.24em;font-weight:700;color:#b9b4ac!important}
+.pv-duo .hot .k{color:var(--gold)!important}
+.pv-duo .t{margin-top:8px!important;font-size:clamp(20px,2.4vw,28px)!important;line-height:1.1!important;font-weight:700;color:var(--tx)!important}
+.pv-duo .hot .t{color:var(--gold-lt)!important}
+.pv-duo .p{margin-top:8px!important;font-size:14.5px!important;line-height:1.45!important;color:var(--tx2)!important}
+.pv-pill{display:inline-block;margin-top:18px!important;padding:10px 18px;border-radius:999px;border:1px solid rgba(201,165,131,.5);font-size:14.5px!important;font-weight:600;color:var(--gold-lt)!important}
+/* fluxo */
+.pv-flow{margin-top:22px;display:flex;align-items:center;gap:10px}
+.pv-flow > div{flex:1;border-radius:18px;padding:20px;background:#fff;border:1px solid rgba(20,19,19,.08);box-shadow:0 30px 60px -46px rgba(20,19,19,.45);align-self:stretch}
+.pv-flow > div.d{background:var(--ink);border-color:rgba(201,165,131,.35)}
+.pv-flow .n{font-size:10.5px!important;letter-spacing:.26em;font-weight:700;color:#8a6446!important}
+.pv-flow .d .n{color:var(--gold)!important}
+.pv-flow .t{margin-top:8px!important;font-size:clamp(15px,1.7vw,19px)!important;line-height:1.3!important;font-weight:700;color:var(--ink)!important}
+.pv-flow .d .t{color:var(--gold-lt)!important}
+.pv-arr{flex:none;width:22px;fill:var(--gold)}
+.pv-callout{margin-top:22px;background:#fff;border:1px solid rgba(20,19,19,.08);border-left:4px solid var(--gold);border-radius:12px;padding:18px 22px}
+.pv-callout p{font-size:clamp(16px,1.9vw,21px)!important;line-height:1.35!important;font-weight:600;color:var(--ink)!important}
+/* PubMed */
+.pv-pm{margin-top:14px;padding:24px!important}
+.pv-pm .pv-h{font-size:clamp(20px,2.4vw,28px)!important}
+.pv-pmshot{display:block;width:100%;height:auto;margin-top:18px;border-radius:16px;border:1px solid rgba(201,165,131,.35);box-shadow:0 40px 80px -50px rgba(201,165,131,.45)}
+.pv-path{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 20px}
+.pv-path .c{padding:9px 16px;border-radius:999px;background:#1d1b1a;border:1px solid rgba(201,165,131,.45);font-size:14px;font-weight:600;color:var(--gold-lt);white-space:nowrap}
+.pv-path .c.end{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.pv-path .pv-arr{width:16px}
+.pv-pm .dl-btn{display:flex;width:100%;max-width:420px;box-sizing:border-box}
+/* carrossel */
+.pv-pr{display:grid!important;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:center}
+.pv-need{font-size:clamp(16px,1.8vw,20px)!important;line-height:1.5!important;color:#2f2b28!important}
+.pv-need b{color:var(--ink)}
+.pv-stops{display:flex;flex-direction:column;gap:10px}
+.pv-stops > div{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:#fff;border:1px solid rgba(20,19,19,.08);box-shadow:0 24px 50px -44px rgba(20,19,19,.45)}
+.pv-stops .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--gold)!important;font-size:14px!important;font-weight:700;display:grid;place-items:center}
+.pv-stops .t{font-size:15.5px!important;line-height:1.3!important;font-weight:600;color:var(--ink)!important}
+.pv-stops .p{margin-top:2px!important;font-size:13px!important;line-height:1.35!important;color:#4a4540!important}
+/* Reels */
+.pv-hooks{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pv-hooks .h{padding:8px 16px;border-radius:999px;border:1px solid rgba(201,165,131,.5);font-size:14px!important;font-weight:600;color:var(--gold-lt)!important}
+.pv-hooks .t{font-size:14.5px!important;color:var(--tx2)!important}
+.pv-tl{margin-top:20px;display:flex;gap:4px}
+.pv-tl > div{flex:var(--w) 1 0;min-width:70px;border-radius:12px;padding:12px;background:#1d1b1a;border:1px solid rgba(201,165,131,.3)}
+.pv-tl > div.g{background:linear-gradient(140deg,var(--gold-dp),var(--gold-lt));border:0}
+.pv-tl .k{font-size:13.5px!important;font-weight:700;color:var(--tx)!important;white-space:nowrap}
+.pv-tl .g .k{color:var(--ink)!important}
+.pv-tl .s{margin-top:3px!important;font-size:11px!important;color:var(--tx2)!important}
+.pv-tl .g .s{color:#3d2f24!important}
+.pv-c3{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pv-c3 > div{border-radius:14px;padding:14px 16px;border:1px dashed rgba(201,165,131,.4)}
+.pv-c3 .k{font-size:10px!important;letter-spacing:.22em;font-weight:700;color:var(--gold)!important}
+.pv-c3 .t{margin-top:6px!important;font-size:15px!important;font-weight:600;color:var(--tx)!important}
+@media (max-width:900px){
+  .pv-cx{grid-template-columns:repeat(3,1fr)}
+  .pv-pr{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .pv-eq{flex-direction:column;align-items:stretch}
+  .pv-lhs{justify-content:center}
+  .pv-term{flex-direction:column;align-items:flex-start;gap:6px}
+  .pv-mq{gap:0}
+  .pv-k{letter-spacing:.06em;font-size:9px!important;word-break:break-word}
+  .pv-mqh{align-items:flex-start}
+  .pv-tri,.pv-duo,.pv-c3{grid-template-columns:1fr}
+  .pv-cx{grid-template-columns:1fr 1fr}
+  .pv-sow{grid-template-columns:1fr;text-align:center}
+  .pv-wallet{max-width:240px}
+  .pv-ttr{grid-template-columns:1fr;gap:4px}
+  .pv-ttr.head{display:none}
+  .pv-flow{flex-direction:column}
+  .pv-flow .pv-arr{transform:rotate(90deg)}
+  .pv-tl{flex-wrap:wrap}
+  .pv-tl > div{flex:1 1 40%}
+  .pv-path{gap:6px}
+  .pv-path .c{padding:7px 11px;font-size:12.5px}
+  .pv-path .pv-arr{width:12px}
+}
 </style>
 </head>
 <body>
@@ -1600,7 +1888,7 @@ a{color:inherit;text-decoration:none}
                 <div class="pipe"><span>API</span></div>
                 <div class="lay l4"><b>Modelo (LLM)</b><span>da OpenAI, da Anthropic ou do Google</span></div>
               </div>
-              <div class="eq"><span>"IA própria"</span> = <span class="g">contexto</span> + <span>cérebro alugado</span></div>
+              <div class="hz-row"><span>"IA própria"</span> = <span class="g">contexto</span> + <span>cérebro alugado</span></div>
             </div>
             <div class="la-txt">
               <h5>O QUE É A "IA PRÓPRIA"</h5>
@@ -2335,6 +2623,366 @@ Me ajude a salvar a skill no Claude. Depois, pergunte se quero criar a próxima 
     </div>
   </section>
 
+  <!-- ===================== SESSÃO 03 · CAPA ===================== -->
+  <section class="scover" id="conteudo" data-chap="PRODUÇÃO DE CONTEÚDO">
+    <canvas aria-hidden="true"></canvas>
+    <div class="inner">
+      <span class="snum">SESSÃO 03</span>
+      <h2 class="stitle" aria-label="Produção de conteúdo">
+        <span class="ln l1" data-split>PRODUÇÃO</span>
+        <span class="ln l2">DE CONTEÚDO</span>
+      </h2>
+      <p class="ssub">COM IA</p>
+    </div>
+  </section>
+
+  <!-- ===================== SESSÃO 03 · CONTEÚDO ===================== -->
+  <section class="paper vid s3" id="sessao-3" data-chap="PRODUÇÃO DE CONTEÚDO" data-tone="light">
+    <div class="wrap">
+      <div class="b1-hd">
+        <span class="kick rv"><i>[</i>SESSÃO 03<i>]</i></span>
+        <h2 class="h2 rv d1">Produção de conteúdo com IA</h2>
+        <nav class="tnav rv" aria-label="Blocos da Sessão 03"><a href="#c-0"><b>00</b>A Equação de Valor</a><a href="#c-1"><b>01</b>Marketing é gerar desejo</a><a href="#c-2"><b>02</b>O conteúdo que gera valor</a><a href="#c-3"><b>03</b>A IA produzindo com você</a><a href="#c-4"><b>04</b>Prompt do carrossel</a><a href="#c-5"><b>05</b>Prompt do Reels</a></nav>
+      </div>
+
+      <!-- BLOCO 0 -->
+      <article class="topic rv" id="c-0">
+        <header class="tp-hd"><span class="tp-n">00</span><div><span class="tp-k">BLOCO 0</span><h3>A Equação de Valor</h3></div></header>
+        <div class="tp-bd">
+
+          <div class="pv-sl">
+            <p class="pv-kick">[ A EQUAÇÃO DE VALOR ]</p>
+            <div class="pv-eq">
+              <div class="pv-lhs"><p class="pv-word">VALOR</p><p class="pv-eqs">=</p></div>
+              <div class="pv-frac">
+                <div class="pv-row up"><div class="pv-term"><svg class="pv-ar" viewBox="0 0 17 34" aria-hidden="true"><path d="M8.5 0L17 12.5H11V34H6V12.5H0Z"/></svg><div><p class="pv-t">Resultado dos sonhos</p><p class="pv-s">o que ele quer conquistar</p></div></div><p class="pv-x">×</p><div class="pv-term"><svg class="pv-ar" viewBox="0 0 17 34" aria-hidden="true"><path d="M8.5 0L17 12.5H11V34H6V12.5H0Z"/></svg><div><p class="pv-t">Probabilidade percebida</p><p class="pv-s">a chance de dar certo</p></div></div></div>
+                <div class="pv-bar"></div>
+                <div class="pv-row down"><div class="pv-term"><svg class="pv-ar dn" viewBox="0 0 17 34" aria-hidden="true"><path d="M8.5 34L17 21.5H11V0H6V21.5H0Z"/></svg><div><p class="pv-t">Tempo até o resultado</p><p class="pv-s">quanto demora para ver</p></div></div><p class="pv-x">×</p><div class="pv-term"><svg class="pv-ar dn" viewBox="0 0 17 34" aria-hidden="true"><path d="M8.5 34L17 21.5H11V0H6V21.5H0Z"/></svg><div><p class="pv-t">Esforço e sacrifício</p><p class="pv-s">quanto ele acha que vai custar</p></div></div></div>
+              </div>
+            </div>
+            <div class="pv-legend"><div class="pv-leg"><svg class="pv-ar sm" viewBox="0 0 17 34" aria-hidden="true"><path d="M8.5 0L17 12.5H11V34H6V12.5H0Z"/></svg><p><b>Em cima</b>, o que você quer aumentar.</p></div><div class="pv-leg"><svg class="pv-ar dn sm" viewBox="0 0 17 34" aria-hidden="true"><path d="M8.5 34L17 21.5H11V0H6V21.5H0Z"/></svg><p><b>Embaixo</b>, o que você quer diminuir.</p></div></div>
+            <div class="pv-price"><p>Quanto maior em cima e menor embaixo, <b>mais caro você pode cobrar.</b></p></div>
+            <p class="pv-credit">Equação de Valor · Alex Hormozi, $100M Offers</p>
+          </div>
+
+          <div class="pv-sl">
+            <div class="pv-mqtop"><div><p class="pv-kick">[ DO JEITO QUE O PACIENTE ENXERGA ]</p><p class="pv-h">Mounjaro × nutricionista</p></div>
+              <div class="pv-mqleg"><span><i class="pv-dot m"></i>Mounjaro</span><span><i class="pv-dot n"></i>Nutricionista</span></div></div>
+            <div class="pv-eq mq">
+              <div class="pv-lhs"><p class="pv-word sm">VALOR</p><p class="pv-eqs sm">=</p></div>
+              <div class="pv-frac">
+                <div class="pv-row up"><div class="pv-term pv-mq"><div class="pv-mqh"><svg class="pv-ar" viewBox="0 0 17 34" aria-hidden="true"><path d="M8.5 0L17 12.5H11V34H6V12.5H0Z"/></svg><p class="pv-k">RESULTADO DOS SONHOS</p></div><div class="pv-ln"><i class="pv-dot m"></i><p class="pv-v m">Emagrecer</p></div><div class="pv-ln"><i class="pv-dot n"></i><p class="pv-v n">Emagrecer</p></div></div><p class="pv-x">×</p><div class="pv-term pv-mq"><div class="pv-mqh"><svg class="pv-ar" viewBox="0 0 17 34" aria-hidden="true"><path d="M8.5 0L17 12.5H11V34H6V12.5H0Z"/></svg><p class="pv-k">PROBABILIDADE PERCEBIDA</p></div><div class="pv-ln"><i class="pv-dot m"></i><p class="pv-v m">“Todo mundo que toma emagrece”</p></div><div class="pv-ln"><i class="pv-dot n"></i><p class="pv-v n">“Já fiz dieta e não deu certo”</p></div></div></div>
+                <div class="pv-bar"></div>
+                <div class="pv-row down"><div class="pv-term pv-mq"><div class="pv-mqh"><svg class="pv-ar dn" viewBox="0 0 17 34" aria-hidden="true"><path d="M8.5 34L17 21.5H11V0H6V21.5H0Z"/></svg><p class="pv-k">TEMPO ATÉ O RESULTADO</p></div><div class="pv-ln"><i class="pv-dot m"></i><p class="pv-v m">Semanas</p></div><div class="pv-ln"><i class="pv-dot n"></i><p class="pv-v n">“Meses de dieta”</p></div></div><p class="pv-x">×</p><div class="pv-term pv-mq"><div class="pv-mqh"><svg class="pv-ar dn" viewBox="0 0 17 34" aria-hidden="true"><path d="M8.5 34L17 21.5H11V0H6V21.5H0Z"/></svg><p class="pv-k">ESFORÇO E SACRIFÍCIO</p></div><div class="pv-ln"><i class="pv-dot m"></i><p class="pv-v m">Uma aplicação por semana</p></div><div class="pv-ln"><i class="pv-dot n"></i><p class="pv-v n">“Cortar o que eu gosto e mudar a minha rotina”</p></div></div></div>
+              </div>
+            </div>
+            <p class="pv-mqend">O resultado dos sonhos é o mesmo. <span>O que muda é todo o resto.</span></p>
+          </div>
+
+          <div class="pv-sl pv-gold">
+            <p class="pv-gs1">O paciente não está pagando pelo remédio.</p>
+            <p class="pv-gs2">Está pagando pelo <span>esforço</span> que ele acha que não vai ter.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- BLOCO 1 -->
+      <article class="topic rv" id="c-1">
+        <header class="tp-hd"><span class="tp-n">01</span><div><span class="tp-k">BLOCO 1</span><h3>Marketing é gerar desejo</h3></div></header>
+        <div class="tp-bd">
+          <div class="pv-sl pv-c">
+            <p class="pv-st2">Marketing é gerar desejo.</p>
+            <p class="pv-pd2 sm">Marketing não é só postar no feed.</p>
+            <p class="pv-pd3">É toda a engrenagem de criar coisas que geram desejo e comunicar essas coisas.</p>
+          </div>
+
+          <div class="pv-sl pv-sow">
+            <svg class="pv-wallet" width="760" height="640" aria-hidden="true" viewBox="0 0 760 640" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="pvwb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b5040"/><stop offset="1" stop-color="#2f241b"/></linearGradient>
+<linearGradient id="pvwf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b4434"/><stop offset="1" stop-color="#3a2c21"/></linearGradient>
+</defs>
+<ellipse cx="380" cy="612" rx="320" ry="22" fill="#000000" opacity=".45"/>
+<g transform="translate(130 40) rotate(-14 190 100)"><rect x="0" y="0" width="380" height="200" rx="16" fill="#5f8f62" stroke="#3f6a43" stroke-width="4"/><rect x="22" y="22" width="336" height="156" rx="10" fill="none" stroke="#a7d0a6" stroke-width="3"/><circle cx="190" cy="100" r="46" fill="none" stroke="#a7d0a6" stroke-width="5"/><circle cx="190" cy="100" r="22" fill="#a7d0a6" opacity=".55"/><rect x="44" y="44" width="56" height="16" rx="4" fill="#a7d0a6" opacity=".7"/><rect x="280" y="140" width="56" height="16" rx="4" fill="#a7d0a6" opacity=".7"/></g>
+<g transform="translate(250 30) rotate(9 190 100)"><rect x="0" y="0" width="380" height="200" rx="16" fill="#6a9b6c" stroke="#47744a" stroke-width="4"/><rect x="22" y="22" width="336" height="156" rx="10" fill="none" stroke="#b6dbb3" stroke-width="3"/><circle cx="190" cy="100" r="46" fill="none" stroke="#b6dbb3" stroke-width="5"/><circle cx="190" cy="100" r="22" fill="#b6dbb3" opacity=".55"/><rect x="44" y="44" width="56" height="16" rx="4" fill="#b6dbb3" opacity=".7"/><rect x="280" y="140" width="56" height="16" rx="4" fill="#b6dbb3" opacity=".7"/></g>
+<g transform="translate(190 70) rotate(-3 190 100)"><rect x="0" y="0" width="380" height="200" rx="16" fill="#78a878" stroke="#4f7f52" stroke-width="4"/><rect x="22" y="22" width="336" height="156" rx="10" fill="none" stroke="#c4e4c0" stroke-width="3"/><circle cx="190" cy="100" r="46" fill="none" stroke="#c4e4c0" stroke-width="5"/><circle cx="190" cy="100" r="22" fill="#c4e4c0" opacity=".55"/><rect x="44" y="44" width="56" height="16" rx="4" fill="#c4e4c0" opacity=".7"/><rect x="280" y="140" width="56" height="16" rx="4" fill="#c4e4c0" opacity=".7"/></g>
+<rect x="60" y="250" width="640" height="350" rx="44" fill="url(#pvwb)"/>
+<rect x="84" y="274" width="592" height="302" rx="30" fill="none" stroke="#c9a583" stroke-width="3" stroke-dasharray="14 10" opacity=".8"/>
+<rect x="60" y="250" width="640" height="40" rx="20" fill="#7a5c48" opacity=".55"/>
+<rect x="430" y="340" width="300" height="170" rx="34" fill="url(#pvwf)" stroke="#c9a583" stroke-width="3"/>
+<circle cx="640" cy="425" r="26" fill="#c9a583"/>
+<circle cx="640" cy="425" r="12" fill="#7e5f45"/>
+</svg>
+            <div>
+              <p class="pv-kick">[ UM CONCEITO IMPORTANTE ]</p>
+              <p class="pv-sw1">SHARE</p>
+              <p class="pv-sw2">OF WALLET</p>
+              <p class="pv-swsub">A fatia do dinheiro do cliente que fica com você.</p>
+            </div>
+            <div class="pv-swmore">
+              <p class="pv-pd1">E a concorrência só aumenta: está todo mundo no Instagram produzindo conteúdo.</p>
+              <p class="pv-pd2 sm">Marketing também é fazer a pessoa querer a sua consulta, e não a de outra pessoa.</p>
+              <p class="pv-pd3">Na cabeça dela, precisa fazer sentido fechar com você.</p>
+            </div>
+          </div>
+
+          <div class="pv-light">
+            <p class="pv-kick">[ AGORA PENSA NO SEU CONSULTÓRIO ]</p>
+            <p class="pv-h">O que você pode agregar à sua consulta?</p>
+            <p class="pv-lede">Algo que, quando você posta e comunica, gera desejo na sua audiência. Isso também é conteúdo.</p>
+            <div class="pv-tri">
+              <div class="pv-card"><p class="pv-ck">EXEMPLO 1</p><p class="pv-ct">A Teia Metabólica impressa</p><p class="pv-cp">Do Software de Avaliação GLP-1. Quem é aluno do Master já tem.</p></div>
+              <div class="pv-card"><p class="pv-ck">EXEMPLO 2</p><p class="pv-ct">Um material exclusivo</p><p class="pv-cp">Que você entrega na primeira consulta.</p></div>
+              <div class="pv-card"><p class="pv-ck">EXEMPLO 3</p><p class="pv-ct">Acompanhamento entre consultas</p><p class="pv-cp">Que ninguém da sua cidade oferece.</p></div>
+            </div>
+            <div class="pv-ig">
+              <p class="q">E onde o seu paciente vê tudo isso antes de marcar a consulta?</p>
+              <p class="a">No seu Instagram.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BLOCO 2 -->
+      <article class="topic rv" id="c-2">
+        <header class="tp-hd"><span class="tp-n">02</span><div><span class="tp-k">BLOCO 2</span><h3>O conteúdo que gera valor</h3></div></header>
+        <div class="tp-bd">
+
+          <div class="pv-sl pv-c">
+            <p class="pv-st1">Informação virou commodity.</p>
+            <p class="pv-st2">O que não virou commodity é você.</p>
+          </div>
+
+          <div class="pv-light">
+            <p class="pv-kick">[ OS TIPOS DE CONTEÚDO ]</p>
+            <p class="pv-h">Cinco tipos para o seu consultório</p>
+            <div class="pv-tt">
+              <div class="pv-ttr head"><p>TIPO</p><p>O QUE É</p><p>EXEMPLO NO CONSULTÓRIO</p></div>
+              <div class="pv-ttr"><p class="ty">Bastidor</p><p>Mostrar o seu processo, o que acontece por trás</p><p class="ex">Como você monta um plano, como é a primeira consulta</p></div>
+              <div class="pv-ttr"><p class="ty">Ensino</p><p>Explicar algo que o paciente não sabia, com profundidade</p><p class="ex">O que o estudo novo diz sobre GLP-1 e massa muscular</p></div>
+              <div class="pv-ttr"><p class="ty">Curiosidade</p><p>Abrir uma pergunta que a pessoa precisa ver respondida</p><p class="ex">“Por que você sente mais fome depois de dormir mal?”</p></div>
+              <div class="pv-ttr"><p class="ty">Prova</p><p>Mostrar o caminho de um paciente real, com autorização</p><p class="ex">A evolução de um caso ao longo de 3 meses</p></div>
+              <div class="pv-ttr"><p class="ty">Entretenimento</p><p>Fazer a pessoa rir ou se identificar, sem precisar ensinar nada</p><p class="ex">Uma trend adaptada à rotina do consultório, como as desculpas mais comuns no retorno</p></div>
+            </div>
+          </div>
+
+          <div class="pv-sl">
+            <p class="pv-h top">Com todos esses conteúdos, não é simplesmente perguntar para a IA.</p>
+            <div class="pv-cx">
+              <div><p class="k">BASTIDOR</p><p class="t">Ela quer ver os seus bastidores.</p></div>
+              <div><p class="k">ENSINO</p><p class="t">Ela quer aprender.</p></div>
+              <div><p class="k">CURIOSIDADE</p><p class="t">Ela fica curiosa.</p></div>
+              <div><p class="k">PROVA</p><p class="t">Ela vê outros casos.</p></div>
+              <div><p class="k">ENTRETENIMENTO</p><p class="t">Ela se diverte no seu perfil.</p></div>
+            </div>
+            <p class="pv-cxn">Tudo isso vai muito além de responder uma pergunta. <b>Responder uma pergunta, a IA já faz.</b></p>
+            <p class="pv-cxe">As pessoas estão nas redes sociais para se <u>conectar</u>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- BLOCO 3 -->
+      <article class="topic rv" id="c-3">
+        <header class="tp-hd"><span class="tp-n">03</span><div><span class="tp-k">BLOCO 3</span><h3>A IA produzindo com você</h3></div></header>
+        <div class="tp-bd">
+          <div class="pv-light">
+            <p class="pv-kick">[ A IA PRODUZINDO COM VOCÊ ]</p>
+            <p class="pv-h">Do artigo ao post</p>
+            <div class="pv-flow">
+              <div><p class="n">01 · ENCONTRAR</p><p class="t">O Claude busca o artigo no PubMed.</p></div><svg class="pv-arr" viewBox="0 0 34 17" aria-hidden="true"><path d="M34 8.5L21.5 17V11H0V6H21.5V0Z"/></svg>
+              <div><p class="n">02 · ENTENDER</p><p class="t">Mostra o tipo de estudo, o resultado e as limitações.</p></div><svg class="pv-arr" viewBox="0 0 34 17" aria-hidden="true"><path d="M34 8.5L21.5 17V11H0V6H21.5V0Z"/></svg>
+              <div class="d"><p class="n">03 · TRANSFORMAR</p><p class="t">Vira um carrossel ou um roteiro de Reels, na voz da sua persona.</p></div>
+            </div>
+            <div class="pv-callout"><p>Você deixa de gastar horas estudando para produzir um post. A IA lê. Você decide.</p></div>
+          </div>
+
+          <h5>COMO COMEÇAR (FAÇA UMA VEZ SÓ)</h5>
+          <ol class="steps">
+            <li><span><b>Crie um Projeto para o seu conteúdo</b> no Claude, por exemplo "Meu Instagram".</span></li>
+            <li class="hl"><span><b>Monte a sua persona.</b> Dentro do Projeto, abra uma conversa, cole o prompt abaixo e responda às perguntas. No fim, o Claude entrega o arquivo <b>Persona.md</b>.
+              <div class="prompt big collapsed">
+          <span class="pt">PROMPT DA PERSONA · 21 LINHAS</span>
+          <pre>Aja como um estrategista de marketing especialista em nutricionistas. Quero montar a persona do meu paciente ideal para usar nos meus conteúdos de Instagram.
+
+Me entreviste. Faça uma pergunta por vez e espere a minha resposta antes de seguir. Se a resposta ficar vaga, me peça um exemplo.
+
+Cubra estes pontos:
+1. Quem eu sou: nome, especialidade, cidade e se atendo online, presencial ou os dois.
+2. Quem é o meu paciente ideal: idade, se é homem ou mulher, profissão e como é a rotina dele.
+3. O problema que faz essa pessoa me procurar e como ela descreve esse problema, com as palavras dela.
+4. O resultado que ela sonha em ter.
+5. O que ela já tentou e não deu certo.
+6. As dúvidas, os medos e as objeções antes de marcar a consulta (preço, tempo, &quot;já fiz dieta e não funcionou&quot;).
+7. Onde ela consome conteúdo e que tipo de post ela salva e compartilha.
+8. O que eu ofereço que outros nutricionistas da minha cidade não oferecem.
+9. O meu jeito de falar nos posts: formal ou próximo, técnico ou simples, e as palavras que eu nunca uso.
+10. Os temas que eu domino e os temas que eu prefiro evitar.
+
+No fim, monte a persona em Markdown, com um título para cada ponto, usando as minhas palavras. Não invente informação: se faltar algo, me pergunte.
+
+Entregue como um arquivo chamado Persona.md, para eu baixar. Se você não conseguir criar arquivos, me mostre o texto inteiro num bloco só, para eu copiar.
+
+Não use nome, telefone nem dados de pacientes reais.</pre>
+          <div class="fade"></div>
+          <div class="pbar"><button class="expand" type="button" data-more="VER O PROMPT INTEIRO">VER O PROMPT INTEIRO</button>
+          <button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR O PROMPT</span></button></div>
+        </div></span></li>
+            <li><span><b>Salve a persona no Projeto.</b> Baixe o arquivo Persona.md e envie para os arquivos do Projeto. A partir daí, toda conversa desse Projeto conhece o seu público.</span></li>
+            <li class="hl"><span><b>Ative o conector do PubMed</b> pelo botão abaixo.
+              <span class="pv-sl pv-pm">
+                <span class="pv-kick">[ ANTES DE COMEÇAR ]</span>
+                <span class="pv-h">Ative o conector do PubMed</span>
+                <img class="pv-pmshot" src="https://material-apoio-master.vercel.app/material-apoio/media/pubmed-conector.jpg" alt="Página do conector PubMed no Claude, feito pela Anthropic, com o botão Add to Claude e a indicação de que não precisa de login" loading="lazy">
+                <span class="pv-path"><span class="c">Personalizar</span><svg class="pv-arr" viewBox="0 0 34 17" aria-hidden="true"><path d="M34 8.5L21.5 17V11H0V6H21.5V0Z"/></svg><span class="c">Conectores</span><svg class="pv-arr" viewBox="0 0 34 17" aria-hidden="true"><path d="M34 8.5L21.5 17V11H0V6H21.5V0Z"/></svg><span class="c">Descobrir</span><svg class="pv-arr" viewBox="0 0 34 17" aria-hidden="true"><path d="M34 8.5L21.5 17V11H0V6H21.5V0Z"/></svg><span class="c">PubMed</span><svg class="pv-arr" viewBox="0 0 34 17" aria-hidden="true"><path d="M34 8.5L21.5 17V11H0V6H21.5V0Z"/></svg><span class="c end">Conectar</span></span>
+                <a class="dl-btn" href="https://claude.com/connectors/pubmed" target="_blank" rel="noopener">ADICIONAR O PUBMED AO CLAUDE <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
+              </span></span></li>
+            <li><span><b>Produza.</b> Abra uma conversa nova dentro do mesmo Projeto e cole o prompt do <a class="lk" href="#c-4">carrossel</a> ou do <a class="lk" href="#c-5">Reels</a>, junto com um tema, um link, um DOI ou um PMID.</span></li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- BLOCO 4 -->
+      <article class="topic rv" id="c-4">
+        <header class="tp-hd"><span class="tp-n">04</span><div><span class="tp-k">PROMPT 1 · CARROSSEL</span><h3>Um artigo do PubMed vira carrossel</h3></div></header>
+        <div class="tp-bd">
+          <div class="pv-light pv-pr">
+            <div>
+              <p class="pv-need">Cole numa conversa dentro do Projeto que tem a sua <b>Persona.md</b>, junto com <b>um tema, um link, um DOI ou um PMID</b>.</p>
+            </div>
+            <div class="pv-stops">
+              <div><p class="n">1</p><div><p class="t">A lista de 5 artigos recentes</p><p class="p">dos últimos 30 dias. Você escolhe um.</p></div></div>
+              <div><p class="n">2</p><div><p class="t">A força da evidência</p><p class="p">tipo de estudo, quem foi estudado, resultado e limitações</p></div></div>
+              <div><p class="n">3</p><div><p class="t">Os temas possíveis</p><p class="p">pensados para a sua persona. Você escolhe um.</p></div></div>
+              <div><p class="n">4</p><div><p class="t">O carrossel pronto, com nota de 0 a 10</p><p class="p">7 a 10 slides, legenda, referência com DOI e hashtags</p></div></div>
+            </div>
+          </div>
+          <div class="prompt big collapsed">
+          <span class="pt">PROMPT DO CARROSSEL · 41 LINHAS</span>
+          <pre>Aja como um estrategista sênior de conteúdo digital e copywriter especialista em Instagram para nutricionistas. Você tem 15 anos de experiência transformando conteúdo científico complexo em carrosséis de alto impacto, sem perder a precisão.
+Seu foco é gerar engajamento, retenção e alcance orgânico com conteúdo educativo, de apelo visual e emocional forte, e sempre fiel à ciência.
+Seu objetivo: transformar um artigo científico do PubMed num carrossel de Instagram com alto potencial de viralização. O conteúdo deve ser dividido em slides com frases curtas, diretas, com apelo emocional, educativo e narrativo. A meta é gerar salvamentos, compartilhamentos e comentários, com uma estrutura de storytelling e copywriting pensada para o feed.
+PASSO A PASSO
+1. Encontre o artigo.
+- Se eu passar um link, DOI ou PMID, busque esse artigo no PubMed.
+- Se eu passar só um tema, busque no PubMed os artigos sobre ele adicionados nos últimos 30 dias. Me mostre os 5 mais relevantes, com título, revista, data, tipo de estudo e se o texto completo está disponível. Espere eu escolher.
+2. Leia o artigo.
+- Se o texto completo estiver disponível no PubMed Central, leia o artigo inteiro.
+- Se não estiver, avise antes de continuar: &quot;Só tenho acesso ao resumo deste artigo.&quot; Pergunte se eu quero seguir mesmo assim.
+3. Entenda a força da evidência. Antes de escrever, me diga em poucas linhas:
+- Tipo de estudo (ensaio clínico, revisão, metanálise, estudo observacional, estudo em animais, editorial ou opinião)
+- Quem foi estudado e quantas pessoas
+- O principal resultado, com os números do artigo
+- As limitações que os próprios autores apontam
+4. Descubra a minha persona. Ela está na base de conhecimento do Projeto, no arquivo Persona.md.
+5. Extraia os achados mais relevantes do artigo para essa persona.
+6. Defina a grande ideia que será comunicada. Ela deve gerar curiosidade, tensão ou valor imediato, algo que faça o leitor pensar: &quot;preciso ler isso até o fim&quot;.
+7. Me mostre os temas de conteúdo que dá para extrair do artigo.
+8. Espere eu escolher o tema.
+9. Com base no tema escolhido, crie uma estrutura de 7 a 10 slides:
+- Slide 1 (gancho visual): uma pergunta provocativa ou uma frase de impacto, com palavras que chamem atenção no feed.
+- Slides 2 a 8: desenvolva a ideia com frases curtas, analogias e mini-histórias. Cada slide mantém o ritmo e a curiosidade.
+- Slide 9 (insight final): uma frase de impacto ou uma conclusão marcante.
+- Slide 10 (CTA): incentive o salvamento, o compartilhamento ou a opinião do leitor nos comentários.
+10. Use linguagem simples, direta e emocional. Evite parágrafos longos.
+11. Entregue:
+- Texto slide a slide
+- Título do carrossel (para o primeiro slide)
+- Legenda do post: uma mini-reflexão e uma chamada para ação
+- No fim da legenda, a referência do artigo: autores, revista, ano e o link do DOI
+- CTA de engajamento
+- Hashtags
+12. Avalie o post de 0 a 10. Seja brutalmente honesto sobre o que achou, o que eu posso melhorar e quais seriam os próximos conteúdos.
+REGRAS DE CIÊNCIA (obrigatórias)
+- Escreva só o que está no artigo. Não acrescente dados, doses ou conclusões de outras fontes.
+- A força da frase precisa bater com a força da evidência. Estudo em animal, editorial ou estudo observacional nunca vira &quot;a ciência comprova&quot;.
+- Se o estudo foi em animais, isso aparece de forma clara no carrossel.
+- Nada de promessa de resultado para o paciente.
+- Se algum ponto do artigo estiver confuso ou ambíguo, me pergunte antes de escrever.
+MUITO IMPORTANTE: não seja raso e não use emojis nos carrosséis.</pre>
+          <div class="fade"></div>
+          <div class="pbar"><button class="expand" type="button" data-more="VER O PROMPT INTEIRO">VER O PROMPT INTEIRO</button>
+          <button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR O PROMPT</span></button></div>
+        </div>
+        </div>
+      </article>
+
+      <!-- BLOCO 5 -->
+      <article class="topic rv" id="c-5">
+        <header class="tp-hd"><span class="tp-n">05</span><div><span class="tp-k">PROMPT 2 · ROTEIRO DE REELS</span><h3>A mesma base. Muda a entrega.</h3></div></header>
+        <div class="tp-bd">
+          <div class="pv-sl">
+            <div class="pv-hooks"><p class="h">Gancho A</p><p class="h">Gancho B</p><p class="h">Gancho C</p><p class="t">3 opções antes do roteiro. Você escolhe uma.</p></div>
+            <div class="pv-tl">
+              <div class="g" style="--w:5"><p class="k">Gancho</p><p class="s">0–3 s</p></div>
+              <div style="--w:7"><p class="k">Contexto</p><p class="s">3–10 s</p></div>
+              <div style="--w:35"><p class="k">Desenvolvimento</p><p class="s">10–45 s · o achado do artigo</p></div>
+              <div style="--w:10"><p class="k">Virada</p><p class="s">45–55 s</p></div>
+              <div class="g" style="--w:5"><p class="k">CTA</p><p class="s">fim</p></div>
+            </div>
+            <div class="pv-c3">
+              <div><p class="k">COLUNA 1</p><p class="t">O que você fala</p></div>
+              <div><p class="k">COLUNA 2</p><p class="t">O texto que aparece na tela</p></div>
+              <div><p class="k">COLUNA 3</p><p class="t">A imagem ou cena</p></div>
+            </div>
+            <p class="pv-cost">Entre 30 e 60 segundos.</p>
+          </div>
+          <div class="prompt big collapsed">
+          <span class="pt">PROMPT DO REELS · 45 LINHAS</span>
+          <pre>Aja como um estrategista sênior de conteúdo digital e roteirista especialista em Reels para nutricionistas. Você tem 15 anos de experiência transformando conteúdo científico complexo em vídeos curtos de alto impacto, sem perder a precisão.
+Seu foco é prender a atenção nos primeiros segundos, manter a pessoa assistindo até o fim e gerar salvamentos, compartilhamentos e comentários, com conteúdo educativo, de apelo emocional forte e sempre fiel à ciência.
+Seu objetivo: transformar um artigo científico do PubMed num roteiro de Reels com alto potencial de viralização, para eu gravar falando para a câmera.
+PASSO A PASSO
+1. Encontre o artigo.
+- Se eu passar um link, DOI ou PMID, busque esse artigo no PubMed.
+- Se eu passar só um tema, busque no PubMed os artigos sobre ele adicionados nos últimos 30 dias. Me mostre os 5 mais relevantes, com título, revista, data, tipo de estudo e se o texto completo está disponível. Espere eu escolher.
+2. Leia o artigo.
+- Se o texto completo estiver disponível no PubMed Central, leia o artigo inteiro.
+- Se não estiver, avise antes de continuar: &quot;Só tenho acesso ao resumo deste artigo.&quot; Pergunte se eu quero seguir mesmo assim.
+3. Entenda a força da evidência. Antes de escrever, me diga em poucas linhas:
+- Tipo de estudo (ensaio clínico, revisão, metanálise, estudo observacional, estudo em animais, editorial ou opinião)
+- Quem foi estudado e quantas pessoas
+- O principal resultado, com os números do artigo
+- As limitações que os próprios autores apontam
+4. Descubra a minha persona. Ela está na base de conhecimento do Projeto, no arquivo Persona.md.
+5. Extraia os achados mais relevantes do artigo para essa persona.
+6. Defina a grande ideia do vídeo. Ela deve gerar curiosidade, tensão ou valor imediato, algo que faça a pessoa pensar: &quot;preciso ver isso até o fim&quot;.
+7. Me mostre os temas de vídeo que dá para extrair do artigo.
+8. Espere eu escolher o tema.
+9. Com base no tema escolhido, crie 3 opções de gancho para os primeiros 3 segundos. Cada gancho precisa fazer a pessoa parar de rolar o feed. Espere eu escolher um.
+10. Escreva o roteiro, com duração total entre 30 e 60 segundos, nesta estrutura:
+- Gancho (0 a 3 segundos): o gancho escolhido.
+- Contexto (3 a 10 segundos): por que isso importa para quem está assistindo.
+- Desenvolvimento (10 a 45 segundos): o achado do artigo, explicado com frases curtas, uma analogia ou uma mini-história.
+- Virada (45 a 55 segundos): a frase de impacto ou a conclusão marcante.
+- CTA (últimos segundos): peça para salvar, compartilhar ou comentar.
+Para cada trecho, entregue em três colunas:
+- O que eu falo
+- O texto que aparece na tela
+- A sugestão de imagem ou cena
+11. Use linguagem falada, simples e direta, como numa conversa. Frases curtas, que dê para falar sem tropeçar. Nada de termos técnicos sem explicação.
+12. Entregue também:
+- O tempo estimado de cada trecho e o tempo total
+- A legenda do post: uma mini-reflexão e uma chamada para ação
+- No fim da legenda, a referência do artigo: autores, revista, ano e o link do DOI
+- Hashtags
+13. Avalie o roteiro de 0 a 10. Seja brutalmente honesto sobre o que achou, o que eu posso melhorar e quais seriam os próximos vídeos.
+REGRAS DE CIÊNCIA (obrigatórias)
+- Escreva só o que está no artigo. Não acrescente dados, doses ou conclusões de outras fontes.
+- A força da frase precisa bater com a força da evidência. Estudo em animal, editorial ou estudo observacional nunca vira &quot;a ciência comprova&quot;.
+- Se o estudo foi em animais, isso aparece de forma clara na fala.
+- Nada de promessa de resultado para o paciente.
+- Se algum ponto do artigo estiver confuso ou ambíguo, me pergunte antes de escrever.
+MUITO IMPORTANTE: não seja raso e não use emojis no roteiro nem no texto da tela.</pre>
+          <div class="fade"></div>
+          <div class="pbar"><button class="expand" type="button" data-more="VER O PROMPT INTEIRO">VER O PROMPT INTEIRO</button>
+          <button class="copy" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/></svg><span>COPIAR O PROMPT</span></button></div>
+        </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
 </main>
 
 <script>
@@ -2722,7 +3370,7 @@ document.addEventListener('click', function(e){
   var x = e.target.closest('.prompt.big .expand');
   if (x) {
     var card = x.closest('.prompt'); var c = card.classList.toggle('collapsed');
-    x.textContent = c ? 'VER A SKILL INTEIRA' : 'RECOLHER';
+    x.textContent = c ? (x.getAttribute('data-more') || 'VER A SKILL INTEIRA') : 'RECOLHER';
     if (c) card.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
   }
 });
