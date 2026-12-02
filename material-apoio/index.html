@@ -1598,6 +1598,28 @@ a{color:inherit;text-decoration:none}
   .pv-path .c{padding:7px 11px;font-size:12.5px}
   .pv-path .pv-arr{width:12px}
 }
+
+/* ---------- ÍNDICE ---------- */
+.ix{margin-top:70px}
+.ix-h{margin-top:12px;font-size:clamp(28px,3.6vw,44px);line-height:1.08;font-weight:700;letter-spacing:-.03em;color:var(--tx)}
+.ix-grid{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.ix-col{border-radius:22px;background:#1d1b1a;border:1px solid rgba(201,165,131,.32);padding:10px 10px 12px;box-shadow:0 40px 80px -60px rgba(201,165,131,.45)}
+.ix-s{display:block;border-radius:15px;padding:16px 16px 18px;background:linear-gradient(135deg,#d9b893 0%,#c9a583 45%,#a87a57 100%);color:var(--ink);transition:filter .2s}
+.ix-s:hover{filter:brightness(1.06)}
+.ix-n{display:block;font-size:10.5px;letter-spacing:.28em;font-weight:700;color:#4a3424}
+.ix-t{display:block;margin-top:6px;font-size:clamp(20px,2vw,24px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.ix-col ol{list-style:none;margin:8px 0 0;padding:0}
+.ix-col li a{display:flex;align-items:flex-start;gap:12px;padding:12px 8px;font-weight:600;border-radius:12px;color:var(--tx);font-size:14.5px;line-height:1.35;transition:background .2s,color .2s}
+.ix-col li.ix-g{margin:10px 8px 2px;font-size:10px;letter-spacing:.24em;font-weight:700;color:var(--tx2)}
+.ix-col li + li a{border-top:1px solid rgba(243,230,200,.07)}
+.ix-col li a:hover{background:rgba(201,165,131,.1);color:var(--gold-lt)}
+.ix-col li a span{min-width:0}
+.ix-col li a em{display:block;margin-top:3px;font-style:normal;font-size:12.5px;line-height:1.45;color:var(--tx2);font-weight:400}
+.ix-col li a.bn em{color:#d9c9b0}
+.ix-col li a b{flex:none;min-width:34px;height:24px;display:inline-grid;place-items:center;border-radius:999px;border:1px solid rgba(201,165,131,.45);color:var(--gold);font-size:11px;font-weight:700;padding:0 6px}
+.ix-col li a.bn{background:rgba(201,165,131,.14);color:var(--gold-lt);font-weight:600}
+.ix-col li a.bn b{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+@media (max-width:900px){.ix-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1662,7 +1684,14 @@ a{color:inherit;text-decoration:none}
           <button class="c-fs" type="button" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
         </div>
       </div>
-      <!-- o índice entra aqui quando todos os conteúdos estiverem prontos -->
+      <div class="ix rv" id="indice-lista">
+        <div class="ix-hd"><span class="kick"><i>[</i>ÍNDICE<i>]</i></span><h3 class="ix-h">O que tem neste material</h3></div>
+        <div class="ix-grid">
+          <div class="ix-col"><a class="ix-s" href="#ia"><span class="ix-n">SESSÃO 01</span><span class="ix-t">Inteligência artificial</span></a><ol><li><a href="#bloco-0"><b>00</b><span>As IAs e o que corresponde a quê<em>Claude e ChatGPT lado a lado: cada função do Claude e o nome dela no ChatGPT.</em></span></a></li><li><a href="#abecedario"><b>A–V</b><span>Abecedário da IA<em>Os 8 termos do evento em frases simples: Agente, API, LLM, Token, Artefato, Conector, Skill e Vibe coding.</em></span></a></li><li class="ix-g">BLOCO 1 · ENTENDER O CLAUDE</li><li><a href="#tp-1"><b>01</b><span>Baixar o Claude Desktop e criar a conta<em>Passo a passo para criar a conta e instalar o Desktop, o que o plano gratuito não tem e como funciona o saldo.</em></span></a></li><li><a href="#tp-2"><b>02</b><span>Conversa x Projeto<em>A diferença entre uma conversa avulsa e um Projeto que guarda o seu trabalho.</em></span></a></li><li><a href="#tp-3"><b>03</b><span>Por que o chat "esquece"<em>Os sinais de que a conversa ficou longa demais e o método que usamos no Conference.</em></span></a></li><li><a href="#tp-4"><b>04</b><span>Como pedir bem<em>Os 4 elementos de um bom pedido, com um antes e depois.</em></span></a></li><li><a href="#tp-5"><b>05</b><span>Artefatos na prática<em>Os três tipos de artefato que mais vamos usar e como pedir cada um.</em></span></a></li><li><a href="#tp-6"><b>06</b><span>Skills na prática<em>Como nasce uma skill, como o Claude usa e ideias para começar.</em></span></a></li><li><a href="#tp-7"><b>07</b><span>Os conectores que você vai usar<em>Os conectores que vamos usar, como conectar e os cuidados.</em></span></a></li><li><a href="#tp-8"><b>08</b><span>Acesso às pastas do computador<em>Como liberar uma pasta para o Claude ler, criar e organizar arquivos, com ideias para o dia a dia.</em></span></a></li><li><a href="#tp-9"><b>09</b><span>Claude Code: o CTO da sua equipe<em>A diferença entre o chat e o Claude Code, e no que você usaria o Code.</em></span></a></li><li><a href="#skills"><b>+</b><span>Skills recomendadas<em>Duas skills prontas para copiar: Fechar sessão e Entrevistador de skills.</em></span></a></li></ol></div>
+          <div class="ix-col"><a class="ix-s" href="#video"><span class="ix-n">SESSÃO 02</span><span class="ix-t">Edição de vídeo</span></a><ol><li><a href="#v-0"><b>00</b><span>O que é o Claude Code<em>A diferença entre o chat e o Code, o que você precisa e 4 termos que vão aparecer.</em></span></a></li><li><a href="#v-1"><b>01</b><span>O Editor de Vídeos<em>O que tem dentro da pasta, as 5 skills e o link para baixar.</em></span></a></li><li><a href="#v-2"><b>02</b><span>Passo a passo<em>A preparação da primeira vez, de 5 a 15 minutos, e o dia a dia depois dela.</em></span></a></li><li><a href="#v-3"><b>03</b><span>Pedidos prontos<em>Pedidos para copiar: primeira vez, editar, legenda, corte e vídeo longo.</em></span></a></li><li><a href="#v-4"><b>04</b><span>Se der erro<em>Como pedir ajuda ao Claude e as situações mais comuns, sem nada técnico.</em></span></a></li><li><a href="#v-5" class="bn"><b>05</b><span>Bônus: animações com o Remotion<em>Títulos animados, palavras grandes na tela, números e transições. É opcional.</em></span></a></li></ol></div>
+          <div class="ix-col"><a class="ix-s" href="#conteudo"><span class="ix-n">SESSÃO 03</span><span class="ix-t">Produção de conteúdo</span></a><ol><li><a href="#c-0"><b>00</b><span>A Equação de Valor<em>A equação que mostra quanto o paciente aceita pagar, aplicada ao Mounjaro × nutricionista.</em></span></a></li><li><a href="#c-1"><b>01</b><span>Marketing é gerar desejo<em>Share of Wallet e o que você pode agregar à sua consulta para gerar desejo.</em></span></a></li><li><a href="#c-2"><b>02</b><span>O conteúdo que gera valor<em>Os cinco tipos de conteúdo para o seu consultório, com exemplos.</em></span></a></li><li><a href="#c-3"><b>03</b><span>A IA produzindo com você<em>Monte a sua persona, ative o conector do PubMed e deixe o Claude pronto para produzir.</em></span></a></li><li><a href="#c-4"><b>04</b><span>Prompt do carrossel<em>O prompt que transforma um artigo do PubMed em carrossel.</em></span></a></li><li><a href="#c-5"><b>05</b><span>Prompt do Reels<em>O prompt que transforma um artigo do PubMed em roteiro de Reels.</em></span></a></li></ol></div>
+        </div>
+      </div>
     </div>
   </section>
 
