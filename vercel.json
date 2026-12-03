@@ -1,0 +1,27 @@
+{
+  "git": {
+    "deploymentEnabled": false
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://master.pedroperim.com.br/p2-mentoring",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/p2-mentoring/(img|fonts)/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/p2-mentoring/",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    }
+  ]
+}
